@@ -1,0 +1,17 @@
+services:
+  sync-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      OUTPUT_PATH: /data/artists.json
+      MAX_ARTISTS_PER_SOURCE: ${MAX_ARTISTS_PER_SOURCE:-120}
+      SYNC_INTERVAL_MINUTES: ${SYNC_INTERVAL_MINUTES:-360}
+      # Optional: point to hosted Supabase or local `supabase start` (http://host.docker.internal:54321)
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./src/ArtFind.Web/wwwroot/data:/data

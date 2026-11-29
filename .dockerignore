@@ -1,0 +1,9 @@
+.git
+.gitignore
+**/bin/
+**/obj/
+**/node_modules/
+workers/
+supabase/.temp/
+*.md
+.env
