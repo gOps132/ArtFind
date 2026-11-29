@@ -2,6 +2,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ArtFind.Core\ArtFind.Core.csproj" />
+    <None Update="mastodon-seeds.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,41 +1,94 @@
 ﻿using System.Text.Json;
 using ArtFind.Core.Adapters;
+using ArtFind.Core.Domain;
 
-var mastodonPilot = args.FirstOrDefault() == "--mastodon-pilot";
-var mastodonFlag = Array.IndexOf(args, "--mastodon");
-var positional = mastodonFlag < 0 ? args : args[..mastodonFlag];
-var profiles = mastodonPilot ? args.Skip(2).ToArray() :
-    mastodonFlag < 0 ? [] : args[(mastodonFlag + 1)..];
-
-if (mastodonPilot ? mastodonFlag >= 0 || profiles.Length == 0 || string.IsNullOrWhiteSpace(args[1]) :
-    positional.Length > 2 || positional.Any(arg => arg.StartsWith("--", StringComparison.Ordinal)) ||
-    (mastodonFlag >= 0 && profiles.Length == 0))
+var jsonOptions = new JsonSerializerOptions
 {
-    Console.Error.WriteLine("Usage: ArtFind.Sync [output.json [max-artists-per-source]] [--mastodon <profile-url> ...]");
-    Console.Error.WriteLine("       ArtFind.Sync --mastodon-pilot <output.json> <profile-url> ...");
-    return 2;
+    WriteIndented = true,
+    PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    PropertyNameCaseInsensitive = true
+};
+
+var defaultSeedsPath = Path.Combine(AppContext.BaseDirectory, "mastodon-seeds.json");
+
+static string[] LoadSeedUrls(string path)
+{
+    if (!File.Exists(path)) return [];
+    var parsed = JsonSerializer.Deserialize<string[]>(File.ReadAllText(path));
+    return parsed?.Where(u => !string.IsNullOrWhiteSpace(u)).Select(u => u.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray() ?? [];
 }
-
-var outputPath = Path.GetFullPath(mastodonPilot ? args[1] : positional.Length > 0
-    ? positional[0]
-    : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "ArtFind.Web", "wwwroot", "data", "artists.json"));
-
-var maxArtists = !mastodonPilot && positional.Length > 1 && int.TryParse(positional[1], out var parsedMax) ? parsedMax : 60;
 
 using var http = new HttpClient(new HttpClientHandler { AutomaticDecompression = System.Net.DecompressionMethods.All })
 {
     Timeout = TimeSpan.FromSeconds(25)
 };
 
+// Mode 1: Mastodon candidate discovery for human review
+if (args.FirstOrDefault() == "--discover-mastodon")
+{
+    if (args.Length > 2)
+    {
+        Console.Error.WriteLine("Usage: ArtFind.Sync --discover-mastodon [candidates.json]");
+        return 2;
+    }
+
+    var candidatesOut = Path.GetFullPath(args.Length == 2 ? args[1] : "mastodon-candidates.json");
+    var existingSeeds = new HashSet<string>(LoadSeedUrls(defaultSeedsPath), StringComparer.OrdinalIgnoreCase);
+    var discoverer = new MastodonCandidateDiscoverer(http);
+
+    Console.WriteLine($"[ArtFind.Sync] Discovering Mastodon candidates (excluding {existingSeeds.Count} curated seeds)...");
+    var candidates = await discoverer.DiscoverAsync(existingSeeds);
+
+    Directory.CreateDirectory(Path.GetDirectoryName(candidatesOut)!);
+    await File.WriteAllTextAsync(candidatesOut, JsonSerializer.Serialize(candidates, jsonOptions));
+
+    Console.WriteLine($"[ArtFind.Sync] Found {candidates.Count} candidate(s) -> {candidatesOut}");
+    foreach (var c in candidates)
+    {
+        var adultTag = c.HasAdultSignal ? " [18+]" : "";
+        var portfolio = c.ArtistPageUrl is not null ? $" | Page: {c.ArtistPageUrl}" : "";
+        Console.WriteLine($"  - {c.DisplayName}{adultTag}: {c.ProfileUrl}{portfolio}");
+        Console.WriteLine($"    Post: {c.SamplePostUrl}");
+    }
+    return 0;
+}
+
+// Mode 2: Standard sync (Bluesky + curated Mastodon seeds) or --mastodon-pilot
+var mastodonPilot = args.FirstOrDefault() == "--mastodon-pilot";
+var replaceSnapshot = args.Contains("--replace", StringComparer.Ordinal);
+var filteredArgs = args.Where(a => a != "--replace").ToArray();
+var mastodonFlag = Array.IndexOf(filteredArgs, "--mastodon");
+var positional = mastodonFlag < 0 ? filteredArgs : filteredArgs[..mastodonFlag];
+var cliProfiles = mastodonPilot ? filteredArgs.Skip(2).ToArray() :
+    mastodonFlag < 0 ? [] : filteredArgs[(mastodonFlag + 1)..];
+
+if (mastodonPilot ? mastodonFlag >= 0 || cliProfiles.Length == 0 || string.IsNullOrWhiteSpace(filteredArgs[1]) :
+    positional.Length > 2 || positional.Any(arg => arg.StartsWith("--", StringComparison.Ordinal)) ||
+    (mastodonFlag >= 0 && cliProfiles.Length == 0))
+{
+    Console.Error.WriteLine("Usage: ArtFind.Sync [output.json [max-artists-per-source]] [--replace] [--mastodon <profile-url> ...]");
+    Console.Error.WriteLine("       ArtFind.Sync --discover-mastodon [candidates.json]");
+    Console.Error.WriteLine("       ArtFind.Sync --mastodon-pilot <output.json> <profile-url> ...");
+    return 2;
+}
+
+var outputPath = Path.GetFullPath(mastodonPilot ? filteredArgs[1] : positional.Length > 0
+    ? positional[0]
+    : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "ArtFind.Web", "wwwroot", "data", "artists.json"));
+
+var maxArtists = !mastodonPilot && positional.Length > 1 && int.TryParse(positional[1], out var parsedMax) ? parsedMax : 120;
+var profiles = cliProfiles.Length > 0 ? cliProfiles : (mastodonPilot ? [] : LoadSeedUrls(defaultSeedsPath));
+
 var registry = new SourceAdapterRegistry();
 if (!mastodonPilot) registry.Register(new BlueskySourceAdapter(http));
 if (profiles.Length > 0) registry.Register(new MastodonSourceAdapter(http, profiles));
 
-Console.WriteLine($"[ArtFind.Sync] Syncing open artists from: {string.Join(", ", registry.RegisteredPlatforms)}...");
-ArtFind.Core.Domain.ArtistCatalogSnapshot snapshot;
+Console.WriteLine($"[ArtFind.Sync] Syncing open artists from: {string.Join(", ", registry.RegisteredPlatforms)} (cap: {maxArtists}/source)...");
+var evictedIds = new HashSet<string>(StringComparer.Ordinal);
+ArtistCatalogSnapshot freshSnapshot;
 try
 {
-    snapshot = await registry.SyncAllAsync(new SourceSyncOptions(MaxArtists: maxArtists));
+    freshSnapshot = await registry.SyncAllAsync(new SourceSyncOptions(MaxArtists: maxArtists, EvictedIds: evictedIds));
 }
 catch (Exception error) when (profiles.Length > 0 && error is (ArgumentException or HttpRequestException
     or OperationCanceledException or JsonException or InvalidDataException))
@@ -44,13 +97,33 @@ catch (Exception error) when (profiles.Length > 0 && error is (ArgumentException
     return 1;
 }
 
-Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
-var json = JsonSerializer.Serialize(snapshot, new JsonSerializerOptions
+ArtistCatalogSnapshot finalSnapshot;
+if (!replaceSnapshot && !mastodonPilot && File.Exists(outputPath))
 {
-    WriteIndented = true,
-    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-});
-await File.WriteAllTextAsync(outputPath, json);
+    ArtistCatalogSnapshot? existing = null;
+    try
+    {
+        existing = JsonSerializer.Deserialize<ArtistCatalogSnapshot>(await File.ReadAllTextAsync(outputPath), jsonOptions);
+    }
+    catch
+    {
+        // If existing file cannot be parsed, fall back to fresh snapshot
+    }
 
-Console.WriteLine($"[ArtFind.Sync] Indexed {snapshot.Artists.Count} open artists -> {outputPath}");
+    finalSnapshot = CatalogMerger.Merge(existing, freshSnapshot, DateTimeOffset.UtcNow, CatalogMerger.DefaultStalenessTtl, evictedIds);
+    Console.WriteLine($"[ArtFind.Sync] Merged {freshSnapshot.Artists.Count} fresh with {existing?.Artists.Count ?? 0} cached (evicted {evictedIds.Count}, 14d TTL) -> {finalSnapshot.Artists.Count} total.");
+}
+else
+{
+    finalSnapshot = freshSnapshot;
+}
+
+Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+await File.WriteAllTextAsync(outputPath, JsonSerializer.Serialize(finalSnapshot, jsonOptions));
+
+var byPlatform = finalSnapshot.Artists
+    .SelectMany(a => a.SourceProfiles.Select(p => p.Platform))
+    .GroupBy(p => p, StringComparer.OrdinalIgnoreCase)
+    .Select(g => $"{g.Key}: {g.Count()}");
+Console.WriteLine($"[ArtFind.Sync] Indexed {finalSnapshot.Artists.Count} open artists ({string.Join(", ", byPlatform)}) -> {outputPath}");
 return 0;
