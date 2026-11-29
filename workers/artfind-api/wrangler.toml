@@ -1,0 +1,16 @@
+name = "artfind-api"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[vars]
+SEARCH_CACHE_TTL_HOURS = "12"
+ALLOWED_ORIGIN = "*"
+
+# R2 bucket for caching artist artwork thumbnails (works locally in `wrangler dev` with zero login)
+[[r2_buckets]]
+binding = "THUMBS_BUCKET"
+bucket_name = "artfind-thumbnails"
+
+# Secrets (set locally in .dev.vars or in production via `wrangler secret put`):
+# - SUPABASE_URL
+# - SUPABASE_SERVICE_ROLE_KEY

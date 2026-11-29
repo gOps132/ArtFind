@@ -9,3 +9,6 @@ supabase/.temp/
 supabase/.branches/
 .env
 .env.local
+workers/*/node_modules/
+workers/*/.wrangler/
+workers/*/.dev.vars
