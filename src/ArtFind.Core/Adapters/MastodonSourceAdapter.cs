@@ -35,12 +35,17 @@ public sealed partial class MastodonSourceAdapter(HttpClient http, IReadOnlyList
                 throw new InvalidDataException($"Mastodon lookup did not return the expected local profile: {origin}/@{username}");
 
             var externalId = $"{new Uri(origin).Authority}/{id}";
+            var deterministicId = BuildDeterministicId(PlatformName, externalId);
             var handle = $"{account.Acct}@{new Uri(origin).Authority}";
             var bio = PlainText(account.Note);
             var fields = account.Fields ?? [];
             if (account.Bot || account.Moved is not null || IsOptedOut(externalId, handle, options) ||
                 ArtistNormalizer.HasOptOutSignal(bio) ||
-                fields.Any(f => ArtistNormalizer.HasOptOutSignal(f.Name, PlainText(f.Value)))) continue;
+                fields.Any(f => ArtistNormalizer.HasOptOutSignal(f.Name, PlainText(f.Value))))
+            {
+                options.EvictedIds?.Add(deterministicId);
+                continue;
+            }
 
             var statuses = await Http.GetFromJsonAsync<Status[]>(
                 $"{origin}/api/v1/accounts/{Uri.EscapeDataString(id)}/statuses?exclude_reblogs=true&exclude_replies=true&limit=5",
@@ -51,7 +56,11 @@ public sealed partial class MastodonSourceAdapter(HttpClient http, IReadOnlyList
                 .OrderByDescending(s => s.CreatedAt)
                 .Select(s => (Status: s, Text: $"{s.SpoilerText} {PlainText(s.Content)}"))
                 .ToArray();
-            if (posts.Any(p => ArtistNormalizer.HasOptOutSignal(p.Text))) continue;
+            if (posts.Any(p => ArtistNormalizer.HasOptOutSignal(p.Text)))
+            {
+                options.EvictedIds?.Add(deterministicId);
+                continue;
+            }
 
             var now = DateTimeOffset.UtcNow;
             var recent = posts.Where(p => p.Status.CreatedAt <= now && p.Status.CreatedAt >= now.AddDays(-30)).ToArray();
@@ -65,11 +74,19 @@ public sealed partial class MastodonSourceAdapter(HttpClient http, IReadOnlyList
             });
             var lastSignalAt = (signal.Status ?? recent.FirstOrDefault().Status)?.CreatedAt;
             // Treat the most recent explicit post signal as authoritative over older posts.
+            var bioStatus = lastSignalAt is null ? CommissionStatus.Unknown
+                : ArtistNormalizer.DetectCommissionStatus(bio, null, null, lastSignalAt, now);
+            var effectiveStatus = lastSignalAt is null ? CommissionStatus.Unknown
+                : ArtistNormalizer.DetectCommissionStatus(HashtagRegex().Replace(bio, ""), null, signal.Text, lastSignalAt, now);
             if (lastSignalAt is null ||
-                ArtistNormalizer.DetectCommissionStatus(bio, null, null, lastSignalAt, now) is
-                    CommissionStatus.Closed or CommissionStatus.Waitlist ||
-                ArtistNormalizer.DetectCommissionStatus(HashtagRegex().Replace(bio, ""), null, signal.Text, lastSignalAt, now) != CommissionStatus.Open)
+                bioStatus is CommissionStatus.Closed or CommissionStatus.Waitlist ||
+                effectiveStatus != CommissionStatus.Open)
+            {
+                if (bioStatus is CommissionStatus.Closed or CommissionStatus.Waitlist ||
+                    effectiveStatus is CommissionStatus.Closed or CommissionStatus.Waitlist)
+                    options.EvictedIds?.Add(deterministicId);
                 continue;
+            }
 
             var previews = recent
                 .Where(p => p.Status.Sensitive == false && string.IsNullOrWhiteSpace(p.Status.SpoilerText))

@@ -18,12 +18,38 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
         "at://did:plc:odqmsar3ikz5ubokya4sempk/app.bsky.feed.generator/aaahudddd6mww"
     ];
 
+    private static readonly string[] DefaultActorSearchQueries =
+    [
+        "commissions open",
+        "vgen",
+        "pixel art commissions",
+        "chibi commissions",
+        "character commissions",
+        "anime commissions",
+        "fantasy commissions"
+    ];
+
+    private const int DefaultMaxFeedPages = 4;
+
     private static readonly HashSet<string> NsfwLabels = new(StringComparer.OrdinalIgnoreCase)
     {
         "porn", "sexual", "nudity", "graphic-media", "nsfw"
     };
 
-    public BlueskySourceAdapter(HttpClient http) : base(http) { }
+    private readonly IReadOnlyList<string> _feeds;
+    private readonly IReadOnlyList<string> _actorSearchQueries;
+    private readonly int _maxFeedPages;
+
+    public BlueskySourceAdapter(
+        HttpClient http,
+        IReadOnlyList<string>? feeds = null,
+        IReadOnlyList<string>? actorSearchQueries = null,
+        int maxFeedPages = DefaultMaxFeedPages) : base(http)
+    {
+        _feeds = feeds ?? DefaultFeeds;
+        _actorSearchQueries = actorSearchQueries ?? DefaultActorSearchQueries;
+        _maxFeedPages = Math.Max(1, maxFeedPages);
+    }
 
     public override string PlatformName => "bluesky";
 
@@ -33,14 +59,17 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
     {
         var candidatesByDid = new Dictionary<string, CandidateAccumulator>(StringComparer.Ordinal);
 
-        // 1. Pull recent posts from curated Bluesky commissions feed(s)
-        foreach (var feedUri in DefaultFeeds)
+        // 1. Pull recent posts from curated Bluesky commissions feed(s) with cursor pagination
+        foreach (var feedUri in _feeds)
         {
             await CollectFromFeedAsync(feedUri, candidatesByDid, cancellationToken);
         }
 
-        // 2. Supplement with actor search for "commissions open" bios
-        await CollectFromActorSearchAsync("commissions open", candidatesByDid, cancellationToken);
+        // 2. Supplement with granular actor searches for commission-open bios
+        foreach (var query in _actorSearchQueries)
+        {
+            await CollectFromActorSearchAsync(query, candidatesByDid, cancellationToken);
+        }
 
         // 3. Hydrate full profiles (bio, avatar, pinnedPost, labels) in batches of 25
         var dids = candidatesByDid.Keys.ToList();
@@ -66,7 +95,12 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
             var handle = profile?.Handle ?? acc.Handle;
             if (string.IsNullOrWhiteSpace(handle)) continue;
 
-            if (IsOptedOut(did, handle, options)) continue;
+            var deterministicId = BuildDeterministicId(PlatformName, did);
+            if (IsOptedOut(did, handle, options))
+            {
+                options.EvictedIds?.Add(deterministicId);
+                continue;
+            }
 
             BskyPostData? pinnedPost = null;
             if (profile?.PinnedPostUri is not null)
@@ -77,7 +111,10 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
             var pinnedText = pinnedPost?.Text;
 
             if (ArtistNormalizer.HasOptOutSignal(bio, latestPostText, pinnedText))
+            {
+                options.EvictedIds?.Add(deterministicId);
                 continue;
+            }
 
             var lastSignalAt = acc.LatestPostAt ?? now;
             var status = ArtistNormalizer.DetectCommissionStatus(
@@ -88,24 +125,11 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
                 now);
 
             if (status != CommissionStatus.Open)
+            {
+                if (status is CommissionStatus.Closed or CommissionStatus.Waitlist)
+                    options.EvictedIds?.Add(deterministicId);
                 continue;
-
-            var profileUrl = $"https://bsky.app/profile/{handle}";
-            var allCandidateUrls = new List<string>();
-            allCandidateUrls.AddRange(acc.FacetUrls);
-            if (pinnedPost is not null) allCandidateUrls.AddRange(pinnedPost.FacetUrls);
-            allCandidateUrls.AddRange(ArtistNormalizer.ExtractUrlsFromText(bio, pinnedText, latestPostText));
-
-            var (artistPageUrl, artistPageType) =
-                ArtistNormalizer.SelectCanonicalArtistPage(allCandidateUrls, profileUrl, ArtistPageType.Bluesky);
-
-            var (styles, categories) = ArtistNormalizer.ExtractTags(
-                profile?.DisplayName ?? acc.DisplayName,
-                bio,
-                pinnedText,
-                latestPostText);
-
-            var priceRange = ArtistNormalizer.ExtractPriceRange(pinnedText, latestPostText, bio);
+            }
 
             var previews = new List<ArtworkPreview>();
             var seenThumbs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -123,16 +147,59 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
             AddPreviews(acc.Previews);
             if (pinnedPost is not null) AddPreviews(pinnedPost.Previews);
 
+            var fallbackNsfw = false;
+            var fallbackPostUrl = acc.LatestPostUrl ?? pinnedPost?.PostUrl;
+            var extraUrls = new List<string>();
+
+            // Fallback: actor-search candidates without a pinned image get previews from their recent media posts
+            if (previews.Count == 0)
+            {
+                var mediaPosts = await FetchAuthorMediaPostsAsync(did, cancellationToken);
+                if (mediaPosts.Any(p => ArtistNormalizer.HasOptOutSignal(p.Text)))
+                {
+                    options.EvictedIds?.Add(deterministicId);
+                    continue;
+                }
+
+                foreach (var mp in mediaPosts)
+                {
+                    AddPreviews(mp.Previews);
+                    fallbackNsfw |= mp.HasNsfwLabel || ArtistNormalizer.HasAdultContentSignal(mp.Text);
+                    extraUrls.AddRange(mp.FacetUrls);
+                    fallbackPostUrl ??= mp.PostUrl;
+                    if (acc.LatestPostAt is null && mp.CreatedAt.HasValue)
+                        lastSignalAt = mp.CreatedAt.Value;
+                }
+            }
+
             // Require at least 1 artwork preview so ArtFind stays visually rich
             if (previews.Count == 0)
                 continue;
 
-            var isNsfw = acc.HasNsfwLabel || (profile?.HasNsfwLabel ?? false) || (pinnedPost?.HasNsfwLabel ?? false) ||
+            var profileUrl = $"https://bsky.app/profile/{handle}";
+            var allCandidateUrls = new List<string>();
+            allCandidateUrls.AddRange(acc.FacetUrls);
+            allCandidateUrls.AddRange(extraUrls);
+            if (pinnedPost is not null) allCandidateUrls.AddRange(pinnedPost.FacetUrls);
+            allCandidateUrls.AddRange(ArtistNormalizer.ExtractUrlsFromText(bio, pinnedText, latestPostText));
+
+            var (artistPageUrl, artistPageType) =
+                ArtistNormalizer.SelectCanonicalArtistPage(allCandidateUrls, profileUrl, ArtistPageType.Bluesky);
+
+            var (styles, categories) = ArtistNormalizer.ExtractTags(
+                profile?.DisplayName ?? acc.DisplayName,
+                bio,
+                pinnedText,
+                latestPostText);
+
+            var priceRange = ArtistNormalizer.ExtractPriceRange(pinnedText, latestPostText, bio);
+
+            var isNsfw = acc.HasNsfwLabel || fallbackNsfw || (profile?.HasNsfwLabel ?? false) || (pinnedPost?.HasNsfwLabel ?? false) ||
                 ArtistNormalizer.HasAdultContentSignal(profile?.DisplayName ?? acc.DisplayName, bio, pinnedText, latestPostText);
 
             var artist = new Artist
             {
-                Id = BuildDeterministicId(PlatformName, did),
+                Id = deterministicId,
                 DisplayName = !string.IsNullOrWhiteSpace(profile?.DisplayName)
                     ? profile.DisplayName
                     : (!string.IsNullOrWhiteSpace(acc.DisplayName) ? acc.DisplayName : handle),
@@ -153,7 +220,7 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
                         ExternalId: did,
                         Handle: handle,
                         ProfileUrl: profileUrl,
-                        SourcePostUrl: acc.LatestPostUrl ?? pinnedPost?.PostUrl)
+                        SourcePostUrl: fallbackPostUrl)
                 ],
                 LastVerifiedAt = lastSignalAt
             };
@@ -171,35 +238,74 @@ public sealed class BlueskySourceAdapter : SourceAdapterBase
         Dictionary<string, CandidateAccumulator> map,
         CancellationToken ct)
     {
-        var url = $"{PublicApiBase}/app.bsky.feed.getFeed?feed={Uri.EscapeDataString(feedUri)}&limit=100";
+        string? cursor = null;
+        for (var page = 0; page < _maxFeedPages; page++)
+        {
+            var url = $"{PublicApiBase}/app.bsky.feed.getFeed?feed={Uri.EscapeDataString(feedUri)}&limit=100";
+            if (!string.IsNullOrWhiteSpace(cursor))
+                url += $"&cursor={Uri.EscapeDataString(cursor)}";
+
+            using var doc = await GetJsonAsync(url, ct);
+            if (doc is null || !doc.RootElement.TryGetProperty("feed", out var feedArr)) break;
+
+            var count = 0;
+            foreach (var item in feedArr.EnumerateArray())
+            {
+                count++;
+                if (!item.TryGetProperty("post", out var postEl)) continue;
+                var parsed = ParsePostElement(postEl);
+                if (parsed is null || string.IsNullOrWhiteSpace(parsed.AuthorDid)) continue;
+
+                if (!map.TryGetValue(parsed.AuthorDid, out var acc))
+                {
+                    acc = new CandidateAccumulator(parsed.AuthorDid, parsed.AuthorHandle ?? string.Empty);
+                    map[parsed.AuthorDid] = acc;
+                }
+
+                acc.DisplayName ??= parsed.AuthorDisplayName;
+                acc.AvatarUrl ??= parsed.AuthorAvatar;
+                acc.HasNsfwLabel |= parsed.HasNsfwLabel || ArtistNormalizer.HasAdultContentSignal(parsed.Text);
+                acc.FacetUrls.AddRange(parsed.FacetUrls);
+                acc.Previews.AddRange(parsed.Previews);
+
+                if (acc.LatestPostAt is null || (parsed.CreatedAt.HasValue && parsed.CreatedAt > acc.LatestPostAt))
+                {
+                    acc.LatestPostAt = parsed.CreatedAt;
+                    acc.LatestPostText = parsed.Text;
+                    acc.LatestPostUrl = parsed.PostUrl;
+                }
+            }
+
+            var nextCursor = GetString(doc.RootElement, "cursor");
+            if (count == 0 || string.IsNullOrWhiteSpace(nextCursor) ||
+                string.Equals(nextCursor, cursor, StringComparison.Ordinal))
+                break;
+
+            cursor = nextCursor;
+        }
+    }
+
+    private async Task<List<BskyPostData>> FetchAuthorMediaPostsAsync(string did, CancellationToken ct)
+    {
+        var result = new List<BskyPostData>();
+        var url = $"{PublicApiBase}/app.bsky.feed.getAuthorFeed?actor={Uri.EscapeDataString(did)}&filter=posts_with_media&limit=5";
         using var doc = await GetJsonAsync(url, ct);
-        if (doc is null || !doc.RootElement.TryGetProperty("feed", out var feedArr)) return;
+        if (doc is null || !doc.RootElement.TryGetProperty("feed", out var feedArr)) return result;
 
         foreach (var item in feedArr.EnumerateArray())
         {
+            // Skip reposts so we only attach artwork authored by the Artist
+            if (item.TryGetProperty("reason", out _)) continue;
             if (!item.TryGetProperty("post", out var postEl)) continue;
+
             var parsed = ParsePostElement(postEl);
-            if (parsed is null || string.IsNullOrWhiteSpace(parsed.AuthorDid)) continue;
+            if (parsed is null || !string.Equals(parsed.AuthorDid, did, StringComparison.Ordinal))
+                continue;
 
-            if (!map.TryGetValue(parsed.AuthorDid, out var acc))
-            {
-                acc = new CandidateAccumulator(parsed.AuthorDid, parsed.AuthorHandle ?? string.Empty);
-                map[parsed.AuthorDid] = acc;
-            }
-
-            acc.DisplayName ??= parsed.AuthorDisplayName;
-            acc.AvatarUrl ??= parsed.AuthorAvatar;
-            acc.HasNsfwLabel |= parsed.HasNsfwLabel || ArtistNormalizer.HasAdultContentSignal(parsed.Text);
-            acc.FacetUrls.AddRange(parsed.FacetUrls);
-            acc.Previews.AddRange(parsed.Previews);
-
-            if (acc.LatestPostAt is null || (parsed.CreatedAt.HasValue && parsed.CreatedAt > acc.LatestPostAt))
-            {
-                acc.LatestPostAt = parsed.CreatedAt;
-                acc.LatestPostText = parsed.Text;
-                acc.LatestPostUrl = parsed.PostUrl;
-            }
+            result.Add(parsed);
         }
+
+        return result;
     }
 
     private async Task CollectFromActorSearchAsync(

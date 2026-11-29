@@ -3,9 +3,10 @@ using ArtFind.Core.Domain;
 namespace ArtFind.Core.Adapters;
 
 public sealed record SourceSyncOptions(
-    int MaxArtists = 80,
+    int MaxArtists = 120,
     ISet<string>? OptOutExternalIds = null,
-    ISet<string>? OptOutHandles = null
+    ISet<string>? OptOutHandles = null,
+    ISet<string>? EvictedIds = null
 );
 
 /// <summary>
