@@ -60,7 +60,7 @@ const ALLOWED_THUMB_HOST_SUFFIXES = [
 ];
 
 const NSFW_LABELS = new Set(["porn", "sexual", "nudity", "graphic-media", "nsfw"]);
-const ADULT_RE = /🔞|(?<!\w)(?:18\+|\+18)(?!\w)|\b(?:nsfw|adults?[- ]only|adult content|no minors|minors dni)\b/i;
+const ADULT_RE = /🔞|(?<!\w)(?:18\+|\+18)(?!\w)|\b(?:nsfw|adults?[- ]only|adult content|no minors|minors dni|furry|fursona|anthro)\b/i;
 const NOT_ADULT_RE = /\b(?:no\s+(?:nsfw|adult content)|nsfw[- ]free)\b|\bsfw\s*\(nsfw on [^)]*\)/gi;
 const OPTOUT_RE = /(?:#noartfind|#noindex|do not index|no scraping|no aggregators)/i;
 const CLOSED_RE = /\b(?:commissions?\s*(?:are\s*)?(?:closed|paused|full|unavailable)|comms?\s*[:\-]?\s*(?:closed|full|waitlist))\b/i;
@@ -523,13 +523,13 @@ function corsHeaders(origin: string): Record<string, string> {
 }
 
 const DEFAULT_STYLE_TAGS = [
-  "anime", "pixel-art", "chibi", "watercolor", "semi-realistic",
-  "realistic", "furry", "fantasy", "sci-fi", "cartoon", "sketch", "painterly",
+  "anime", "semi-realistic", "chibi", "pixel-art", "cartoon",
+  "comic", "fantasy", "furry", "watercolor", "minimalist",
 ];
 
 const DEFAULT_CATEGORY_TAGS = [
-  "character-art", "portrait", "illustration", "emote",
-  "vtuber", "reference-sheet", "landscape", "comic", "icon",
+  "character-art", "portrait", "vtuber", "emotes",
+  "illustration", "reference-sheet", "concept-art", "book-cover",
 ];
 
 async function handleClassify(request: Request, env: Env, corsOrigin: string): Promise<Response> {
@@ -567,7 +567,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
   const allowedCategories = (body.allowedCategoryTags?.length ? body.allowedCategoryTags : DEFAULT_CATEGORY_TAGS)
     .map((t) => t.toLowerCase().trim());
 
-  const contentHash = await sha256Hex(`combined|${model}|${parsed.toString()}|${bioText}`);
+  const contentHash = await sha256Hex(`combined-v2|${model}|${parsed.toString()}|${bioText}`);
   const hasSupabase = Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 
   if (hasSupabase) {
@@ -596,8 +596,8 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
   const prompt = [
     "You are moderating and tagging a visual artist's commission preview image for an art directory.",
     `Artist bio snippet: ${bioText || "(none)"}`,
-    "Classify whether this image contains explicit adult/NSFW content (nudity, sexually explicit poses, gore).",
-    "Normal illustrations, portraits, stylized fantasy, and clothed characters are 'sfw'.",
+    "Classify whether this image should be rated 'nsfw'. Rate as 'nsfw' if it contains ANY of: explicit adult/NSFW content (nudity, sexually explicit poses, gore) OR furry / anthropomorphic animal character art (fursonas, anthro characters).",
+    "Normal human illustrations, portraits, stylized fantasy, and clothed non-furry characters are 'sfw'.",
     `Pick 0 to 3 styleTags strictly from: ${allowedStyles.join(", ")}.`,
     `Pick 0 to 2 categoryTags strictly from: ${allowedCategories.join(", ")}.`,
     'Reply ONLY with compact JSON: {"rating":"sfw"|"nsfw"|"uncertain","confidence":0.0,"styleTags":[],"categoryTags":[],"reason":"short phrase"}',
@@ -633,12 +633,16 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     typeof rawCandidate === "string" ? rawCandidate : JSON.stringify(rawCandidate)
   ).trim();
   const parsedOut = parseClassifierOutput(rawText, allowedStyles, allowedCategories);
+  const enforcedRating: "sfw" | "nsfw" | "uncertain" =
+    parsedOut.styleTags.includes("furry") || hasAdultSignal(bioText)
+      ? "nsfw"
+      : parsedOut.rating;
 
   const response: ClassifyResponse = {
     cached: false,
     contentHash,
     modelVersion: model,
-    rating: parsedOut.rating,
+    rating: enforcedRating,
     confidence: parsedOut.confidence,
     styleTags: parsedOut.styleTags,
     categoryTags: parsedOut.categoryTags,
