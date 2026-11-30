@@ -60,7 +60,7 @@ const ALLOWED_THUMB_HOST_SUFFIXES = [
 ];
 
 const NSFW_LABELS = new Set(["porn", "sexual", "nudity", "graphic-media", "nsfw"]);
-const ADULT_RE = /🔞|(?<!\w)(?:18\+|\+18)(?!\w)|\b(?:nsfw|adults?[- ]only|adult content|no minors|minors dni|furry|fursona|anthro)\b/i;
+const ADULT_RE = /🔞|(?<!\w)(?:18\+|\+18|r-?18)(?!\w)|\b(?:nsfw|adults?[- ]only|adult content|no minors|minors dni|lewd|fetish|ecchi)\b/i;
 const NOT_ADULT_RE = /\b(?:no\s+(?:nsfw|adult content)|nsfw[- ]free)\b|\bsfw\s*\(nsfw on [^)]*\)/gi;
 const OPTOUT_RE = /(?:#noartfind|#noindex|do not index|no scraping|no aggregators)/i;
 const CLOSED_RE = /\b(?:commissions?\s*(?:are\s*)?(?:closed|paused|full|unavailable)|comms?\s*[:\-]?\s*(?:closed|full|waitlist))\b/i;
@@ -567,7 +567,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
   const allowedCategories = (body.allowedCategoryTags?.length ? body.allowedCategoryTags : DEFAULT_CATEGORY_TAGS)
     .map((t) => t.toLowerCase().trim());
 
-  const contentHash = await sha256Hex(`combined-v2|${model}|${parsed.toString()}|${bioText}`);
+  const contentHash = await sha256Hex(`combined-v3|${model}|${parsed.toString()}|${bioText}`);
   const hasSupabase = Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 
   if (hasSupabase) {
@@ -596,8 +596,10 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
   const prompt = [
     "You are moderating and tagging a visual artist's commission preview image for an art directory.",
     `Artist bio snippet: ${bioText || "(none)"}`,
-    "Classify whether this image should be rated 'nsfw'. Rate as 'nsfw' if it contains ANY of: explicit adult/NSFW content (nudity, sexually explicit poses, gore) OR furry / anthropomorphic animal character art (fursonas, anthro characters).",
-    "Normal human illustrations, portraits, stylized fantasy, and clothed non-furry characters are 'sfw'.",
+    "Evaluate the image carefully for adult or suggestive content (applying the exact same standard to both human and furry/anthro characters):",
+    "- Rate 'nsfw' if it contains nudity, sexually explicit or provocative poses, lingerie/fetish themes, lewd/suggestive focus, or graphic gore.",
+    "- Rate 'uncertain' if it is borderline suggestive (e.g., revealing swimwear, pinup framing).",
+    "- Rate 'sfw' for normal clothed illustrations, portraits, stylized fantasy, and wholesome/clothed furry or anthro characters (do NOT mark furry art nsfw unless it is actually suggestive or explicit).",
     `Pick 0 to 3 styleTags strictly from: ${allowedStyles.join(", ")}.`,
     `Pick 0 to 2 categoryTags strictly from: ${allowedCategories.join(", ")}.`,
     'Reply ONLY with compact JSON: {"rating":"sfw"|"nsfw"|"uncertain","confidence":0.0,"styleTags":[],"categoryTags":[],"reason":"short phrase"}',
@@ -634,9 +636,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
   ).trim();
   const parsedOut = parseClassifierOutput(rawText, allowedStyles, allowedCategories);
   const enforcedRating: "sfw" | "nsfw" | "uncertain" =
-    parsedOut.styleTags.includes("furry") || hasAdultSignal(bioText)
-      ? "nsfw"
-      : parsedOut.rating;
+    hasAdultSignal(bioText) ? "nsfw" : parsedOut.rating;
 
   const response: ClassifyResponse = {
     cached: false,
