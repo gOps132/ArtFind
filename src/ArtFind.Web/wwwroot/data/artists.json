@@ -1,9 +1,934 @@
 {
-  "generatedAt": "2026-11-27T06:50:52.292299+00:00",
+  "generatedAt": "2026-11-30T14:23:02.028833+00:00",
   "activePlatforms": [
-    "bluesky"
+    "bluesky",
+    "mastodon"
   ],
   "artists": [
+    {
+      "id": "bluesky:did:plc:x7hgvrpcw5jjr6cpb72qhp7j",
+      "displayName": "Dliok \u30FB\u1D25\u30FBVGen Comms open!",
+      "bioSnippet": "Available for work! \uD83C\uDF1F Illustrator, who loves to paint animals and characters \uD83C\uDF8F Contact me Hola.dliok@gmail.com Pfp by @kurippu",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:x7hgvrpcw5jjr6cpb72qhp7j/bafkreihqbmptjnhuipbsqnos6pcgyn3zfwx3axoawk2bismir7ub7znovu",
+      "artistPageUrl": "https://vgen.co/dliok",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [],
+      "categoryTags": [
+        "character-art",
+        "portrait"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:x7hgvrpcw5jjr6cpb72qhp7j/bafkreif3gmb43c45hd3hucwlvayddl6gn2sbhx3scv7ooweaq6aumcidly",
+          "altText": "Pet portrait of Ellie surrounded by carnations",
+          "aspectWidth": 1400,
+          "aspectHeight": 1900,
+          "sourcePostUrl": "https://bsky.app/profile/dliok.bsky.social/post/3mze6bvtn6c2j"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:x7hgvrpcw5jjr6cpb72qhp7j/bafkreiajsnducfgzrmw53b4k3k7yjrxmhecpbvcd7nxkmwqjacvdxakabm",
+          "altText": "Portrait of Jessie surrounded by small flowers",
+          "aspectWidth": 1400,
+          "aspectHeight": 1400,
+          "sourcePostUrl": "https://bsky.app/profile/dliok.bsky.social/post/3mze6bvtn6c2j"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:x7hgvrpcw5jjr6cpb72qhp7j/bafkreielmll6tq3vfhuhuccycs5zcr5fahx5oegops3vx7g6qzthpc4uf4",
+          "altText": "This is Machi, a kitten resting among pink hydrangeas",
+          "aspectWidth": 1436,
+          "aspectHeight": 1063,
+          "sourcePostUrl": "https://bsky.app/profile/dliok.bsky.social/post/3mze6bvtn6c2j"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:x7hgvrpcw5jjr6cpb72qhp7j/bafkreifppq63hgczm2qzq3pkuuuxpjof4jtuv2vi4b6tmeitcvn5ldjd2a",
+          "altText": "Pet portrait of Lyna and Cody, Cody is the owner of the adventurer\u0027s shop and Lyna is his assistant, both offer potions, cheese, pears, seeds and milk",
+          "aspectWidth": 1604,
+          "aspectHeight": 1208,
+          "sourcePostUrl": "https://bsky.app/profile/dliok.bsky.social/post/3mze6bvtn6c2j"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:x7hgvrpcw5jjr6cpb72qhp7j",
+          "handle": "dliok.bsky.social",
+          "profileUrl": "https://bsky.app/profile/dliok.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/dliok.bsky.social/post/3mze6bvtn6c2j"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:x7hgvrpcw5jjr6cpb72qhp7j",
+        "handle": "dliok.bsky.social",
+        "profileUrl": "https://bsky.app/profile/dliok.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/dliok.bsky.social/post/3mze6bvtn6c2j"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:4qihofcwtv4blziu522kca75",
+      "displayName": "Auricstar",
+      "bioSnippet": "\u2728 Digital Artist | Semi-realism, Pixel Art! \u2728 Commissions OPEN! All info \u002B TOS on my site https://auricstar.carrd.co",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:4qihofcwtv4blziu522kca75/bafkreiajnt4l7npds7leqoy27iz2n65qap3cfavpj6etpn5uxrxcftvola",
+      "artistPageUrl": "https://auricstar.carrd.co",
+      "artistPageType": "Carrd",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "semi-realistic",
+        "pixel-art",
+        "comic",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "illustration"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4qihofcwtv4blziu522kca75/bafkreiehnngfkpgdw3ys3ckn3vwtes74ud5owrtipxybxgkueiaf3p6rym",
+          "altText": "",
+          "aspectWidth": 1500,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/auricstar1.bsky.social/post/3luqfgzjmwc2h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4qihofcwtv4blziu522kca75/bafkreiaeb7aulnhbmjfvjn7ifzbmrbkk5hfemuopd7nqvpmbufyelhl6t4",
+          "altText": "",
+          "aspectWidth": 1426,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/auricstar1.bsky.social/post/3luqfgzjmwc2h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4qihofcwtv4blziu522kca75/bafkreifmlgal6ywk7sbyfaglzbkvcxpxagj56rkc3pcd3eb77mhpdp7dzm",
+          "altText": "",
+          "aspectWidth": 1500,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/auricstar1.bsky.social/post/3luqfgzjmwc2h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4qihofcwtv4blziu522kca75/bafkreidrzmhnbkff5rnc542bzyv5z6b3gpt4jg6ruy7cgriki6pay4xbdq",
+          "altText": "",
+          "aspectWidth": 1500,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/auricstar1.bsky.social/post/3luqfgzjmwc2h"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:4qihofcwtv4blziu522kca75",
+          "handle": "auricstar1.bsky.social",
+          "profileUrl": "https://bsky.app/profile/auricstar1.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/auricstar1.bsky.social/post/3luqfgzjmwc2h"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:4qihofcwtv4blziu522kca75",
+        "handle": "auricstar1.bsky.social",
+        "profileUrl": "https://bsky.app/profile/auricstar1.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/auricstar1.bsky.social/post/3luqfgzjmwc2h"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:tqggmrwru3brv4gymehhlp66",
+      "displayName": "Chibi the Absol (Commissions OPEN!)",
+      "bioSnippet": "(06/23/1990) \uD83C\uDF82 En-By Any pronoun(NOT LADY) \uD83D\uDC9B\uD83E\uDD0D\uD83D\uDC9C\uD83D\uDDA4 Panromantic \uD83D\uDC97\uD83D\uDC9B\uD83D\uDC99 Demisexual \uD83E\uDD0D\uD83D\uDDA4\uD83D\uDC9C\uD83E\uDD0D Furry artist \uD83D\uDC3E Autistic \u267E\uFE0F Married \uD83D\uDC8D I block AI on sight \uD83D\uDEAB Wanna support me? Feel free to donate to my Ko-Fi! ko-fi.com/hype\u2026",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:tqggmrwru3brv4gymehhlp66/bafkreictkiyqjedwie5ml3y7nsw6b57vzihc3r54iycbzddi7r25ibmv54",
+      "artistPageUrl": "https://ko-fi.com/hyperchibiabsol",
+      "artistPageType": "Kofi",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi",
+        "fantasy",
+        "furry"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": {
+        "minUsd": 500,
+        "maxUsd": null,
+        "rawText": "From $500"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:tqggmrwru3brv4gymehhlp66/bafkreicbzgc2bevtljfbfa4psrnghjtonvpaorpvwllrt4agkhemi3o6iy",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social/post/3miwdbm4jkk2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:tqggmrwru3brv4gymehhlp66/bafkreicrfotizem5423ypf3qrxuruaqirglltvdn72ea2jh7xpjp5wat64",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1363,
+          "sourcePostUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social/post/3miwdbm4jkk2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:tqggmrwru3brv4gymehhlp66/bafkreiaoy76wkru3zxu6vsoey2own3yhbeexhwkkr5npdvry4pyr4feu7i",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1910,
+          "sourcePostUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social/post/3miwdbm4jkk2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:tqggmrwru3brv4gymehhlp66/bafkreie5wjkbrk7wc7v4g3mk5jsxr5qyxdkve7n7v3i6rayalhq2hc43eu",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1122,
+          "sourcePostUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social/post/3miwdbm4jkk2g"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:tqggmrwru3brv4gymehhlp66",
+          "handle": "chibi-the-absol.bsky.social",
+          "profileUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social/post/3miwdbm4jkk2g"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:tqggmrwru3brv4gymehhlp66",
+        "handle": "chibi-the-absol.bsky.social",
+        "profileUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/chibi-the-absol.bsky.social/post/3miwdbm4jkk2g"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:vmwc2i4ilj4syo7mzv2dd3vc",
+      "displayName": "Herostrain\u2122 \u23F1 (VTuber)",
+      "bioSnippet": "3D animator, #VTuber modeler, Twitch Affiliate. He/Him Creator of Buddies, those 3D chibi babies! Commissions OPEN! \u2705 https://vgen.co/Herostrain \uD83D\uDC40 herostrain.carrd.co",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:vmwc2i4ilj4syo7mzv2dd3vc/bafkreiarlbb3sm5v7iftotpizcqd4jzry772cvlr6fvntvffqu42il6pru",
+      "artistPageUrl": "https://vgen.co/Herostrain",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art",
+        "vtuber",
+        "emotes"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vmwc2i4ilj4syo7mzv2dd3vc/bafkreibcx4dbcneavd5zdacmwpjxlfde7i65lexv4cjhj4zlfpgrglvpwe",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/herostrain.bsky.social/post/3mdte3wezz227"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vmwc2i4ilj4syo7mzv2dd3vc/bafkreifdur3mq7p2himx7427uhog33mxodja7niz53coratskbroqg34gq",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/herostrain.bsky.social/post/3mdte3wezz227"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vmwc2i4ilj4syo7mzv2dd3vc/bafkreihqlsvsjiijay5zuraboooxlklzj3cb7hkj2vyg4ybmbgdlnfckmm",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/herostrain.bsky.social/post/3mdte3wezz227"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vmwc2i4ilj4syo7mzv2dd3vc/bafkreif56e3ootvsts7qa5i7nfq4b35y3oydnbfqd56wpnkawwfrrlxbvy",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/herostrain.bsky.social/post/3mdte3wezz227"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:vmwc2i4ilj4syo7mzv2dd3vc",
+          "handle": "herostrain.bsky.social",
+          "profileUrl": "https://bsky.app/profile/herostrain.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/herostrain.bsky.social/post/3mdte3wezz227"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:vmwc2i4ilj4syo7mzv2dd3vc",
+        "handle": "herostrain.bsky.social",
+        "profileUrl": "https://bsky.app/profile/herostrain.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/herostrain.bsky.social/post/3mdte3wezz227"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:retz2x3wval4zfgahxijq3k2",
+      "displayName": "arimenne",
+      "bioSnippet": "Hello~! I\u0027m arimenne, a chibi artist!! (Commissions open)",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:retz2x3wval4zfgahxijq3k2/bafkreiee3cntofy4yfiydxuuqmeyulxaukhltl372zzdzskzyd7pyu2lrm",
+      "artistPageUrl": "https://bsky.app/profile/arimenne.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi"
+      ],
+      "categoryTags": [],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:retz2x3wval4zfgahxijq3k2/bafkreiau36tcwqgth4ci7y7hmegu3bjyftwyeqiewxbudwy5kui4kx4zye",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/arimenne.bsky.social/post/3mfvrz6lc322h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:retz2x3wval4zfgahxijq3k2/bafkreifa7lpz5ue6xlgtjasjefbfkx2gcg2nehwx7pt2xm6ki7pazslf6i",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/arimenne.bsky.social/post/3mfvrz6lc322h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:retz2x3wval4zfgahxijq3k2/bafkreibc6qkumdsdspqobciejvhec4nnajmdfj35k6mde737w2gdoskp6u",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/arimenne.bsky.social/post/3mfvrz6lc322h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:retz2x3wval4zfgahxijq3k2/bafkreifizlr2sxtvfbia2f3fd67rwdb3h2ld2eytoqceafnb2avlqnoc3a",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/arimenne.bsky.social/post/3mfvrz6lc322h"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:retz2x3wval4zfgahxijq3k2",
+          "handle": "arimenne.bsky.social",
+          "profileUrl": "https://bsky.app/profile/arimenne.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/arimenne.bsky.social/post/3mfvrz6lc322h"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:retz2x3wval4zfgahxijq3k2",
+        "handle": "arimenne.bsky.social",
+        "profileUrl": "https://bsky.app/profile/arimenne.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/arimenne.bsky.social/post/3mfvrz6lc322h"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:yvlbmriyjdfduvvyd2r2x3fo",
+      "displayName": "Galaxystarwolfox",
+      "bioSnippet": "CHIBI ART COMMISSIONS OPEN https://linkin.bio/galaxystarwolfox/",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:yvlbmriyjdfduvvyd2r2x3fo/bafkreic2bibtmtz6hmkoofqtz6pupmc5hgxpyosz7lihk4kfpaguhm3quy",
+      "artistPageUrl": "https://linkin.bio/galaxystarwolfox",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "semi-realistic",
+        "chibi",
+        "furry"
+      ],
+      "categoryTags": [
+        "illustration"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yvlbmriyjdfduvvyd2r2x3fo/bafkreif5wc4stvogwjid55esewvdjgjjs4odfeua7n4nz74jqtrwzoefpe",
+          "altText": "",
+          "aspectWidth": 1440,
+          "aspectHeight": 1800,
+          "sourcePostUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social/post/3lgcqyzccps2v"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yvlbmriyjdfduvvyd2r2x3fo/bafkreigeatmip6xyaqnbv7np5i7nge3qhkzhexevuftz4vt6f5abipvugy",
+          "altText": "",
+          "aspectWidth": 1440,
+          "aspectHeight": 1800,
+          "sourcePostUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social/post/3lgcqyzccps2v"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yvlbmriyjdfduvvyd2r2x3fo/bafkreiahqo7dhkxrx5iuoky3sk6k6swhzaburosuvzxqbm5tebewpoa2je",
+          "altText": "",
+          "aspectWidth": 1440,
+          "aspectHeight": 1800,
+          "sourcePostUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social/post/3lgcqyzccps2v"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yvlbmriyjdfduvvyd2r2x3fo/bafkreiconvol3bogbdbkdgznue2wbxahx5cfhfrfwgoeq2a3t2ume2lfaq",
+          "altText": "",
+          "aspectWidth": 1440,
+          "aspectHeight": 1800,
+          "sourcePostUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social/post/3lgcqyzccps2v"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:yvlbmriyjdfduvvyd2r2x3fo",
+          "handle": "galaxystarwolfox.bsky.social",
+          "profileUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social/post/3lgcqyzccps2v"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:yvlbmriyjdfduvvyd2r2x3fo",
+        "handle": "galaxystarwolfox.bsky.social",
+        "profileUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/galaxystarwolfox.bsky.social/post/3lgcqyzccps2v"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:jsv6jun6rpixocqw366ekye2",
+      "displayName": "Flygohr \uD83C\uDFA8\uD83C\uDFB2\u2712\uFE0F",
+      "bioSnippet": "I\u0027m Gabriele, he/they \u2022 I\u0027m a fantasy / sci-fi character artist Commissions: OPEN (info@flygohr.com or links below)",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:jsv6jun6rpixocqw366ekye2/bafkreihrmddti4t3nxaexangvbe2iw2q3joo55x5urdudtof5ap5pfeiyu",
+      "artistPageUrl": "https://www.flygohr.com",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jsv6jun6rpixocqw366ekye2/bafkreibhaetxh2gdetajaapixbmxki47obr4iuimjib4g6gzz5olfjbdhe",
+          "altText": "Digital fantasy illustration featuring a reference character sheet: Khelben in an action pose in the center, brandishing a sword and casting a ball of light. To the right, his owl familiar. To the left, his spellbook and his conjured battle pick.",
+          "aspectWidth": 1754,
+          "aspectHeight": 1240,
+          "sourcePostUrl": "https://bsky.app/profile/flygohr.com/post/3mxrpenibxkco"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jsv6jun6rpixocqw366ekye2/bafkreiagzei6wldok2p3d572ym2vii6kugebeeryaxqpqye5qn2zwbg4gm",
+          "altText": "A digital fantasy character portrait featuring a bulky dwarf artificer in steam power armor, holding up a big warhammer. His beard is made of chunky braids. The tones are blue, gray, and brown with hints of gold.",
+          "aspectWidth": 1080,
+          "aspectHeight": 1528,
+          "sourcePostUrl": "https://bsky.app/profile/flygohr.com/post/3mxrpenibxkco"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jsv6jun6rpixocqw366ekye2/bafkreicbmtyfxs3nntpoankiiui76vxjixkg7fzlifljwkzoccremk3wfy",
+          "altText": "Digital fantasy illustration featuring a waist-up fantasy portrait of a girl holding a journal between her hands. She has long, rainbow colored hair, big blue eyes with a star in each of them, and has dark carvings / tattoos on her arms and chest. Inside them, there\u0027s dark, starry space - which is also the main background of the whole piece. She is dressed in dark purples. Around her, there are blank pages and a fountain pen floating.",
+          "aspectWidth": 1080,
+          "aspectHeight": 1528,
+          "sourcePostUrl": "https://bsky.app/profile/flygohr.com/post/3mxrpenibxkco"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jsv6jun6rpixocqw366ekye2/bafkreihpkv2tqmo3wr2gsuvi3il5hiq455dkx4mzwnv4fuo5pz2rumckd4",
+          "altText": "A digital fantasy illustration featuring a group of character rendered in a semi-realistic, anime style. From left to right: human ranger with a flying squirrel pet, tengu thaumaturge, elf witch with wasp spider familiar, and a human swashbuckler. They are all dressed in clothing resembling traditional Korean garments",
+          "aspectWidth": 1920,
+          "aspectHeight": 1357,
+          "sourcePostUrl": "https://bsky.app/profile/flygohr.com/post/3mxrpenibxkco"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:jsv6jun6rpixocqw366ekye2",
+          "handle": "flygohr.com",
+          "profileUrl": "https://bsky.app/profile/flygohr.com",
+          "sourcePostUrl": "https://bsky.app/profile/flygohr.com/post/3mxrpenibxkco"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:jsv6jun6rpixocqw366ekye2",
+        "handle": "flygohr.com",
+        "profileUrl": "https://bsky.app/profile/flygohr.com",
+        "sourcePostUrl": "https://bsky.app/profile/flygohr.com/post/3mxrpenibxkco"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:n43vd6potcfwopar5catwnui",
+      "displayName": "Mela_deVoid",
+      "bioSnippet": "Mela | \uD83C\uDDF5\uD83C\uDDF1 | she/her | Artist - Character Design |COMMISSIONS OPEN| To Do List: 1. Learn to fly 2. Fly away I\u0027m very on and off #art",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:n43vd6potcfwopar5catwnui/bafkreid35uc6tfkhkzzmxhux46rdjhvpb7tzv7kfu7fvnthqciuzjc7d6q",
+      "artistPageUrl": "https://bsky.app/profile/mela-devoid.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:n43vd6potcfwopar5catwnui/bafkreiezq27ep5jzyt2eixyw76kq34nypasbn37543ublfi4z6q5ln24pa",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1904,
+          "sourcePostUrl": "https://bsky.app/profile/mela-devoid.bsky.social/post/3lq6asfkme22e"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:n43vd6potcfwopar5catwnui/bafkreigr3kaxd5z4hmda7y4vx56x27tzrdnoghoriv35gghv3ek7srmgae",
+          "altText": "",
+          "aspectWidth": 1050,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/mela-devoid.bsky.social/post/3lq6asfkme22e"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:n43vd6potcfwopar5catwnui/bafkreif5bfob7aiq4zkkepzgmtqtxiilmab6wfw2we3dbnwivab7n3qus4",
+          "altText": "",
+          "aspectWidth": 1050,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/mela-devoid.bsky.social/post/3lq6asfkme22e"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:n43vd6potcfwopar5catwnui/bafkreie2er7waxcqresi3fhdyrsed2bqkhizqba7k4gyhvpsmqqjog5sj4",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1904,
+          "sourcePostUrl": "https://bsky.app/profile/mela-devoid.bsky.social/post/3lq6asfkme22e"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:n43vd6potcfwopar5catwnui",
+          "handle": "mela-devoid.bsky.social",
+          "profileUrl": "https://bsky.app/profile/mela-devoid.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/mela-devoid.bsky.social/post/3lq6asfkme22e"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:n43vd6potcfwopar5catwnui",
+        "handle": "mela-devoid.bsky.social",
+        "profileUrl": "https://bsky.app/profile/mela-devoid.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/mela-devoid.bsky.social/post/3lq6asfkme22e"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:te4coqq7m2njc62pmyeqh7rw",
+      "displayName": "Emily\u2665TheColorfulLeo\u2665",
+      "bioSnippet": "Aspiring Artist and Character Designer Commissions OPEN below:\uD83D\uDC47 https://vgen.co/TheColorfulLeo",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:te4coqq7m2njc62pmyeqh7rw/bafkreifzzmpf6rgdhjicnsc2i2ao7w33eintqb26irgdwrztl2z2ynpxqq",
+      "artistPageUrl": "https://vgen.co/TheColorfulLeo",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:te4coqq7m2njc62pmyeqh7rw/bafkreic4azabvy3low2wfqkyhnsuzp6djxlsncb7zfwd3m5dsoo3n5ynwm",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1500,
+          "sourcePostUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social/post/3luudw2scf22h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:te4coqq7m2njc62pmyeqh7rw/bafkreifmg5ulvbmweyo672lx27hgroyeehtvycpjbbenkehsb6lhqmcw2i",
+          "altText": "",
+          "aspectWidth": 1440,
+          "aspectHeight": 1920,
+          "sourcePostUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social/post/3luudw2scf22h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:te4coqq7m2njc62pmyeqh7rw/bafkreig4ar3vyhwnwhxxu4sjlzjrpnfy5jvgexcqyy23ldo63pxapnficq",
+          "altText": "",
+          "aspectWidth": 1501,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social/post/3luudw2scf22h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:te4coqq7m2njc62pmyeqh7rw/bafkreif3ky6ikddmcqeau2lbqhu6rqq6jz7pehu7oenyzfdlcgqs3pt4wq",
+          "altText": "",
+          "aspectWidth": 1500,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social/post/3luudw2scf22h"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:te4coqq7m2njc62pmyeqh7rw",
+          "handle": "thecolorfulleo.bsky.social",
+          "profileUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social/post/3luudw2scf22h"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:te4coqq7m2njc62pmyeqh7rw",
+        "handle": "thecolorfulleo.bsky.social",
+        "profileUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/thecolorfulleo.bsky.social/post/3luudw2scf22h"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:xoosuuetdsra7m5nhtdoximo",
+      "displayName": "Aribly",
+      "bioSnippet": "\u2022 21 y.o anime artist | Commissions OPEN VGen: vgen.co/Aribly",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:xoosuuetdsra7m5nhtdoximo/bafkreiadbcljrkcm5rxfuo5vlrr5bylkapj7ziqht4yotmab5yd7i7662q",
+      "artistPageUrl": "https://vgen.co/Aribly",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xoosuuetdsra7m5nhtdoximo/bafkreibzw5wr4prdy7e6svm42ol3z7o7d57yb7sfi3ejxkalj6o56bkwki",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1284,
+          "sourcePostUrl": "https://bsky.app/profile/aribly.bsky.social/post/3mvaxqr77ns2q"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xoosuuetdsra7m5nhtdoximo/bafkreieaizycjy4odgt2msdlbyw7pwzb4jj6w2wix2xzynpskfr3zlubuy",
+          "altText": "",
+          "aspectWidth": 4000,
+          "aspectHeight": 4000,
+          "sourcePostUrl": "https://bsky.app/profile/aribly.bsky.social/post/3mvaxqr77ns2q"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xoosuuetdsra7m5nhtdoximo/bafkreibgc3s3jsaqyjq7fhglm2nbyafxvyrojwiymssi2466rwzejze6oe",
+          "altText": "",
+          "aspectWidth": 2827,
+          "aspectHeight": 3999,
+          "sourcePostUrl": "https://bsky.app/profile/aribly.bsky.social/post/3mvaxqr77ns2q"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:xoosuuetdsra7m5nhtdoximo/bafkreihbqvcp4gu2dptowb5l3zzp2gcgfewfizorddyqpgdwjhtcc4ciry",
+          "altText": "",
+          "aspectWidth": 1463,
+          "aspectHeight": 2048,
+          "sourcePostUrl": "https://bsky.app/profile/aribly.bsky.social/post/3mvaxqr77ns2q"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:xoosuuetdsra7m5nhtdoximo",
+          "handle": "aribly.bsky.social",
+          "profileUrl": "https://bsky.app/profile/aribly.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/aribly.bsky.social/post/3mvaxqr77ns2q"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:xoosuuetdsra7m5nhtdoximo",
+        "handle": "aribly.bsky.social",
+        "profileUrl": "https://bsky.app/profile/aribly.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/aribly.bsky.social/post/3mvaxqr77ns2q"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:lwor7an6ehszok4ro32tgl3i",
+      "displayName": "Maru-n \uD83E\uDD8A\u2615\uFE0F | Comms OPEN",
+      "bioSnippet": "Freelance Manga Artist | \u6F2B\u753B\u5BB6\u3001\u30A4\u30E9\u30B9\u30C8\u30EC\u30FC\u30BF\u30FC\u3002 Smol Coffee Bean Fox \uD83E\uDD8A\u2615 \uD83C\uDDF5\uD83C\uDDF9/\uD83C\uDDEC\uD83C\uDDE7 OK / \uD83C\uDDEF\uD83C\uDDF5 \u5C11\u3057\u8A71\u3059\u3053\u3068\u304C\u3067\u304D\u308B Open for commission/commercial work: \u2615 https://maru-n.com \u2615 https://vgen.co/maru_n \u2615 https://twitch.tv/maru_n \uD83D\uDED2 https://ko-\u2026",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:lwor7an6ehszok4ro32tgl3i/bafkreiand2ap3t5c5advb4enaplod5azybhpx7vk7roaga6fmkui3i7taa",
+      "artistPageUrl": "https://vgen.co/maru_n",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime",
+        "comic",
+        "cartoon",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "emotes",
+        "illustration",
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lwor7an6ehszok4ro32tgl3i/bafkreiffrhnfxumycngbjvn63h7mdubu2l5kmjnfd5wl7lg4xemi223yse",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/maru-n.bsky.social/post/3n3bydiedoc2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lwor7an6ehszok4ro32tgl3i/bafkreihy3f3h5lih5zg7rskjgopf7nae3axgob7lk4fubmt7b3f7bo4ldy",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/maru-n.bsky.social/post/3n3bydiedoc2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lwor7an6ehszok4ro32tgl3i/bafkreicgd7hqtxmiw4w3wr7o65x7ui6jynlh4oylw3xnl3gc3ek5ibwnm4",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1247,
+          "sourcePostUrl": "https://bsky.app/profile/maru-n.bsky.social/post/3n2glkfdnkk2q"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lwor7an6ehszok4ro32tgl3i/bafkreiceg2nz74guhq5mtjko5tf4lojnvbcmvykz2c56gwq7kaztd2t2zi",
+          "altText": "",
+          "aspectWidth": 3000,
+          "aspectHeight": 4000,
+          "sourcePostUrl": "https://bsky.app/profile/maru-n.bsky.social/post/3n272pazbb226"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:lwor7an6ehszok4ro32tgl3i",
+          "handle": "maru-n.bsky.social",
+          "profileUrl": "https://bsky.app/profile/maru-n.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/maru-n.bsky.social/post/3n3ji7soowk22"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T10:05:10.234+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:lwor7an6ehszok4ro32tgl3i",
+        "handle": "maru-n.bsky.social",
+        "profileUrl": "https://bsky.app/profile/maru-n.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/maru-n.bsky.social/post/3n3ji7soowk22"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:ynl4krzl7fvv66gkwfe3c6cw",
+      "displayName": "Tev\u00E1 [TJ] Baker",
+      "bioSnippet": "Artist, Electrician, Nudist, Tech-Priest Heretek (I Work with AI)",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:ynl4krzl7fvv66gkwfe3c6cw/bafkreidoriugwcrfkzujbbyzqzpy42avpsjmhsmuaq2bkoftv4k2spxeee",
+      "artistPageUrl": "https://ko-fi.com/thomasjbaker",
+      "artistPageType": "Kofi",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "cartoon",
+        "fantasy",
+        "furry"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": {
+        "minUsd": 80,
+        "maxUsd": null,
+        "rawText": "From $80"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ynl4krzl7fvv66gkwfe3c6cw/bafkreih3cidwbokbgisbq63lwklz7shyzhoqv7dvfa2ov5xd3fb72nwmrm",
+          "altText": "A woman with a red hat and green scarf holds an acorn with a straw in it, standing against a beige background.",
+          "aspectWidth": 894,
+          "aspectHeight": 894,
+          "sourcePostUrl": "https://bsky.app/profile/thomasjbaker.bsky.social/post/3n3jgqu7g4r2s"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ynl4krzl7fvv66gkwfe3c6cw/bafkreibp2lcci4xqurzmnwbb7fhjjfadddzmh7k7hlai5wgwhhflqfl7ji",
+          "altText": "A woman with a yellow bow runs while holding a purple and yellow flower-like object, wearing a green top and a large bushy tail.",
+          "aspectWidth": 894,
+          "aspectHeight": 894,
+          "sourcePostUrl": "https://bsky.app/profile/thomasjbaker.bsky.social/post/3n3jexmdfat2t"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ynl4krzl7fvv66gkwfe3c6cw/bafkreia5n2qiehjmvdeeltiavq23mntqqtt4mxmef5cpae4tmcec6zshle",
+          "altText": "A giraffe wearing glasses and a purple scarf is sitting and reading a book against a beige background.",
+          "aspectWidth": 1086,
+          "aspectHeight": 1086,
+          "sourcePostUrl": "https://bsky.app/profile/thomasjbaker.bsky.social/post/3n3jddpysk52a"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ynl4krzl7fvv66gkwfe3c6cw/bafkreideymay7cnm3j4spcv3v53hiyhjlxpcqv3ynev2v6ejtptsgf2wpe",
+          "altText": "A cheerful woman with glasses and brown hair makes a peace sign while standing on a colorful geometric background.",
+          "aspectWidth": 894,
+          "aspectHeight": 894,
+          "sourcePostUrl": "https://bsky.app/profile/thomasjbaker.bsky.social/post/3n3jbrmzzw223"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:ynl4krzl7fvv66gkwfe3c6cw",
+          "handle": "thomasjbaker.bsky.social",
+          "profileUrl": "https://bsky.app/profile/thomasjbaker.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/thomasjbaker.bsky.social/post/3n3jgqu7g4r2s"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T09:38:54.680712+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:ynl4krzl7fvv66gkwfe3c6cw",
+        "handle": "thomasjbaker.bsky.social",
+        "profileUrl": "https://bsky.app/profile/thomasjbaker.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/thomasjbaker.bsky.social/post/3n3jgqu7g4r2s"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:4nmmt4447furlsa2rlgffszs",
+      "displayName": "Klemontines420\u003C3--COMMS OPEN",
+      "bioSnippet": "i like to make comics and cartoons and i also like to draw animals, mostly cats, but also others :3 Comm info is on my carrd i do [18\u002B/SFW] work on this page \u003C3",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:4nmmt4447furlsa2rlgffszs/bafkreiaidetnwqxeg5inynbhpzuy7vtyua6wyqp4tygnsxnuw667epns6i",
+      "artistPageUrl": "https://klemontines.carrd.co",
+      "artistPageType": "Carrd",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "cartoon",
+        "comic",
+        "fantasy",
+        "furry"
+      ],
+      "categoryTags": [
+        "character-art",
+        "illustration"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4nmmt4447furlsa2rlgffszs/bafkreia232qn3pon2brx563vfejdp6h6rumqrwqcybvfkswa3qu4rxbyo4",
+          "altText": "",
+          "aspectWidth": 1000,
+          "aspectHeight": 500,
+          "sourcePostUrl": "https://bsky.app/profile/klemontines420.bsky.social/post/3n3jg4nzmek2w"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4nmmt4447furlsa2rlgffszs/bafkreieghux6h45fhjbma4aep4tsaxox6fxwyw3cpujnty3swn6u2is6zu",
+          "altText": "",
+          "aspectWidth": 1000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/klemontines420.bsky.social/post/3n2x6wvftwc2a"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4nmmt4447furlsa2rlgffszs/bafkreicyo42c4e6aiinr4sejqlqh6uj7s7qkyoeyxbr3dvacqrzwwcvatq",
+          "altText": "",
+          "aspectWidth": 1000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/klemontines420.bsky.social/post/3n2x6wvftwc2a"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4nmmt4447furlsa2rlgffszs/bafkreigg5qqwrs4ixcvt6qtqunfznry77xzhyh3cgzd3sqgmxrl4eawacy",
+          "altText": "",
+          "aspectWidth": 1000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/klemontines420.bsky.social/post/3n2x6wvftwc2a"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:4nmmt4447furlsa2rlgffszs",
+          "handle": "klemontines420.bsky.social",
+          "profileUrl": "https://bsky.app/profile/klemontines420.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/klemontines420.bsky.social/post/3n3jg4nzmek2w"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T09:27:37.198+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:4nmmt4447furlsa2rlgffszs",
+        "handle": "klemontines420.bsky.social",
+        "profileUrl": "https://bsky.app/profile/klemontines420.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/klemontines420.bsky.social/post/3n3jg4nzmek2w"
+      }
+    },
+    {
+      "id": "mastodon:mastodon.art/110816820377778412",
+      "displayName": "Vetrina \u273F",
+      "bioSnippet": "Freelance Animal \u0026 Furry Artist \u2727 Commissions OPEN! Disabled dog person \u2727 She/her #Art #Illustration #AnimalArt #FurryArt #Anthro #Comics",
+      "avatarUrl": "https://cdn.masto.host/mastodonart/accounts/avatars/110/816/820/377/778/412/original/a2e710e13716c586.png",
+      "artistPageUrl": "https://vetrinanicoleart.com",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "comic",
+        "furry",
+        "cartoon",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "illustration",
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.masto.host/mastodonart/media_attachments/files/117/695/466/312/906/860/small/b9ddc452a1f11a52.jpg",
+          "altText": "An ad for my 2027 Art Calendar. The main image is the cover page to the calendar, featuring a portrait of my springer spaniel dog fursona sipping tea. The background features several monthly calendar spreads, all featuring different pieces of my art. The text on the ad says \u00222027 Art Calendars. $25 USD w/ free shipping in the US. Preorders open until November 28th.",
+          "aspectWidth": 429,
+          "aspectHeight": 536,
+          "sourcePostUrl": "https://mastodon.art/@vetrinanicoleart/117695493904330652"
+        },
+        {
+          "thumbnailUrl": "https://cdn.masto.host/mastodonart/media_attachments/files/117/690/814/863/595/676/small/b403362e9e0f513d.jpg",
+          "altText": "An ad for my Black Friday 2026 sale featuring some of my art. The text at the top says \u0022Vetrina Nicole Art\u0027s Black Friday Sale! November 27 to December 3, 2026. Get 30% off EVERYTHING!! 2027 art calendars excluded from sale.\u0022 Text underneath a digital drawing of an anime character says \u0022Lined commissions starting at $28 USD.\u0022 Text underneath a digital painting of a tiger furry character says \u0022Painted commissions starting at $70 USD.\u0022 Text underneath a digital painting of a tiger in blue glowing water says, \u0022Art prints starting at $7 USD.\u0022 Text underneath a sticker of a zebra wearing oxygen says, \u0022Stickers \u0026 sticker sheets starting at $2.80 USD.\u0022",
+          "aspectWidth": 536,
+          "aspectHeight": 429,
+          "sourcePostUrl": "https://mastodon.art/@vetrinanicoleart/117690887086604654"
+        },
+        {
+          "thumbnailUrl": "https://cdn.masto.host/mastodonart/media_attachments/files/117/673/890/067/578/539/small/2e2683d248d90235.jpg",
+          "altText": "A work-in-progress of a digital painting by me. The painting is of a scottish fold cat furry character laying on another furry character. The cat, named Ninakfar, is laying on his back with his head leaning back slightly off the edge of the bed. He is white with blue eyes, black hair, and folded ears. He\u0027s wearing a teal and white striped shirt. The background is the peach-colored bed with strong lights and shadows.",
+          "aspectWidth": 480,
+          "aspectHeight": 480,
+          "sourcePostUrl": "https://mastodon.art/@vetrinanicoleart/117674023865718428"
+        },
+        {
+          "thumbnailUrl": "https://cdn.masto.host/mastodonart/media_attachments/files/117/645/565/238/715/558/small/1fac6d3527d616a7.jpg",
+          "altText": "Stream announcement featuring a WIP of a digital painting of two anthro characters lying on each other. The white scottish fold cat is in focus, and he\u0027s laying partly upside-down and reading a book. The text says \u0022LIVE! twitch.tv/VetrinaNicoleArt\u0022",
+          "aspectWidth": 640,
+          "aspectHeight": 360,
+          "sourcePostUrl": "https://mastodon.art/@vetrinanicoleart/117645597166628747"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "mastodon",
+          "externalId": "mastodon.art/110816820377778412",
+          "handle": "vetrinanicoleart@mastodon.art",
+          "profileUrl": "https://mastodon.art/@vetrinanicoleart",
+          "sourcePostUrl": "https://mastodon.art/@vetrinanicoleart/117695493904330652"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-28T18:31:55.095+00:00",
+      "primarySource": {
+        "platform": "mastodon",
+        "externalId": "mastodon.art/110816820377778412",
+        "handle": "vetrinanicoleart@mastodon.art",
+        "profileUrl": "https://mastodon.art/@vetrinanicoleart",
+        "sourcePostUrl": "https://mastodon.art/@vetrinanicoleart/117695493904330652"
+      }
+    },
     {
       "id": "bluesky:did:plc:55n4mdp5fgvzaguhlnlaqodi",
       "displayName": "\uD83E\uDDC8 Butter the Buttery \uD83E\uDDC8",
@@ -664,6 +1589,315 @@
       }
     },
     {
+      "id": "mastodon:mastodon.social/117659340595633979",
+      "displayName": "Alpha",
+      "bioSnippet": "Hi \uD83D\uDC4B, I\u0027m Alpha. I\u0027m new to this platform but I wish in the long run I meet nice people and make friends. My interest: Furry Art, Watching movies, Anime, Cars, Manga, Character design. Open for Commission \u2705\u2705\u2705 DM me wit\u2026",
+      "avatarUrl": "https://files.mastodon.social/accounts/avatars/117/659/340/595/633/979/original/adfeee11a91ff201.jpeg",
+      "artistPageUrl": "https://linktr.ee/Alphadonzer",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime",
+        "furry",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art",
+        "portrait",
+        "book-cover"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://files.mastodon.social/media_attachments/files/117/687/893/962/643/938/small/288269ff5f354c07.png",
+          "altText": "",
+          "aspectWidth": 502,
+          "aspectHeight": 458,
+          "sourcePostUrl": "https://mastodon.social/@Alphadonzer/117687903042356780"
+        },
+        {
+          "thumbnailUrl": "https://files.mastodon.social/media_attachments/files/117/687/894/203/945/115/small/c1570a5f06edcaf1.jpg",
+          "altText": "",
+          "aspectWidth": 349,
+          "aspectHeight": 659,
+          "sourcePostUrl": "https://mastodon.social/@Alphadonzer/117687903042356780"
+        },
+        {
+          "thumbnailUrl": "https://files.mastodon.social/media_attachments/files/117/677/509/278/951/357/small/817dbe4e595ff02e.png",
+          "altText": "",
+          "aspectWidth": 480,
+          "aspectHeight": 480,
+          "sourcePostUrl": "https://mastodon.social/@Alphadonzer/117677510243342639"
+        },
+        {
+          "thumbnailUrl": "https://files.mastodon.social/media_attachments/files/117/666/802/670/545/509/small/950f376b6054ad17.png",
+          "altText": "Anthro wolf with golden fur and green eyes standing by a pool in a pastel Vice City-style scene, wearing a mesh crop jersey and lilac shorts, holding a drink",
+          "aspectWidth": 414,
+          "aspectHeight": 555,
+          "sourcePostUrl": "https://mastodon.social/@Alphadonzer/117666812277095046"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "mastodon",
+          "externalId": "mastodon.social/117659340595633979",
+          "handle": "Alphadonzer@mastodon.social",
+          "profileUrl": "https://mastodon.social/@Alphadonzer",
+          "sourcePostUrl": "https://mastodon.social/@Alphadonzer/117677510243342639"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-25T14:18:26.206+00:00",
+      "primarySource": {
+        "platform": "mastodon",
+        "externalId": "mastodon.social/117659340595633979",
+        "handle": "Alphadonzer@mastodon.social",
+        "profileUrl": "https://mastodon.social/@Alphadonzer",
+        "sourcePostUrl": "https://mastodon.social/@Alphadonzer/117677510243342639"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:ms2ydnousfwmr4vevesxgfjf",
+      "displayName": "\uD83E\uDDA2 almsi \u2726 (VGen open)",
+      "bioSnippet": "digital illustrator/ character designer commissions open: \u2601 VGen: https://vgen.co/almsiart \u2601 Ko-fi: http://ko-fi.com/D1D4G1IB \u2601 X: https://x.com/almsiart",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:ms2ydnousfwmr4vevesxgfjf/bafkreibxwj4ogqeregjx4jbrkjvl5at7rjevxamiz2znyrkbxmkyniurcm",
+      "artistPageUrl": "https://vgen.co/almsiart",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ms2ydnousfwmr4vevesxgfjf/bafkreigsf75et6wxgiftvqzdpwxxodo4urfbdwulmmsijduvmklkdpe3ny",
+          "altText": "",
+          "aspectWidth": 2800,
+          "aspectHeight": 2700,
+          "sourcePostUrl": "https://bsky.app/profile/almsiart.bsky.social/post/3n3fbtbwt3c2t"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ms2ydnousfwmr4vevesxgfjf/bafkreiheryo3ejv57rovljws2hz56pu4rw63u5yomjxfbkv7blfoecptby",
+          "altText": "",
+          "aspectWidth": 2600,
+          "aspectHeight": 2200,
+          "sourcePostUrl": "https://bsky.app/profile/almsiart.bsky.social/post/3n3cyjpd4mk2s"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ms2ydnousfwmr4vevesxgfjf/bafkreihazbbwewtmindjkozzpelut4v7u7ptgrz5tvw5n7yfchnradrcbu",
+          "altText": "",
+          "aspectWidth": 430,
+          "aspectHeight": 840,
+          "sourcePostUrl": "https://bsky.app/profile/almsiart.bsky.social/post/3n3bstselqs2j"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ms2ydnousfwmr4vevesxgfjf/bafkreigb7s3rnojf4cg4qx332mgukfpb4eldiur34axvgkuhzdim5kkvxu",
+          "altText": "",
+          "aspectWidth": 2600,
+          "aspectHeight": 2500,
+          "sourcePostUrl": "https://bsky.app/profile/almsiart.bsky.social/post/3n2v4hac4qk2p"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:ms2ydnousfwmr4vevesxgfjf",
+          "handle": "almsiart.bsky.social",
+          "profileUrl": "https://bsky.app/profile/almsiart.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/almsiart.bsky.social/post/3n3fbtbwt3c2t"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-19T16:07:20.459+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:ms2ydnousfwmr4vevesxgfjf",
+        "handle": "almsiart.bsky.social",
+        "profileUrl": "https://bsky.app/profile/almsiart.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/almsiart.bsky.social/post/3n3fbtbwt3c2t"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:fnmhvmvumgiwwgxdzeaj7umm",
+      "displayName": "Kiaris",
+      "bioSnippet": "Senior Narrative \u0026 Character Artist | 10\u002B yrs exp (6 in Games). Focused on storytelling \u0026 lighting. Portfolio: artstation.com/kiariscosentino Commissions: vgen.co/kiaris All links: linktr.ee/Ki4ris Open to Sr roles. #Ar\u2026",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:fnmhvmvumgiwwgxdzeaj7umm/bafkreihwic3rjni2huvrghyz66dhkfdu56xj4kgmgsoxxwgvpwima2wtme",
+      "artistPageUrl": "https://vgen.co/kiaris",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "semi-realistic",
+        "comic",
+        "fantasy",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art",
+        "portrait",
+        "emotes",
+        "reference-sheet"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fnmhvmvumgiwwgxdzeaj7umm/bafkreidyiht3gab6jyxnzudgnge2qkzxwkzcd4b3wy5t3beunrgnjmnbki",
+          "altText": "",
+          "aspectWidth": 2234,
+          "aspectHeight": 1424,
+          "sourcePostUrl": "https://bsky.app/profile/kiariscosentino.bsky.social/post/3n3fgroj5tc24"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fnmhvmvumgiwwgxdzeaj7umm/bafkreiem2llcumvv7b5p5l6wazebrxk7c6oeqhxjmuak3tu3pgsfo3az4y",
+          "altText": "A 5-panel grayscale digital illustration sequence arranged in three rows, depicting a fantasy TTRPG scene with dramatic lighting and scale.\nTop left: A pale, winged dragon-like creature with a rider on its back glides over dark swirling water toward a pair of glowing eyes emerging from the shadows.\nTop right: A luminous, ethereal humanoid figure with flame-like hair and glowing runic markings across their body floats vertically amid falling light streaks.\nMiddle: A wide shot showing the small glowing figure standing inside a faint protective barrier on the bottom left, facing a massive, shadowy beast with glowing eyes and dripping tendrils rising from the mist on the right.\nBottom left: A low-angle view of the colossal dark monster towering over ruined structures in the rain, roaring upward while the tiny glowing figure hovers near its chest.\nBottom right: The glowing figure flies above the monster\u0027s head, casting luminous, rune-inscribed ribbons of light that wrap around the creature\u0027s clawed hand and face.",
+          "aspectWidth": 3200,
+          "aspectHeight": 4000,
+          "sourcePostUrl": "https://bsky.app/profile/kiariscosentino.bsky.social/post/3n2h4nqp44k26"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fnmhvmvumgiwwgxdzeaj7umm/bafkreib6nvlrnpp2qmx34g3r34zpnqzb6ztf2w5tdk4v7t7vzwrxz55vhi",
+          "altText": "A grayscale digital portrait of Sam Neill. He is shown in a three-quarter close-up with a worried and pensive expression, resting his head on his left hand. His face is finely rendered with soft brushstrokes, capturing his features and hair, while his plaid shirt is more loosely sketched. The background is a flat, neutral gray, and the signature \u0027KIARIS\u0027 is in the bottom right corner. The style is semi-realistic and painterly.",
+          "aspectWidth": 3200,
+          "aspectHeight": 4000,
+          "sourcePostUrl": "https://bsky.app/profile/kiariscosentino.bsky.social/post/3mqku57mgqs2i"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:fnmhvmvumgiwwgxdzeaj7umm",
+          "handle": "kiariscosentino.bsky.social",
+          "profileUrl": "https://bsky.app/profile/kiariscosentino.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/kiariscosentino.bsky.social/post/3n3jvla4mc22t"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T14:04:12.064+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:fnmhvmvumgiwwgxdzeaj7umm",
+        "handle": "kiariscosentino.bsky.social",
+        "profileUrl": "https://bsky.app/profile/kiariscosentino.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/kiariscosentino.bsky.social/post/3n3jvla4mc22t"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:443veyb3kpoqmyhzcwxezann",
+      "displayName": "sinew \uD83D\uDD1E https://vgen.co/sinew",
+      "bioSnippet": "\uD83D\uDCEFCommissions open -\u003E https://vgen.co/sinew \uD83C\uDF31 put on this earth to draw peen and droids \uD83C\uDFAD #ocs enjoyer, imagemaker, writer \uD83C\uDFF3\uFE0F\u200D\u26A7\uFE0Fthey/them \uD83D\uDEABAI apologists BEGONE\uD83D\uDEAB",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:443veyb3kpoqmyhzcwxezann/bafkreibxxgzbbwoetoaeap6frcdwi543sgje2jm7w663dre3ei64ukkxaq",
+      "artistPageUrl": "https://vgen.co/sinew",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:443veyb3kpoqmyhzcwxezann/bafkreiadegh53zpbuttztjv5mxuo5xv36wqgwvc5b4bpmemyhpcbggaqoa",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/sinewsandwires.bsky.social/post/3mamaj7xqzs2f"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:443veyb3kpoqmyhzcwxezann/bafkreiadknlohkllppbv6nstc3w2m2hd2rliif7zfyhvdbsffbwhccgbka",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/sinewsandwires.bsky.social/post/3mamaj7xqzs2f"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:443veyb3kpoqmyhzcwxezann/bafkreicxhdg4w5rtny6chq3u7g73lntfkeizl7ikqsrw5zjhjies6xj52a",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/sinewsandwires.bsky.social/post/3mamaj7xqzs2f"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:443veyb3kpoqmyhzcwxezann",
+          "handle": "sinewsandwires.bsky.social",
+          "profileUrl": "https://bsky.app/profile/sinewsandwires.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/sinewsandwires.bsky.social/post/3mamaj7xqzs2f"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:443veyb3kpoqmyhzcwxezann",
+        "handle": "sinewsandwires.bsky.social",
+        "profileUrl": "https://bsky.app/profile/sinewsandwires.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/sinewsandwires.bsky.social/post/3mamaj7xqzs2f"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:focr67b6gtt3y6e4lfdiongi",
+      "displayName": "yoweee.bsky.social",
+      "bioSnippet": "hello, I made some pixel art here, commissions is open, thank you ^w^\uD83D\uDE4F",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:focr67b6gtt3y6e4lfdiongi/bafkreigskuq3tmjp4bqwxh5hlh2ik5fne5kaamqo6ijwttkxxg4zqdfbe4",
+      "artistPageUrl": "https://bsky.app/profile/yoweee.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "pixel-art",
+        "fantasy",
+        "furry"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:focr67b6gtt3y6e4lfdiongi/bafkreiauhjcptiqew5ga5g437kzturefyg5jh6bjcnr7tk3th3dbyz2vda",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/yoweee.bsky.social/post/3lajugtzopb2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:focr67b6gtt3y6e4lfdiongi/bafkreihakzux3opre4pigufxmjntceguqfgau2ujynsb2nqyeomym6rg2q",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/yoweee.bsky.social/post/3lajugtzopb2g"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:focr67b6gtt3y6e4lfdiongi/bafkreiehptv2ndjt5gklbwx7a7jrdvdki3hcniazbplwse3vzahxgef2zq",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1080,
+          "sourcePostUrl": "https://bsky.app/profile/yoweee.bsky.social/post/3lajugtzopb2g"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:focr67b6gtt3y6e4lfdiongi",
+          "handle": "yoweee.bsky.social",
+          "profileUrl": "https://bsky.app/profile/yoweee.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/yoweee.bsky.social/post/3lajugtzopb2g"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:focr67b6gtt3y6e4lfdiongi",
+        "handle": "yoweee.bsky.social",
+        "profileUrl": "https://bsky.app/profile/yoweee.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/yoweee.bsky.social/post/3lajugtzopb2g"
+      }
+    },
+    {
       "id": "bluesky:did:plc:s4pgaujpfhwn5ftdcjodptgy",
       "displayName": "Jorge M Machado",
       "bioSnippet": "painter, photographer, metalhead. DM for business inquiries",
@@ -888,6 +2122,310 @@
         "handle": "graywingsstudios.bsky.social",
         "profileUrl": "https://bsky.app/profile/graywingsstudios.bsky.social",
         "sourcePostUrl": "https://bsky.app/profile/graywingsstudios.bsky.social/post/3n3aq7gzs222c"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:6yuj762km5lw34qo3bfx6xdz",
+      "displayName": "Kild / Loz | Artist | Tabletop Junkie",
+      "bioSnippet": "Art and Tabletop https://linktr.ee/Losercuter",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:6yuj762km5lw34qo3bfx6xdz/bafkreibf34idsnf6tzd4e7xq2e5h5ulzaylil2ss6xdtzifa3vqxwiufdq",
+      "artistPageUrl": "https://linktr.ee/Losercuter",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:6yuj762km5lw34qo3bfx6xdz/bafkreigaj3tvmobtarkodtsihkc5w75jbgf6t33p4bqb7bzanavarxfjbu",
+          "altText": "",
+          "aspectWidth": 2571,
+          "aspectHeight": 4000,
+          "sourcePostUrl": "https://bsky.app/profile/losercuter.bsky.social/post/3n3k4qjlom22m"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:6yuj762km5lw34qo3bfx6xdz/bafkreie2xb3bt2hfz4qt36g6nmzuoo3au3trx7ml55lwkqabituvw4mvxe",
+          "altText": "",
+          "aspectWidth": 4000,
+          "aspectHeight": 1936,
+          "sourcePostUrl": "https://bsky.app/profile/losercuter.bsky.social/post/3n2kxqjd3q22m"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:6yuj762km5lw34qo3bfx6xdz",
+          "handle": "losercuter.bsky.social",
+          "profileUrl": "https://bsky.app/profile/losercuter.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/losercuter.bsky.social/post/3n3k4qjlom22m"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T16:12:25.901+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:6yuj762km5lw34qo3bfx6xdz",
+        "handle": "losercuter.bsky.social",
+        "profileUrl": "https://bsky.app/profile/losercuter.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/losercuter.bsky.social/post/3n3k4qjlom22m"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:k65nzkhzus5tokt2ebfwvfm7",
+      "displayName": "Somatic \u0026 Material Components",
+      "bioSnippet": "Hi! I\u0027m Juarez Tanure, a brazilian designer, illustrator and TTRPG nerd that make some stuff. Welcome!",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:k65nzkhzus5tokt2ebfwvfm7/bafkreidnycvvo6lu7hh33mjp67ejgj3da7ryhrbd3bfznpqe6xijry6mee",
+      "artistPageUrl": "https://somaticmaterialcomp.itch.io/cultist-guide-to-evil-rituals",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy",
+        "semi-realistic"
+      ],
+      "categoryTags": [
+        "illustration"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:k65nzkhzus5tokt2ebfwvfm7/bafkreifjllbxgzwfspicd2mcbsn7h5f7jb5zx3uuvnjiro2pouesiowu5i",
+          "altText": "",
+          "aspectWidth": 1600,
+          "aspectHeight": 1600,
+          "sourcePostUrl": "https://bsky.app/profile/somaticmaterialcomp.itch.io/post/3n3jvmog2k22m"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:k65nzkhzus5tokt2ebfwvfm7/bafkreiadicdwqft5bvzuterxkxk2dskc2gmg6egpnfpzzc6pce4bspcvgq",
+          "altText": "",
+          "aspectWidth": 1081,
+          "aspectHeight": 1921,
+          "sourcePostUrl": "https://bsky.app/profile/somaticmaterialcomp.itch.io/post/3m7i4rfelfc22"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:k65nzkhzus5tokt2ebfwvfm7",
+          "handle": "somaticmaterialcomp.itch.io",
+          "profileUrl": "https://bsky.app/profile/somaticmaterialcomp.itch.io",
+          "sourcePostUrl": "https://bsky.app/profile/somaticmaterialcomp.itch.io/post/3n3jvmog2k22m"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T14:05:00.583+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:k65nzkhzus5tokt2ebfwvfm7",
+        "handle": "somaticmaterialcomp.itch.io",
+        "profileUrl": "https://bsky.app/profile/somaticmaterialcomp.itch.io",
+        "sourcePostUrl": "https://bsky.app/profile/somaticmaterialcomp.itch.io/post/3n3jvmog2k22m"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:w6uu6zdwuyh2mrdvgc2hyjjx",
+      "displayName": "\uD83D\uDCA2\uD83C\uDF41Aggravated Momo\uD83C\uDF42 VGen Commissions Open",
+      "bioSnippet": "\uD83C\uDF49\uD83C\uDF49 \uD83C\uDF08Bi-Ace|26|she/they| Minors \u0026 proship dni \u26A1Horror|Monsters|Furry| \u270A\uD83C\uDFFF https://linktr.ee/AggravetedMomo \uD83C\uDF49Gaza aid: https://docs.google.com/spreadsheets/d/1vtMLLOzuc6GpkFySyVtKQOY2j-Vvg0UsChMCFst_WLA/htmlview# \u274CNo\u2026",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:w6uu6zdwuyh2mrdvgc2hyjjx/bafkreic7tcjvj43t2ntpe2pciqbrvoccqjqwgpdxo6onm42uqkkp22gtf4",
+      "artistPageUrl": "https://vgen.co/AggravatedMomo",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "comic",
+        "fantasy",
+        "furry"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:w6uu6zdwuyh2mrdvgc2hyjjx/bafkreicy2g2jpu5yzoikqn6piil4k3yapg25psglrog76r5svth2hvfy5u",
+          "altText": "",
+          "aspectWidth": 1778,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/aggravatedmomo.bsky.social/post/3mgnp55sqtc2h"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:w6uu6zdwuyh2mrdvgc2hyjjx/bafkreieyrjyxa2ko4mjj7jvu3p4ewstp7nuhfafr3aqsjtfwgsjsh5bcyi",
+          "altText": "",
+          "aspectWidth": 1778,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/aggravatedmomo.bsky.social/post/3mgnp55sqtc2h"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:w6uu6zdwuyh2mrdvgc2hyjjx",
+          "handle": "aggravatedmomo.bsky.social",
+          "profileUrl": "https://bsky.app/profile/aggravatedmomo.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/aggravatedmomo.bsky.social/post/3mgnp55sqtc2h"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:w6uu6zdwuyh2mrdvgc2hyjjx",
+        "handle": "aggravatedmomo.bsky.social",
+        "profileUrl": "https://bsky.app/profile/aggravatedmomo.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/aggravatedmomo.bsky.social/post/3mgnp55sqtc2h"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:yjgo3sdefqqyfwnuvg3avcsz",
+      "displayName": "Joli \u2727\u02DA\u00B7 \uD80C\uDCF4",
+      "bioSnippet": "\uD83C\uDDE7\uD83C\uDDF7\uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08 she/they \u2726 ela/-a Digital illustrator \u0026 Character designer \u2726 Commissions are open! \u2726 https://linktr.ee/jolivira art tag: #jolivira",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:yjgo3sdefqqyfwnuvg3avcsz/bafkreihs3owfzhjsoycfpkfjrjiupctsyvub2e2vopbex5vkwfmge7s6hq",
+      "artistPageUrl": "https://linktr.ee/jolivira",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art",
+        "portrait"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yjgo3sdefqqyfwnuvg3avcsz/bafkreic3dqx3cwmqvsivhlql3jqctwr6gixc5lfrn5l75q7vvpder767wi",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1333,
+          "sourcePostUrl": "https://bsky.app/profile/jolivira.bsky.social/post/3mawmw7bzk22r"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yjgo3sdefqqyfwnuvg3avcsz/bafkreifae66ds6lsb3o7emet2bx4fb4uyc7smtfy7es7yxpglws6jvlbeq",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1333,
+          "sourcePostUrl": "https://bsky.app/profile/jolivira.bsky.social/post/3mawmw7bzk22r"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:yjgo3sdefqqyfwnuvg3avcsz",
+          "handle": "jolivira.bsky.social",
+          "profileUrl": "https://bsky.app/profile/jolivira.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/jolivira.bsky.social/post/3mawmw7bzk22r"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:yjgo3sdefqqyfwnuvg3avcsz",
+        "handle": "jolivira.bsky.social",
+        "profileUrl": "https://bsky.app/profile/jolivira.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/jolivira.bsky.social/post/3mawmw7bzk22r"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:4iozwvnvh2l24felhpdhu7vi",
+      "displayName": "\uD83D\uDC30Milka Nishimura \u270D\uD83C\uDFFD Open Comms",
+      "bioSnippet": "\uD83C\uDF3B I\u0027m Grace! \uD83D\uDCCCBrazil | \u2640\uFE0F She \u270F\uFE0F Digital \u0026 Tradicional Artist | ART Style 90s anime \uD83C\uDF1F Commissions Open! \u2615 Support me on Ko-Fi \u270D\uD83C\uDFFD Other: https://linktr.ee/milka_nishimura",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:4iozwvnvh2l24felhpdhu7vi/bafkreiefvygdrbnoi5g7yb254bdhufaricuk4442wgdflk4bx57dt7zbtu",
+      "artistPageUrl": "https://linktr.ee/milka_nishimura",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime"
+      ],
+      "categoryTags": [],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4iozwvnvh2l24felhpdhu7vi/bafkreiasdr2ytpwm3zk2j6kd7is2k33irov3wymzz5qinits3v762wsksi",
+          "altText": "",
+          "aspectWidth": 1414,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/milkanishimura.bsky.social/post/3lndl4evbo22j"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4iozwvnvh2l24felhpdhu7vi/bafkreiak74gw2uhmpzhw7kzuqds4nv6htobucv6nrhiw74nwuijwmwjzni",
+          "altText": "",
+          "aspectWidth": 1414,
+          "aspectHeight": 1999,
+          "sourcePostUrl": "https://bsky.app/profile/milkanishimura.bsky.social/post/3lndl4evbo22j"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:4iozwvnvh2l24felhpdhu7vi",
+          "handle": "milkanishimura.bsky.social",
+          "profileUrl": "https://bsky.app/profile/milkanishimura.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/milkanishimura.bsky.social/post/3lndl4evbo22j"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:4iozwvnvh2l24felhpdhu7vi",
+        "handle": "milkanishimura.bsky.social",
+        "profileUrl": "https://bsky.app/profile/milkanishimura.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/milkanishimura.bsky.social/post/3lndl4evbo22j"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:hzotgazzoqe2dsndwpyli3ec",
+      "displayName": "blueink22.bsky.social",
+      "bioSnippet": "Just an autistic artist who loves drawing (character designs, pin up art, ecchi/ENF) transformers and anime\uD83D\uDC99 (Commissions are open) https://linktr.ee/cartoon24683",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:hzotgazzoqe2dsndwpyli3ec/bafkreifpaood4c73v3epw4hxuhxrgababui7irgequ4aesffiwwp6tnfva",
+      "artistPageUrl": "https://linktr.ee/cartoon24683",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "anime",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:hzotgazzoqe2dsndwpyli3ec/bafkreidzxxkgnaj6v3uoa6q2temcwktjhjp6bdxnza4zxizwwctivf5dty",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 960,
+          "sourcePostUrl": "https://bsky.app/profile/blueink22.bsky.social/post/3ll7pclauh22i"
+        },
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:hzotgazzoqe2dsndwpyli3ec/bafkreicybpqjzbsrub7ggozywgikrigvedrnocmyroxbecluuobboxyya4",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 960,
+          "sourcePostUrl": "https://bsky.app/profile/blueink22.bsky.social/post/3ll7pclauh22i"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:hzotgazzoqe2dsndwpyli3ec",
+          "handle": "blueink22.bsky.social",
+          "profileUrl": "https://bsky.app/profile/blueink22.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/blueink22.bsky.social/post/3ll7pclauh22i"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:hzotgazzoqe2dsndwpyli3ec",
+        "handle": "blueink22.bsky.social",
+        "profileUrl": "https://bsky.app/profile/blueink22.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/blueink22.bsky.social/post/3ll7pclauh22i"
       }
     },
     {
@@ -1499,6 +3037,953 @@
         "handle": "rottenvows.bsky.social",
         "profileUrl": "https://bsky.app/profile/rottenvows.bsky.social",
         "sourcePostUrl": "https://bsky.app/profile/rottenvows.bsky.social/post/3n3aoifixow2e"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:svodf4nm2czogwuchfttkwz2",
+      "displayName": "Yeens and Beans Studios",
+      "bioSnippet": "Just a furry/ #dancerfur /MI/ p3d0s and z00s DNI Want to commission me? Vgen: https://vgen.co/yeensandbeansstudios kofi: https://ko-fi.com/yeensandbeans/commissions",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:svodf4nm2czogwuchfttkwz2/bafkreief5pdjgnmandnqwq53wpglcqmxqz3k4nwezyxnfrnodd7ga7bfia",
+      "artistPageUrl": "https://vgen.co/yeensandbeansstudios",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "comic",
+        "furry",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art",
+        "emotes",
+        "illustration"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:svodf4nm2czogwuchfttkwz2/bafkreigpdbkm27wlwxnckmquifofv264ewrcwna2nncpjwnxfxanvklfyu",
+          "altText": "",
+          "aspectWidth": 320,
+          "aspectHeight": 320,
+          "sourcePostUrl": "https://bsky.app/profile/yeensandbeans.bsky.social/post/3n3jw4kofjk2n"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:svodf4nm2czogwuchfttkwz2",
+          "handle": "yeensandbeans.bsky.social",
+          "profileUrl": "https://bsky.app/profile/yeensandbeans.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/yeensandbeans.bsky.social/post/3n3jw4kofjk2n"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T14:13:53.557+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:svodf4nm2czogwuchfttkwz2",
+        "handle": "yeensandbeans.bsky.social",
+        "profileUrl": "https://bsky.app/profile/yeensandbeans.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/yeensandbeans.bsky.social/post/3n3jw4kofjk2n"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:wjydicpmndroqe2i6qaqvtnm",
+      "displayName": "bib! Now on VGen!  .\uD81A\uDD54 \u0741 \u02D6",
+      "bioSnippet": "Hello! \uD83D\uDC25 \u2728 \uD83D\uDEAB NO AI \u2022 links: kapebeans.carrd.co \u2022 \uD83D\uDC8C: kpbncomms@gmail.com",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:wjydicpmndroqe2i6qaqvtnm/bafkreicywa74tgl5drggguervr6xymmn6jwebh7avycj4wjm6p33kdlzey",
+      "artistPageUrl": "https://kapebeans.carrd.co",
+      "artistPageType": "Carrd",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [],
+      "categoryTags": [],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:wjydicpmndroqe2i6qaqvtnm/bafkreih2wyyl4epv5l3p5fl77dq6hivx6brxnmcevleiczentren75tdhm",
+          "altText": "",
+          "aspectWidth": 1600,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/kapebeansies.bsky.social/post/3mccme4rzks2r"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:wjydicpmndroqe2i6qaqvtnm",
+          "handle": "kapebeansies.bsky.social",
+          "profileUrl": "https://bsky.app/profile/kapebeansies.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/kapebeansies.bsky.social/post/3mccme4rzks2r"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:wjydicpmndroqe2i6qaqvtnm",
+        "handle": "kapebeansies.bsky.social",
+        "profileUrl": "https://bsky.app/profile/kapebeansies.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/kapebeansies.bsky.social/post/3mccme4rzks2r"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:ndxd3keeppekz6mlkp2svra5",
+      "displayName": " DEVAUNBEATS (VGEN COMMS OPEN)",
+      "bioSnippet": "DeVaun 32 Site: devaunbeats.art Occasionally nsfw \uD83D\uDEABNoAI/NFT Tags: #art | #oc | #webtoon | #me",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:ndxd3keeppekz6mlkp2svra5/bafkreiaool4z7f3xtbuegl7j4rc6yaxy5uckxoi5kmbn5t2zcf3oc4nqha",
+      "artistPageUrl": "https://vgen.co/devaunbeats",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "anime",
+        "comic",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art",
+        "illustration"
+      ],
+      "priceRange": {
+        "minUsd": 10,
+        "maxUsd": 120,
+        "rawText": "$10\u2013$120"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ndxd3keeppekz6mlkp2svra5/bafkreih4r3jyta6bmrcvir5ifnx5iwjaa2hjjncb44672jko2bz2ag63na",
+          "altText": "Text:\n\nVGEN COMMS OPEN\n\nSFW/NSFW CHARACTER ILLUSTRATIONS\n\nPRICES STARTING AT 120 USD \n(PRICE MAY INCREASE DEPENDING ON ADD-ONS)\n\nSKETCH PRICE\n45 USD\n\nVGEN.CO/DEVAUNBEATS",
+          "aspectWidth": 4000,
+          "aspectHeight": 4000,
+          "sourcePostUrl": "https://bsky.app/profile/devaunbeats.art/post/3mqrxelbo222t"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:ndxd3keeppekz6mlkp2svra5",
+          "handle": "devaunbeats.art",
+          "profileUrl": "https://bsky.app/profile/devaunbeats.art",
+          "sourcePostUrl": "https://bsky.app/profile/devaunbeats.art/post/3mqrxelbo222t"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:ndxd3keeppekz6mlkp2svra5",
+        "handle": "devaunbeats.art",
+        "profileUrl": "https://bsky.app/profile/devaunbeats.art",
+        "sourcePostUrl": "https://bsky.app/profile/devaunbeats.art/post/3mqrxelbo222t"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:vbtxxw7xt42dwjabz3yjlu3a",
+      "displayName": "\uD83D\uDD1E \uD835\uDD8F \uD835\uDD9A \uD835\uDD8E \uD835\uDD88 \uD835\uDD8A \uD83E\uDDC3 |  COMMS OPEN @ VGEN",
+      "bioSnippet": "32 \u2022 juice \u2022 \u27A1\uFE0F MDNI \uD83D\uDD1E | $\uD835\uDFED.\uD835\uDFF1\uD835\uDFEC |\u2B24 \uD83D\uDD17 \u2B07\uFE0F",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:vbtxxw7xt42dwjabz3yjlu3a/bafkreidcau24ozzylidxcdbzijuhexsvbcqfozwq3pxdqs6y67engsxvle",
+      "artistPageUrl": "https://bsky.app/profile/itsonlynsfw.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vbtxxw7xt42dwjabz3yjlu3a/bafkreigc6nuimrchiti3zm6avnaipwug5lh7oc5vookg3pxdg6w6ontviu",
+          "altText": "",
+          "aspectWidth": 1759,
+          "aspectHeight": 1748,
+          "sourcePostUrl": "https://bsky.app/profile/itsonlynsfw.bsky.social/post/3n254rjgsi22v"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:vbtxxw7xt42dwjabz3yjlu3a",
+          "handle": "itsonlynsfw.bsky.social",
+          "profileUrl": "https://bsky.app/profile/itsonlynsfw.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/itsonlynsfw.bsky.social/post/3n254rjgsi22v"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:vbtxxw7xt42dwjabz3yjlu3a",
+        "handle": "itsonlynsfw.bsky.social",
+        "profileUrl": "https://bsky.app/profile/itsonlynsfw.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/itsonlynsfw.bsky.social/post/3n254rjgsi22v"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:56tnwwtk2dnqznhq2xal47ld",
+      "displayName": "Pixamochi \u27E1 VGen \u27E1",
+      "bioSnippet": "Just a learner, still figuring out the lines. No special skills, just passion in progress. #ChibiArt #Artist -- https://pixamochi.com",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:56tnwwtk2dnqznhq2xal47ld/bafkreicwlpu4hxfwqhuqqtxnvhrz6ijhxjlno25ay4j37bjkvrtt7jxvsm",
+      "artistPageUrl": "https://vgen.co/pixamochi",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:56tnwwtk2dnqznhq2xal47ld/bafkreigt743nvhbvxqi7ujhshgpvgb4zetrfkidfgoladvsiewqwdknsrm",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/handle.invalid/post/3lkr53mrpwk24"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:56tnwwtk2dnqznhq2xal47ld",
+          "handle": "handle.invalid",
+          "profileUrl": "https://bsky.app/profile/handle.invalid",
+          "sourcePostUrl": "https://bsky.app/profile/handle.invalid/post/3lkr53mrpwk24"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:56tnwwtk2dnqznhq2xal47ld",
+        "handle": "handle.invalid",
+        "profileUrl": "https://bsky.app/profile/handle.invalid",
+        "sourcePostUrl": "https://bsky.app/profile/handle.invalid/post/3lkr53mrpwk24"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:3pzmu3havfcbru2fy7tcyzoh",
+      "displayName": "banishedpixels \u2728 comms open!",
+      "bioSnippet": "Made with care, pixel by pixel. Merch Shop open, Pixel art commissions open banishedpixels.etsy.com // banishedpixels.carrd.co // vgen.co/banishedpixels // https://ko-fi.com/banishedpxls #xivmerch #pixelart",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:3pzmu3havfcbru2fy7tcyzoh/bafkreic7gsqrrgnp5xbdxytzmj6fuqzzmkdrzrg3eopez3vm6zajij2aei",
+      "artistPageUrl": "https://vgen.co/banishedpixels",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "pixel-art"
+      ],
+      "categoryTags": [
+        "emotes"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3pzmu3havfcbru2fy7tcyzoh/bafkreid3axdlyylxvycf4rbrbudp4xcngdvusyzfkdqvsfqewtbugm3ktu",
+          "altText": "a screenshot of banishedpixels.etsy.com with all listings 25% off",
+          "aspectWidth": 541,
+          "aspectHeight": 631,
+          "sourcePostUrl": "https://bsky.app/profile/banishedpixels.etheirys.social/post/3n2yhbxikxs23"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:3pzmu3havfcbru2fy7tcyzoh",
+          "handle": "banishedpixels.etheirys.social",
+          "profileUrl": "https://bsky.app/profile/banishedpixels.etheirys.social",
+          "sourcePostUrl": "https://bsky.app/profile/banishedpixels.etheirys.social/post/3n2yhbxikxs23"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:3pzmu3havfcbru2fy7tcyzoh",
+        "handle": "banishedpixels.etheirys.social",
+        "profileUrl": "https://bsky.app/profile/banishedpixels.etheirys.social",
+        "sourcePostUrl": "https://bsky.app/profile/banishedpixels.etheirys.social/post/3n2yhbxikxs23"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:kleeevkaxdo32vhqissh7ao5",
+      "displayName": "Andrei Onhore",
+      "bioSnippet": "Feline pixel art \uD83D\uDC08 Commissions open: \uD83D\uDFE6 DM me \uD83D\uDCAC discord: onkhor \uD83D\uDCE7 andreionhore@gmail.com \uD83D\uDC99 portfolio https://gilan1027.pw/",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:kleeevkaxdo32vhqissh7ao5/bafkreiey6lboygbtovni67snfbuka75xhr6f3eezrv2qpvmqvjke3urfim",
+      "artistPageUrl": "https://gilan1027.pw",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "pixel-art"
+      ],
+      "categoryTags": [
+        "character-art",
+        "illustration",
+        "concept-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:kleeevkaxdo32vhqissh7ao5/bafkreic6uxhdcnaoulmbpqvpmz2ycc5y3z46zj4hf2mfkkkt2kpowmjhye",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/onhore.bsky.social/post/3li7ptzbius2f"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:kleeevkaxdo32vhqissh7ao5",
+          "handle": "onhore.bsky.social",
+          "profileUrl": "https://bsky.app/profile/onhore.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/onhore.bsky.social/post/3li7ptzbius2f"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:kleeevkaxdo32vhqissh7ao5",
+        "handle": "onhore.bsky.social",
+        "profileUrl": "https://bsky.app/profile/onhore.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/onhore.bsky.social/post/3li7ptzbius2f"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:2lqdtygdofije5vj7ogvvdcy",
+      "displayName": "\u2661 \uFF2D\uFF49\uFF53\uFF53 \uFF30\uFF55\uFF44\uFF52\uFF41\uD83D\uDC31 ",
+      "bioSnippet": "\u2727. \u2728\uD83D\uDCAB\u250APart-time artist Pudra-chan \u15E2 \u15E2 Creating art with cats by my side \uD83C\uDFA8\uD83D\uDC3E \u15E2 My Chibi commissions OPEN \u15E2 Comm info: https://misspudra-commissions.carrd.co She/Her \u2727 \uFF9F.",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:2lqdtygdofije5vj7ogvvdcy/bafkreif2bcm4tvlp7bm6wrlpsmafz3l5oo3dy5kaqy4ip2faxzykoab7r4",
+      "artistPageUrl": "https://misspudra-commissions.carrd.co",
+      "artistPageType": "Carrd",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi"
+      ],
+      "categoryTags": [],
+      "priceRange": {
+        "minUsd": 50,
+        "maxUsd": null,
+        "rawText": "From $50"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:2lqdtygdofije5vj7ogvvdcy/bafkreia6ojo5bremvl26dsav533nm2jkfmlcu5fn432h47yyjlyv45l3tm",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1390,
+          "sourcePostUrl": "https://bsky.app/profile/misspudra.bsky.social/post/3migobkcprk2c"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:2lqdtygdofije5vj7ogvvdcy",
+          "handle": "misspudra.bsky.social",
+          "profileUrl": "https://bsky.app/profile/misspudra.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/misspudra.bsky.social/post/3migobkcprk2c"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:2lqdtygdofije5vj7ogvvdcy",
+        "handle": "misspudra.bsky.social",
+        "profileUrl": "https://bsky.app/profile/misspudra.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/misspudra.bsky.social/post/3migobkcprk2c"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:oxyrhcekrkgmuc56faqblkua",
+      "displayName": "Rose_arts",
+      "bioSnippet": "\uD83C\uDFA8Anime | Semi-Realism | Emotes | Chibi \uD83C\uDF38 Commissions Open https://roseartsowo.carrd.co/ https://vgen.co/Rose_arts https://www.instagram.com/rose_artsowo/",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:oxyrhcekrkgmuc56faqblkua/bafkreicnjtrpezsttbsc42lflftq74kflumnc4kmk7bygcdqa25rhziqxa",
+      "artistPageUrl": "https://vgen.co/Rose_arts",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime",
+        "semi-realistic",
+        "chibi"
+      ],
+      "categoryTags": [
+        "emotes"
+      ],
+      "priceRange": {
+        "minUsd": 10,
+        "maxUsd": null,
+        "rawText": "From $10"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:oxyrhcekrkgmuc56faqblkua/bafkreiewpokccylv5cv3wjkp34eiw3bvz5xncg2rtpz7sko5lcvykhbkdy",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1000,
+          "sourcePostUrl": "https://bsky.app/profile/roseartsowo.bsky.social/post/3l6u34i6a3p2o"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:oxyrhcekrkgmuc56faqblkua",
+          "handle": "roseartsowo.bsky.social",
+          "profileUrl": "https://bsky.app/profile/roseartsowo.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/roseartsowo.bsky.social/post/3l6u34i6a3p2o"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:oxyrhcekrkgmuc56faqblkua",
+        "handle": "roseartsowo.bsky.social",
+        "profileUrl": "https://bsky.app/profile/roseartsowo.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/roseartsowo.bsky.social/post/3l6u34i6a3p2o"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:o5e4fyna6e37u2yfd77fscib",
+      "displayName": "Miki",
+      "bioSnippet": "Open for Commission.... CHIBI COMMISSIONS ONLY(\u2060\u25CD\u2060\u2022\u2060\u1D17\u2060\u2022\u2060\u25CD\u2060) for only 8$(\u2060\u25E0\u2060\u203F\u2060\u25D5\u2060)",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:o5e4fyna6e37u2yfd77fscib/bafkreidu36ra47e5qsgiwxnrfxzq7aq5cpe7lusxg2hzgkfdh5va6ezhzu",
+      "artistPageUrl": "https://bsky.app/profile/mikiartsys.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi"
+      ],
+      "categoryTags": [],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:o5e4fyna6e37u2yfd77fscib/bafkreigcznp5vz4ofpjp6hf6socmysvq2wr7al6d7jqbbjvub3unl6zivm",
+          "altText": "",
+          "aspectWidth": 768,
+          "aspectHeight": 1024,
+          "sourcePostUrl": "https://bsky.app/profile/mikiartsys.bsky.social/post/3ladyrftduq2s"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:o5e4fyna6e37u2yfd77fscib",
+          "handle": "mikiartsys.bsky.social",
+          "profileUrl": "https://bsky.app/profile/mikiartsys.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/mikiartsys.bsky.social/post/3ladyrftduq2s"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:o5e4fyna6e37u2yfd77fscib",
+        "handle": "mikiartsys.bsky.social",
+        "profileUrl": "https://bsky.app/profile/mikiartsys.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/mikiartsys.bsky.social/post/3ladyrftduq2s"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:3bkprpcsw3grxf5faqlz5mbh",
+      "displayName": "Alice (\u00AC\u203F\u00AC)",
+      "bioSnippet": "just a furry artist drawing creatures on the internet \u003E:3 fanart \u2022 chibi \u2022 commissions open",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:3bkprpcsw3grxf5faqlz5mbh/bafkreicxvfyoz72wej4tvzks3mvgmmjqejs2cjnkqh2tjos4sewgisugou",
+      "artistPageUrl": "https://bsky.app/profile/alicethepup.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi",
+        "furry"
+      ],
+      "categoryTags": [
+        "portrait",
+        "illustration",
+        "reference-sheet"
+      ],
+      "priceRange": {
+        "minUsd": 25,
+        "maxUsd": null,
+        "rawText": "From $25"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3bkprpcsw3grxf5faqlz5mbh/bafkreieocj53cu3xjyvsegjtqzfifirvueslo5fb7up7r2djxccufkssv4",
+          "altText": "",
+          "aspectWidth": 1280,
+          "aspectHeight": 1280,
+          "sourcePostUrl": "https://bsky.app/profile/alicethepup.bsky.social/post/3muyh7i6mrc2b"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:3bkprpcsw3grxf5faqlz5mbh",
+          "handle": "alicethepup.bsky.social",
+          "profileUrl": "https://bsky.app/profile/alicethepup.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/alicethepup.bsky.social/post/3muyh7i6mrc2b"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:3bkprpcsw3grxf5faqlz5mbh",
+        "handle": "alicethepup.bsky.social",
+        "profileUrl": "https://bsky.app/profile/alicethepup.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/alicethepup.bsky.social/post/3muyh7i6mrc2b"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:ubltbnr37nu67x2wzvz4p5yy",
+      "displayName": "BIOATOMIC",
+      "bioSnippet": "Character Artist! Commissions Open. sometimes suggestive art, fair warning. Comms: vgen.co/bioatomic Designs: vgen.co/bioatomic/shop",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:ubltbnr37nu67x2wzvz4p5yy/bafkreih25ehutzk2suumyx5qlsxternoiiqv65pnur27m65p2tjkv2xaji",
+      "artistPageUrl": "https://vgen.co/bioatomic",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ubltbnr37nu67x2wzvz4p5yy/bafkreibsp44nlb4gxxxrr7urgopijrpbtqlshmiie47gx362hi5rkdxjia",
+          "altText": "",
+          "aspectWidth": 2400,
+          "aspectHeight": 2400,
+          "sourcePostUrl": "https://bsky.app/profile/bioatomic.bsky.social/post/3mporqtyik22z"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:ubltbnr37nu67x2wzvz4p5yy",
+          "handle": "bioatomic.bsky.social",
+          "profileUrl": "https://bsky.app/profile/bioatomic.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/bioatomic.bsky.social/post/3mporqtyik22z"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:ubltbnr37nu67x2wzvz4p5yy",
+        "handle": "bioatomic.bsky.social",
+        "profileUrl": "https://bsky.app/profile/bioatomic.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/bioatomic.bsky.social/post/3mporqtyik22z"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:yboojvlmzjykbuhoiy4g4i5c",
+      "displayName": "Linx - Comms: Open",
+      "bioSnippet": "\uD83D\uDEABAI/NFT | G\u0027raha Shipper | 34yo | He/Him \uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08 | Sometimes NSFW(18\u002B) | Artist Graphic Design Student | Character Art #Commissions Open @ linxsysart.com | linktr.ee/LinxsysArt #ff14 | #ffxiv | #oc | #wol | #wolgraha |\u2026",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:yboojvlmzjykbuhoiy4g4i5c/bafkreibdq3idlo2do5qnf335mln2uye6nicvvzo4wngygcvdnqewagdjkq",
+      "artistPageUrl": "https://linktr.ee/LinxsysArt",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:yboojvlmzjykbuhoiy4g4i5c/bafkreiaxch4bybucvzafyxdsbfo5hxo6gce6wsbfptotqvidsypoc6q67a",
+          "altText": "image describing commission options for characters, including starting prices for flat and shaded character commissions. Pricing starts at $45 for flat half body, $55 for shaded half body, $55 flat full body, $75 shaded full body. Please visit my website for full details linxsysart.com",
+          "aspectWidth": 2000,
+          "aspectHeight": 1494,
+          "sourcePostUrl": "https://bsky.app/profile/linxsysart.bsky.social/post/3mblhtls5wc2u"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:yboojvlmzjykbuhoiy4g4i5c",
+          "handle": "linxsysart.bsky.social",
+          "profileUrl": "https://bsky.app/profile/linxsysart.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/linxsysart.bsky.social/post/3mblhtls5wc2u"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:yboojvlmzjykbuhoiy4g4i5c",
+        "handle": "linxsysart.bsky.social",
+        "profileUrl": "https://bsky.app/profile/linxsysart.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/linxsysart.bsky.social/post/3mblhtls5wc2u"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:ckkzdyzj4h3mcpf3zx3n5au3",
+      "displayName": "nyanmei.bsky.social",
+      "bioSnippet": "Illustrator| Character Designer| Commissions Open https://vgen.co/Nyanmei",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:ckkzdyzj4h3mcpf3zx3n5au3/bafkreig6sdwx6w3zucfqrqkwlqeqdv7kt5ysdnqzs3coa5qfysfm5ed7xe",
+      "artistPageUrl": "https://vgen.co/Nyanmei",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [],
+      "categoryTags": [
+        "character-art",
+        "vtuber"
+      ],
+      "priceRange": {
+        "minUsd": 120,
+        "maxUsd": null,
+        "rawText": "From $120"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ckkzdyzj4h3mcpf3zx3n5au3/bafkreibmpr74nka4lxrtxuypvvcbnfyomz44rmkls4ltt7va2chivfjtuu",
+          "altText": "",
+          "aspectWidth": 1666,
+          "aspectHeight": 2000,
+          "sourcePostUrl": "https://bsky.app/profile/nyanmei.bsky.social/post/3lz32u7lajk2t"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:ckkzdyzj4h3mcpf3zx3n5au3",
+          "handle": "nyanmei.bsky.social",
+          "profileUrl": "https://bsky.app/profile/nyanmei.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/nyanmei.bsky.social/post/3lz32u7lajk2t"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:ckkzdyzj4h3mcpf3zx3n5au3",
+        "handle": "nyanmei.bsky.social",
+        "profileUrl": "https://bsky.app/profile/nyanmei.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/nyanmei.bsky.social/post/3lz32u7lajk2t"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:ex4yzumkdg7kvjyk22mg6fas",
+      "displayName": "Nisaku",
+      "bioSnippet": "Artist and character designer ^^ Commissions open\u2705 there might be NSFW here\u2757\uFE0F My discord - Nisaku My FA https://www.furaffinity.net/user/nisaku/ Commission info https://nisaku.carrd.co/",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:ex4yzumkdg7kvjyk22mg6fas/bafkreidw7yij7mxkd2hscfl4wpwugrhssavewc3obwpdblgdx7am6ddrpe",
+      "artistPageUrl": "https://nisaku.carrd.co",
+      "artistPageType": "Carrd",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ex4yzumkdg7kvjyk22mg6fas/bafkreihgwcnnaaqvorneovga5u553zwdvfxnxsrhnjugtr7wplbbhxfm64",
+          "altText": "",
+          "aspectWidth": 2736,
+          "aspectHeight": 3774,
+          "sourcePostUrl": "https://bsky.app/profile/nisaku.bsky.social/post/3mukin3eizc22"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:ex4yzumkdg7kvjyk22mg6fas",
+          "handle": "nisaku.bsky.social",
+          "profileUrl": "https://bsky.app/profile/nisaku.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/nisaku.bsky.social/post/3mukin3eizc22"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:ex4yzumkdg7kvjyk22mg6fas",
+        "handle": "nisaku.bsky.social",
+        "profileUrl": "https://bsky.app/profile/nisaku.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/nisaku.bsky.social/post/3mukin3eizc22"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:lkadugtar6mnvk7sspdyvkwb",
+      "displayName": "#commissionsopen   #commisionart   #anime   #art",
+      "bioSnippet": "ssiganme en twich banda asi para cobrar para comer https://www.twitch.tv/otaku_musculoso",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:lkadugtar6mnvk7sspdyvkwb/bafkreiax73zuynxszl6rixe6hgl5m7dghz5g6hhkrtt66yy2mxdl2qf2fe",
+      "artistPageUrl": "https://www.twitch.tv/otaku_musculoso",
+      "artistPageType": "Portfolio",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime"
+      ],
+      "categoryTags": [
+        "emotes"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:lkadugtar6mnvk7sspdyvkwb/bafkreieu35zakzoun4zcndz3ljdc7tu772efr5daq46itlc6nkh2uvyvqi",
+          "altText": "",
+          "aspectWidth": 2000,
+          "aspectHeight": 1333,
+          "sourcePostUrl": "https://bsky.app/profile/otakumusculoso.bsky.social/post/3l6snx5w77h23"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:lkadugtar6mnvk7sspdyvkwb",
+          "handle": "otakumusculoso.bsky.social",
+          "profileUrl": "https://bsky.app/profile/otakumusculoso.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/otakumusculoso.bsky.social/post/3l6snx5w77h23"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:lkadugtar6mnvk7sspdyvkwb",
+        "handle": "otakumusculoso.bsky.social",
+        "profileUrl": "https://bsky.app/profile/otakumusculoso.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/otakumusculoso.bsky.social/post/3l6snx5w77h23"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:4zguscfj2hgkyt4x3krkvgls",
+      "displayName": "yas \u2600\uFE0F commissions open!",
+      "bioSnippet": "artist | fanart \u002B ocs,semi-realistic anime art, commissions open \u2193 dm for prices \u0026 slots \uD83D\uDCE9 - scythemaresh@gmail.com",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:4zguscfj2hgkyt4x3krkvgls/bafkreifyr3hcfk4jz74frougqshma744wlbzeekmxfy2l24yzhrcuzvq6y",
+      "artistPageUrl": "https://bsky.app/profile/scythemaresh.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime",
+        "semi-realistic",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4zguscfj2hgkyt4x3krkvgls/bafkreifbaiojuybjrmubnpjl2v6rtf6nt6fepanwejzorhgqkmkhqqpsj4",
+          "altText": "",
+          "aspectWidth": 4000,
+          "aspectHeight": 1718,
+          "sourcePostUrl": "https://bsky.app/profile/scythemaresh.bsky.social/post/3mwqtotjny22j"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:4zguscfj2hgkyt4x3krkvgls",
+          "handle": "scythemaresh.bsky.social",
+          "profileUrl": "https://bsky.app/profile/scythemaresh.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/scythemaresh.bsky.social/post/3mwqtotjny22j"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:4zguscfj2hgkyt4x3krkvgls",
+        "handle": "scythemaresh.bsky.social",
+        "profileUrl": "https://bsky.app/profile/scythemaresh.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/scythemaresh.bsky.social/post/3mwqtotjny22j"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:o7bq4gbpfqq2qcieidbjo6tj",
+      "displayName": "Mansi \uD83D\uDC95 \u2661 DTIYS pinned",
+      "bioSnippet": "\u25CB DO NOT USE, REPOST OR USE MY ART FOR AI \u003E Hello! NTMY, I\u0027m Mansi. A anime and chibi style artist who loves writing stories, drawing them and so more! I like pokemon and Sukuna and alot of anime!~ Commissions open\u2728\uFE0F",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:o7bq4gbpfqq2qcieidbjo6tj/bafkreicwtag5qfhnwubmfeyzbtbzomhqjbseraserlpgt6xqnjixefmhz4",
+      "artistPageUrl": "https://bsky.app/profile/thanvi-mansi.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "anime",
+        "chibi"
+      ],
+      "categoryTags": [],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:o7bq4gbpfqq2qcieidbjo6tj/bafkreietjei6t3mvt3l6ysjxjeravzg5oh3hs6gtiu5yvjt74pmw5shnte",
+          "altText": "My artwork of Evershine group, the idols in Kalos. They are wearing halloween outfits with halloween theme pokemon around.",
+          "aspectWidth": 2500,
+          "aspectHeight": 2500,
+          "sourcePostUrl": "https://bsky.app/profile/thanvi-mansi.bsky.social/post/3mz77hzbces2a"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:o7bq4gbpfqq2qcieidbjo6tj",
+          "handle": "thanvi-mansi.bsky.social",
+          "profileUrl": "https://bsky.app/profile/thanvi-mansi.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/thanvi-mansi.bsky.social/post/3mz77hzbces2a"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T13:15:17.926607+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:o7bq4gbpfqq2qcieidbjo6tj",
+        "handle": "thanvi-mansi.bsky.social",
+        "profileUrl": "https://bsky.app/profile/thanvi-mansi.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/thanvi-mansi.bsky.social/post/3mz77hzbces2a"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:5k26uzghwuimjtdthtaf4632",
+      "displayName": "Shay @ Comms Open! \uD83C\uDFA8",
+      "bioSnippet": "Shay \u2022 21\u002B \u2022 Fanart \u0026 OCs \u2022 anti-AI \u2022 Do not repost/edit/use my art. Icon use ok with credit! Commissions OPEN until Dec 14th! Fossil Fighters MAP Host! \uD83E\uDD96\uD83C\uDFA8 #echostrixart #echostrixwriting #oc #fanart",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:5k26uzghwuimjtdthtaf4632/bafkreigiyux2rq2bhkwjb4rqavktx6fozlq7cdozxls3gofsf75ymegtli",
+      "artistPageUrl": "https://echostrixart.carrd.co",
+      "artistPageType": "Carrd",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy",
+        "furry",
+        "minimalist",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art",
+        "portrait",
+        "emotes",
+        "illustration"
+      ],
+      "priceRange": {
+        "minUsd": 10,
+        "maxUsd": null,
+        "rawText": "From $10"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:5k26uzghwuimjtdthtaf4632/bafkreigmkajeay2f656ee3pro25fgfuwnxwu437pbbfn7ckhd56a23tq3a",
+          "altText": "",
+          "aspectWidth": 1170,
+          "aspectHeight": 1450,
+          "sourcePostUrl": "https://bsky.app/profile/echostrixart.bsky.social/post/3n3jgaxafas2h"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:5k26uzghwuimjtdthtaf4632",
+          "handle": "echostrixart.bsky.social",
+          "profileUrl": "https://bsky.app/profile/echostrixart.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/echostrixart.bsky.social/post/3n3jgaxafas2h"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T09:30:01.073+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:5k26uzghwuimjtdthtaf4632",
+        "handle": "echostrixart.bsky.social",
+        "profileUrl": "https://bsky.app/profile/echostrixart.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/echostrixart.bsky.social/post/3n3jgaxafas2h"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:mnsybnu5li7ooygzpzhn3q3e",
+      "displayName": "GlitchedLizard (GameDev)",
+      "bioSnippet": "Variety game dev. Really loves Mega Man Legends and Sonic Heroes. Other games are cool too I guess. Fuck AI.",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:mnsybnu5li7ooygzpzhn3q3e/bafkreicjjo7x3outeu6pzr2jjcdrxfgvo2zvmezrcxhb2ep2hbhrdvc6lu",
+      "artistPageUrl": "https://ko-fi.com/glitchedlizard/commissions",
+      "artistPageType": "Kofi",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "fantasy",
+        "cartoon"
+      ],
+      "categoryTags": [
+        "character-art",
+        "vtuber",
+        "concept-art"
+      ],
+      "priceRange": null,
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mnsybnu5li7ooygzpzhn3q3e/bafkreib7qidng56dfe4ke5s6dd2ws5vmiqxxu3b2d3bo52mzditjxqrp44",
+          "altText": "An in-progress screenshot of a mineshaft environment.",
+          "aspectWidth": 1511,
+          "aspectHeight": 1027,
+          "sourcePostUrl": "https://bsky.app/profile/glitchedlizard.neocities.org/post/3n2punpeqwc2r"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:mnsybnu5li7ooygzpzhn3q3e",
+          "handle": "glitchedlizard.neocities.org",
+          "profileUrl": "https://bsky.app/profile/glitchedlizard.neocities.org",
+          "sourcePostUrl": "https://bsky.app/profile/glitchedlizard.neocities.org/post/3n3jefa2y5c2s"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T08:56:37.074+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:mnsybnu5li7ooygzpzhn3q3e",
+        "handle": "glitchedlizard.neocities.org",
+        "profileUrl": "https://bsky.app/profile/glitchedlizard.neocities.org",
+        "sourcePostUrl": "https://bsky.app/profile/glitchedlizard.neocities.org/post/3n3jefa2y5c2s"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:mppalhywfyrsw4ivjwuwahqr",
+      "displayName": "Fex \uD83E\uDD88 Fursuit Maker",
+      "bioSnippet": "Fex \uD83E\uDD88\uD83D\uDC3A | Fursuit maker | Commissions OPEN! Heads from $800, partials from $2,100, fullsuits from $3,800 | Free quotes, DM me | Discord \u0026 Telegram: sammy240k",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:mppalhywfyrsw4ivjwuwahqr/bafkreigscsiwzd7pqjzov6ifq47vp4dla7tmjttjxb4gj362lzmoeihksi",
+      "artistPageUrl": "https://bsky.app/profile/fexem.bsky.social",
+      "artistPageType": "Bluesky",
+      "commissionStatus": "Open",
+      "contentRating": "Sfw",
+      "styleTags": [
+        "chibi",
+        "cartoon",
+        "fantasy",
+        "furry"
+      ],
+      "categoryTags": [
+        "illustration",
+        "reference-sheet"
+      ],
+      "priceRange": {
+        "minUsd": 800,
+        "maxUsd": null,
+        "rawText": "From $800"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mppalhywfyrsw4ivjwuwahqr/bafkreieg4oea7y5yjecedg3rw2627a7qkgkqvwei7po22eg4362akwooti",
+          "altText": "",
+          "aspectWidth": 1080,
+          "aspectHeight": 1920,
+          "sourcePostUrl": "https://bsky.app/profile/fexem.bsky.social/post/3n3jd5k3hcc2s"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:mppalhywfyrsw4ivjwuwahqr",
+          "handle": "fexem.bsky.social",
+          "profileUrl": "https://bsky.app/profile/fexem.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/fexem.bsky.social/post/3n3jd5k3hcc2s"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-30T08:34:25.397+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:mppalhywfyrsw4ivjwuwahqr",
+        "handle": "fexem.bsky.social",
+        "profileUrl": "https://bsky.app/profile/fexem.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/fexem.bsky.social/post/3n3jd5k3hcc2s"
       }
     },
     {
@@ -2549,6 +5034,54 @@
         "handle": "keichiru.bsky.social",
         "profileUrl": "https://bsky.app/profile/keichiru.bsky.social",
         "sourcePostUrl": "https://bsky.app/profile/keichiru.bsky.social/post/3n3apxrzjek2e"
+      }
+    },
+    {
+      "id": "bluesky:did:plc:t2zvv6qrge52zpnr26yr5vpm",
+      "displayName": "VibianaSecret \uD83D\uDD1E VGen Open!",
+      "bioSnippet": "\uD83D\uDD1E\u203C\uFE0F \uD83D\uDEF8 Bi \uD83C\uDFF3\uFE0F\u200D\uD83C\uDF08 NSFW Artist \u0026 Animator \uD83D\uDEF8Monsters, gay / yaoi, OCs \uD83D\uDEF8 31 \uD83D\uDEF8 She/her \uD83D\uDEF8 \uD83C\uDDFA\uD83C\uDDF8\uD83C\uDDF5\uD83C\uDDED \uD83D\uDEF8 Commissions OPEN vgen.co/vibiana \uD83D\uDEF8 ART FEED: https://bsky.app/profile/did:plc:t2zvv6qrge52zpnr26yr5vpm/feed/aaajenik5\u2026",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:t2zvv6qrge52zpnr26yr5vpm/bafkreif7y7uqcmhvrgrn7sz4ejp7bfuossf3ez4fhnta4pnfshsvpmjpey",
+      "artistPageUrl": "https://vgen.co/vibiana",
+      "artistPageType": "VGen",
+      "commissionStatus": "Open",
+      "contentRating": "Nsfw",
+      "styleTags": [
+        "comic",
+        "fantasy"
+      ],
+      "categoryTags": [
+        "character-art"
+      ],
+      "priceRange": {
+        "minUsd": 6,
+        "maxUsd": null,
+        "rawText": "From $6"
+      },
+      "previews": [
+        {
+          "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:t2zvv6qrge52zpnr26yr5vpm/bafkreicut757l4wv4hrdhyem2qiwuv4brbt3kbdit24eudeaid7e3z26zy",
+          "altText": "Digital art illustration of a trans fem character reclining on red sheets and pillows while gingerly holding her dick between her fingers. She has cum on her stomach and hand. Art by VibianaSecret",
+          "aspectWidth": 1080,
+          "aspectHeight": 1197,
+          "sourcePostUrl": "https://bsky.app/profile/vibianasecret.bsky.social/post/3n36baqliw22x"
+        }
+      ],
+      "sourceProfiles": [
+        {
+          "platform": "bluesky",
+          "externalId": "did:plc:t2zvv6qrge52zpnr26yr5vpm",
+          "handle": "vibianasecret.bsky.social",
+          "profileUrl": "https://bsky.app/profile/vibianasecret.bsky.social",
+          "sourcePostUrl": "https://bsky.app/profile/vibianasecret.bsky.social/post/3lazibj4g6k2w"
+        }
+      ],
+      "lastVerifiedAt": "2026-11-23T17:01:02.947+00:00",
+      "primarySource": {
+        "platform": "bluesky",
+        "externalId": "did:plc:t2zvv6qrge52zpnr26yr5vpm",
+        "handle": "vibianasecret.bsky.social",
+        "profileUrl": "https://bsky.app/profile/vibianasecret.bsky.social",
+        "sourcePostUrl": "https://bsky.app/profile/vibianasecret.bsky.social/post/3lazibj4g6k2w"
       }
     }
   ]
