@@ -11,6 +11,8 @@ public class ArtistNormalizerTests
     [InlineData("SFW / NSFW", true)]
     [InlineData("Minors DNI", true)]
     [InlineData("Adults-only", true)]
+    [InlineData("Furry & anthro commissions open", true)]
+    [InlineData("Fursona ref sheets", true)]
     [InlineData("NO NSFW", false)]
     [InlineData("SFW (NSFW on another account)", false)]
     [InlineData("No adult content | portraits", false)]
