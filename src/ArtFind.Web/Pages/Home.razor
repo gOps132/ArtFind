@@ -185,6 +185,19 @@
     {
         <div class="results-bar" role="status">
             <span class="mono">@(visibleCount < matches.Count ? $"Showing {visibleCount} of {matches.Count} artists" : $"{matches.Count} {(matches.Count == 1 ? "artist" : "artists")}")</span>
+            @if (CanSearchLive && matches.Count is > 0 and < 6)
+            {
+                <button type="button"
+                        class="btn btn-subtle"
+                        disabled="@_searchingLive"
+                        @onclick="SearchLiveAsync">
+                    @(_searchingLive ? "Searching Bluesky..." : $"Search live for \"{_query.Trim()}\"")
+                </button>
+            }
+            @if (!string.IsNullOrWhiteSpace(_liveSearchMessage))
+            {
+                <span class="mono">@_liveSearchMessage</span>
+            }
         </div>
     }
 
@@ -222,7 +235,18 @@
             <p class="empty-copy">
                 Try broadening your Commission Brief or clearing one of the active filters.
             </p>
-            <button type="button" class="btn btn-primary" @onclick="ResetFilters">Reset Filters</button>
+            <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+                @if (CanSearchLive)
+                {
+                    <button type="button"
+                            class="btn btn-primary"
+                            disabled="@_searchingLive"
+                            @onclick="SearchLiveAsync">
+                        @(_searchingLive ? "Searching Bluesky..." : $"Search Bluesky live for \"{_query.Trim()}\"")
+                    </button>
+                }
+                <button type="button" class="btn @(CanSearchLive ? "btn-subtle" : "btn-primary")" @onclick="ResetFilters">Reset Filters</button>
+            </div>
         </div>
     }
     else
@@ -333,6 +357,12 @@
     private bool _showTagBrowser;
     private string _tagSearch = string.Empty;
     private string? _loadError;
+    private bool _searchingLive;
+    private string? _liveSearchMessage;
+
+    private bool CanSearchLive =>
+        CatalogService.IsLiveSearchConfigured &&
+        _query.Trim().Length >= 2;
 
     protected override Task OnInitializedAsync() => LoadCatalogAsync();
 
@@ -401,7 +431,48 @@
         ResetPagination();
     }
 
-    private void ResetPagination() => _visibleLimit = PageSize;
+    private void ResetPagination()
+    {
+        _visibleLimit = PageSize;
+        _liveSearchMessage = null;
+    }
+
+    private async Task SearchLiveAsync()
+    {
+        if (!CanSearchLive || _searchingLive) return;
+        _searchingLive = true;
+        _liveSearchMessage = null;
+        try
+        {
+            var result = await CatalogService.SearchLiveAsync(_query.Trim());
+            if (!string.IsNullOrWhiteSpace(result.Error))
+            {
+                _liveSearchMessage = $"Live search unavailable: {result.Error}";
+                return;
+            }
+
+            if (result.Artists.Count > 0)
+            {
+                var incoming = new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, ["bluesky"], result.Artists);
+                _snapshot = CatalogMerger.Merge(_snapshot, incoming, DateTimeOffset.UtcNow);
+                _visibleLimit = PageSize;
+            }
+            else if (!result.Cached && result.ResultCount > 0 && CatalogService.IsUsingSupabase)
+            {
+                _snapshot = await CatalogService.LoadCatalogAsync();
+            }
+
+            _liveSearchMessage = result.Cached
+                ? $"Checked cache for \"{result.Query}\" ({result.ResultCount} indexed recently)."
+                : result.ResultCount > 0
+                    ? $"Added {result.ResultCount} open artists from Bluesky."
+                    : $"No new open artists found on Bluesky for \"{result.Query}\".";
+        }
+        finally
+        {
+            _searchingLive = false;
+        }
+    }
 
     private bool HasActiveFilters =>
         !string.IsNullOrWhiteSpace(_query) ||

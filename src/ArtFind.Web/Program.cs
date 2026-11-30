@@ -17,6 +17,10 @@ var supabaseOptions = new SupabaseOptions();
 builder.Configuration.GetSection("Supabase").Bind(supabaseOptions);
 builder.Services.AddSingleton(supabaseOptions);
 
+var workerApiOptions = new WorkerApiOptions();
+builder.Configuration.GetSection("WorkerApi").Bind(workerApiOptions);
+builder.Services.AddSingleton(workerApiOptions);
+
 builder.Services.AddScoped<CommissionMatcher>();
 builder.Services.AddScoped<IArtistCatalogService, HybridArtistCatalogService>();
 

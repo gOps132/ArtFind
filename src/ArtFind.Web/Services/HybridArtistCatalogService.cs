@@ -26,16 +26,19 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
 
     private readonly HttpClient _http;
     private readonly SupabaseOptions _supabase;
+    private readonly WorkerApiOptions _workerApi;
     private readonly IJSRuntime _js;
 
-    public HybridArtistCatalogService(HttpClient http, SupabaseOptions supabase, IJSRuntime js)
+    public HybridArtistCatalogService(HttpClient http, SupabaseOptions supabase, WorkerApiOptions workerApi, IJSRuntime js)
     {
         _http = http;
         _supabase = supabase;
+        _workerApi = workerApi;
         _js = js;
     }
 
     public bool IsUsingSupabase => _supabase.IsConfigured;
+    public bool IsLiveSearchConfigured => _workerApi.IsConfigured;
 
     public async Task<ArtistCatalogSnapshot> LoadCatalogAsync(CancellationToken cancellationToken = default)
     {
@@ -55,6 +58,37 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
 
         snapshot ??= new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, ["bluesky"], []);
         return ApplyCatalogRules(snapshot, localOptOuts);
+    }
+
+    public async Task<LiveSearchResult> SearchLiveAsync(string query, CancellationToken cancellationToken = default)
+    {
+        var trimmed = query.Trim();
+        if (!_workerApi.IsConfigured || trimmed.Length < 2)
+            return new LiveSearchResult(false, trimmed, 0, [], "Live search is not configured.");
+
+        try
+        {
+            var url = $"{_workerApi.Url.TrimEnd('/')}/api/search?q={Uri.EscapeDataString(trimmed)}";
+            using var res = await _http.GetAsync(url, cancellationToken);
+            if (!res.IsSuccessStatusCode)
+                return new LiveSearchResult(false, trimmed, 0, [], $"Live search returned {(int)res.StatusCode}.");
+
+            var payload = await res.Content.ReadFromJsonAsync<WorkerSearchResponse>(JsonOptions, cancellationToken);
+            if (payload is null)
+                return new LiveSearchResult(false, trimmed, 0, [], "Empty response from live search.");
+
+            var localOptOuts = await GetLocalOptOutsAsync();
+            var mapped = (payload.Artists ?? [])
+                .Select(MapWorkerArtist)
+                .Where(a => !a.SourceProfiles.Any(sp => localOptOuts.Contains(sp.Handle.TrimStart('@'))))
+                .ToList();
+
+            return new LiveSearchResult(payload.Cached, payload.Query ?? trimmed, payload.ResultCount, mapped);
+        }
+        catch (Exception ex)
+        {
+            return new LiveSearchResult(false, trimmed, 0, [], ex.Message);
+        }
     }
 
     public async Task<bool> SubmitOptOutAsync(
@@ -105,7 +139,7 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
         {
             var url = $"{_supabase.Url.TrimEnd('/')}/rest/v1/artists" +
                       "?select=*,source_profiles(*),artwork_previews(*)" +
-                      "&commission_status=eq.open&order=last_verified_at.desc&limit=100";
+                      "&commission_status=eq.open&order=last_verified_at.desc&limit=300";
 
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             req.Headers.Add("apikey", _supabase.AnonKey);
@@ -118,7 +152,12 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
             if (rows is null) return null;
 
             var artists = rows.Select(MapSupabaseRow).ToList();
-            return new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, ["bluesky"], artists);
+            var platforms = artists
+                .SelectMany(a => a.SourceProfiles.Select(p => p.Platform))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .DefaultIfEmpty("bluesky")
+                .ToList();
+            return new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, platforms, artists);
         }
         catch
         {
@@ -179,6 +218,64 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
             .ToList(),
         LastVerifiedAt = row.LastVerifiedAt
     };
+
+    private static Artist MapWorkerArtist(WorkerArtistDto dto)
+    {
+        var (styles, categories) = ArtistNormalizer.ExtractTags(dto.DisplayName, dto.BioSnippet);
+        var rating = Enum.TryParse<ContentRating>(dto.ContentRating, true, out var parsed)
+            ? parsed
+            : ContentRating.Sfw;
+        if (rating == ContentRating.Sfw && ArtistNormalizer.HasAdultContentSignal(dto.DisplayName, dto.BioSnippet))
+            rating = ContentRating.Nsfw;
+
+        return new Artist
+        {
+            Id = dto.Id,
+            DisplayName = dto.DisplayName,
+            BioSnippet = dto.BioSnippet ?? string.Empty,
+            AvatarUrl = dto.AvatarUrl,
+            ArtistPageUrl = dto.ArtistPageUrl,
+            ArtistPageType = Enum.TryParse<ArtistPageType>(dto.ArtistPageType, true, out var pt) ? pt : ArtistPageType.Bluesky,
+            CommissionStatus = CommissionStatus.Open,
+            ContentRating = rating,
+            StyleTags = styles,
+            CategoryTags = categories,
+            PriceRange = ArtistNormalizer.ExtractPriceRange(dto.BioSnippet),
+            Previews = (dto.Previews ?? [])
+                .Select(p => new ArtworkPreview(p.ThumbnailUrl, p.AltText ?? string.Empty, p.AspectWidth, p.AspectHeight, p.SourcePostUrl))
+                .ToList(),
+            SourceProfiles =
+            [
+                new SourceProfile("bluesky", dto.SourceExternalId, dto.SourceHandle, dto.SourceProfileUrl, dto.SourcePostUrl)
+            ],
+            LastVerifiedAt = dto.LastVerifiedAt == default ? DateTimeOffset.UtcNow : dto.LastVerifiedAt
+        };
+    }
+
+    private sealed class WorkerSearchResponse
+    {
+        public bool Cached { get; set; }
+        public string? Query { get; set; }
+        public int ResultCount { get; set; }
+        public List<WorkerArtistDto>? Artists { get; set; }
+    }
+
+    private sealed class WorkerArtistDto
+    {
+        public string Id { get; set; } = string.Empty;
+        public string DisplayName { get; set; } = string.Empty;
+        public string? BioSnippet { get; set; }
+        public string? AvatarUrl { get; set; }
+        public string ArtistPageUrl { get; set; } = string.Empty;
+        public string ArtistPageType { get; set; } = "bluesky";
+        public string ContentRating { get; set; } = "sfw";
+        public List<SupabasePreviewRow>? Previews { get; set; }
+        public string SourceHandle { get; set; } = string.Empty;
+        public string SourceExternalId { get; set; } = string.Empty;
+        public string SourceProfileUrl { get; set; } = string.Empty;
+        public string? SourcePostUrl { get; set; }
+        public DateTimeOffset LastVerifiedAt { get; set; }
+    }
 
     private sealed class SupabaseArtistRow
     {
