@@ -129,7 +129,7 @@ var mastodonPilot = args.FirstOrDefault() == "--mastodon-pilot";
 var replaceSnapshot = args.Contains("--replace", StringComparer.Ordinal);
 var loopMode = args.Contains("--loop", StringComparer.Ordinal) ||
     !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("SYNC_INTERVAL_MINUTES"));
-var filteredArgs = args.Where(a => a is not "--replace" and not "--loop").ToArray();
+var filteredArgs = args.Where(a => a is not "--replace" and not "--loop" and not "--classify").ToArray();
 var mastodonFlag = Array.IndexOf(filteredArgs, "--mastodon");
 var positional = mastodonFlag < 0 ? filteredArgs : filteredArgs[..mastodonFlag];
 var cliProfiles = mastodonPilot ? filteredArgs.Skip(2).ToArray() :
@@ -164,6 +164,11 @@ var supabaseWriter = !string.IsNullOrWhiteSpace(supabaseUrl) && !string.IsNullOr
     ? new SupabaseCatalogWriter(http, supabaseUrl, supabaseKey)
     : null;
 
+var classifierMode = (Environment.GetEnvironmentVariable("CLASSIFIER_MODE") ?? "").Trim().ToLowerInvariant();
+var enforceClassifier = classifierMode == "enforce" || args.Contains("--classify", StringComparer.Ordinal);
+var classifierEndpoint = Environment.GetEnvironmentVariable("CLASSIFIER_API_URL") ?? WorkerCatalogClassifier.DefaultEndpointUrl;
+var catalogClassifier = enforceClassifier ? new WorkerCatalogClassifier(http, classifierEndpoint) : null;
+
 async Task<int> RunSyncOnceAsync(CancellationToken ct)
 {
     var profiles = cliProfiles.Length > 0 ? cliProfiles : (mastodonPilot ? [] : LoadSeedUrls(defaultSeedsPath));
@@ -196,6 +201,39 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
     {
         Console.Error.WriteLine($"[ArtFind.Sync] Sync failed: {error.Message}");
         return 1;
+    }
+
+    if (catalogClassifier is not null && freshSnapshot.Artists.Count > 0)
+    {
+        Console.WriteLine($"[ArtFind.Sync] Enriching {freshSnapshot.Artists.Count} artists with Workers AI ({classifierEndpoint})...");
+        var enriched = new Artist[freshSnapshot.Artists.Count];
+        var upgradedCount = 0;
+        var cacheHits = 0;
+        using var gate = new SemaphoreSlim(4);
+        await Task.WhenAll(freshSnapshot.Artists.Select(async (artist, idx) =>
+        {
+            await gate.WaitAsync(ct);
+            try
+            {
+                var result = await catalogClassifier.ClassifyCoverAsync(artist, ct);
+                if (result is null)
+                {
+                    enriched[idx] = artist;
+                    return;
+                }
+                if (result.Cached) Interlocked.Increment(ref cacheHits);
+                var updated = WorkerCatalogClassifier.ApplyEnforced(artist, result);
+                if (artist.ContentRating == ContentRating.Sfw && updated.ContentRating == ContentRating.Nsfw)
+                    Interlocked.Increment(ref upgradedCount);
+                enriched[idx] = updated;
+            }
+            finally
+            {
+                gate.Release();
+            }
+        }));
+        freshSnapshot = freshSnapshot with { Artists = enriched };
+        Console.WriteLine($"[ArtFind.Sync] Workers AI enrichment complete ({cacheHits} cache hits, {upgradedCount} upgraded to 18+).");
     }
 
     if (supabaseWriter is not null)
