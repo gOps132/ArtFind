@@ -71,7 +71,7 @@ const URL_RE = /https?:\/\/[^\s<>()[\]"']+/gi;
 const memoryQueryCache = new Map<string, { expiresAt: number; artists: DiscoveredArtist[] }>();
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const corsOrigin = env.ALLOWED_ORIGIN || "*";
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(corsOrigin) });
@@ -93,7 +93,7 @@ export default {
     }
 
     if (request.method === "GET" && url.pathname === "/api/search") {
-      return handleOnDemandSearch(url, env, corsOrigin);
+      return handleOnDemandSearch(url, env, ctx, corsOrigin);
     }
 
     if (request.method === "GET" && url.pathname === "/api/thumb") {
@@ -108,7 +108,12 @@ export default {
   },
 };
 
-async function handleOnDemandSearch(url: URL, env: Env, corsOrigin: string): Promise<Response> {
+async function handleOnDemandSearch(
+  url: URL,
+  env: Env,
+  ctx: ExecutionContext,
+  corsOrigin: string
+): Promise<Response> {
   const rawQuery = (url.searchParams.get("q") ?? "").trim();
   if (rawQuery.length < 2 || rawQuery.length > 80) {
     return json({ error: "Query 'q' must be between 2 and 80 characters." }, 400, corsOrigin);
@@ -149,6 +154,9 @@ async function handleOnDemandSearch(url: URL, env: Env, corsOrigin: string): Pro
   if (hasSupabase) {
     const upserted = await upsertArtistsToSupabase(env, discovered);
     await writeSupabaseSearchCache(env, queryKey, upserted, new Date(now + ttlMs).toISOString());
+    if (env.AI && discovered.length > 0) {
+      ctx.waitUntil(enrichDiscoveredArtistsWithAi(env, discovered.slice(0, 10)));
+    }
     return json(
       { cached: false, query: queryKey, resultCount: upserted, artists: discovered },
       200,
@@ -561,36 +569,50 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     return json({ error: "Image host is not allowlisted." }, 403, corsOrigin);
   }
 
-  const model = env.CLASSIFIER_MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct";
   const allowedStyles = (body.allowedStyleTags?.length ? body.allowedStyleTags : DEFAULT_STYLE_TAGS)
     .map((t) => t.toLowerCase().trim());
   const allowedCategories = (body.allowedCategoryTags?.length ? body.allowedCategoryTags : DEFAULT_CATEGORY_TAGS)
     .map((t) => t.toLowerCase().trim());
 
-  const contentHash = await sha256Hex(`combined-v3|${model}|${parsed.toString()}|${bioText}`);
+  const response = await classifyCoverInternal(env, parsed.toString(), bioText, allowedStyles, allowedCategories);
+  if ("error" in response) {
+    return json(response, response.status, corsOrigin);
+  }
+  return json(response, 200, corsOrigin);
+}
+
+async function classifyCoverInternal(
+  env: Env,
+  imageUrl: string,
+  bioText: string,
+  allowedStyles: string[],
+  allowedCategories: string[]
+): Promise<ClassifyResponse | { error: string; status: number; model?: string; imageBytes?: number }> {
+  const model = env.CLASSIFIER_MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct";
+  const contentHash = await sha256Hex(`combined-v3|${model}|${imageUrl}|${bioText}`);
   const hasSupabase = Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 
   if (hasSupabase) {
     const cached = await checkClassificationCache(env, contentHash);
     if (cached) {
-      return json(cached, 200, corsOrigin);
+      return cached;
     }
   }
 
-  const imgRes = await fetch(parsed.toString(), {
+  const imgRes = await fetch(imageUrl, {
     headers: { "User-Agent": USER_AGENT },
     cf: { cacheEverything: true, cacheTtl: 86400 },
   });
   if (!imgRes.ok) {
-    return json({ error: `Upstream image returned ${imgRes.status}` }, 502, corsOrigin);
+    return { error: `Upstream image returned ${imgRes.status}`, status: 502 };
   }
   const contentType = imgRes.headers.get("Content-Type") ?? "";
   if (!contentType.startsWith("image/")) {
-    return json({ error: "Upstream URL is not an image." }, 415, corsOrigin);
+    return { error: "Upstream URL is not an image.", status: 415 };
   }
   const bytes = await imgRes.arrayBuffer();
   if (bytes.byteLength === 0 || bytes.byteLength > MAX_THUMB_BYTES) {
-    return json({ error: "Image exceeds allowed size." }, 413, corsOrigin);
+    return { error: "Image exceeds allowed size.", status: 413 };
   }
 
   const prompt = [
@@ -609,7 +631,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
 
   let aiResult: { description?: string; response?: string; choices?: Array<{ message?: { content?: string } }> };
   try {
-    aiResult = (await env.AI.run(model as keyof AiModels, {
+    aiResult = (await env.AI!.run(model as keyof AiModels, {
       messages: [
         {
           role: "user",
@@ -623,7 +645,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     } as never)) as { description?: string; response?: string; choices?: Array<{ message?: { content?: string } }> };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
-    return json({ error: `Workers AI call failed: ${msg}`, model, imageBytes: bytes.byteLength }, 502, corsOrigin);
+    return { error: `Workers AI call failed: ${msg}`, status: 502, model, imageBytes: bytes.byteLength };
   }
 
   const rawCandidate =
@@ -653,7 +675,55 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     await writeClassificationCache(env, response, rawText);
   }
 
-  return json(response, 200, corsOrigin);
+  return response;
+}
+
+async function enrichDiscoveredArtistsWithAi(env: Env, artists: DiscoveredArtist[]): Promise<void> {
+  const base = env.SUPABASE_URL!.replace(/\/$/, "");
+  for (const artist of artists) {
+    const cover = artist.previews[0]?.thumbnailUrl;
+    if (!cover) continue;
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(cover);
+    } catch {
+      continue;
+    }
+    if (parsedUrl.protocol !== "https:" || !isAllowedThumbHost(parsedUrl.hostname)) continue;
+
+    const result = await classifyCoverInternal(
+      env,
+      parsedUrl.toString(),
+      artist.bioSnippet,
+      DEFAULT_STYLE_TAGS,
+      DEFAULT_CATEGORY_TAGS
+    );
+    if ("error" in result) continue;
+
+    // One-way safety invariant: never downgrade existing nsfw rating
+    const nextRating =
+      artist.contentRating === "nsfw" || (result.rating === "nsfw" && result.confidence >= 0.8)
+        ? "nsfw"
+        : "sfw";
+
+    await fetch(
+      `${base}/rest/v1/artists?artist_page_url=eq.${encodeURIComponent(artist.artistPageUrl)}`,
+      {
+        method: "PATCH",
+        headers: {
+          ...supabaseHeaders(env),
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          content_rating: nextRating,
+          style_tags: result.styleTags,
+          category_tags: result.categoryTags,
+          updated_at: new Date().toISOString(),
+        }),
+      }
+    );
+  }
 }
 
 function parseClassifierOutput(
