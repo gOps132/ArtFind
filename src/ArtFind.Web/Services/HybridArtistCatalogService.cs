@@ -187,7 +187,8 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
         var filtered = snapshot.Artists
             .Where(a => !a.SourceProfiles.Any(sp => optOuts.Contains(sp.Handle.TrimStart('@'))))
             .Select(a => a.ContentRating == ContentRating.Sfw &&
-                ArtistNormalizer.HasAdultContentSignal(a.DisplayName, a.BioSnippet)
+                (ArtistNormalizer.HasAdultContentSignal(a.DisplayName, a.BioSnippet) ||
+                 a.StyleTags.Any(t => t.Equals("furry", StringComparison.OrdinalIgnoreCase)))
                 ? a with { ContentRating = ContentRating.Nsfw } : a)
             .ToList();
 
