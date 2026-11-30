@@ -385,27 +385,45 @@
         }
     }
 
-    private IEnumerable<Artist> EligibleArtists =>
-        (_snapshot?.Artists ?? [])
-            .Where(a => _includeNsfw || a.ContentRating != ContentRating.Nsfw);
+    private IReadOnlyList<(string Tag, int Count)> AvailableStyles
+    {
+        get
+        {
+            var counts = QueryMatches(includeCategoryFilter: true, includeStyleFilter: true)
+                .SelectMany(m => m.Artist.StyleTags)
+                .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
 
-    private IReadOnlyList<(string Tag, int Count)> AvailableStyles =>
-        EligibleArtists
-            .SelectMany(a => a.StyleTags)
-            .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
-            .OrderByDescending(g => g.Count())
-            .ThenBy(g => g.Key)
-            .Select(g => (g.Key, g.Count()))
-            .ToList();
+            foreach (var selected in _selectedStyles)
+                counts.TryAdd(selected, 0);
 
-    private IReadOnlyList<(string Tag, int Count)> AvailableCategories =>
-        EligibleArtists
-            .SelectMany(a => a.CategoryTags)
-            .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
-            .OrderByDescending(g => g.Count())
-            .ThenBy(g => g.Key)
-            .Select(g => (g.Key, g.Count()))
-            .ToList();
+            return counts
+                .OrderByDescending(kv => kv.Value)
+                .ThenBy(kv => kv.Key)
+                .Select(kv => (kv.Key, kv.Value))
+                .ToList();
+        }
+    }
+
+    private IReadOnlyList<(string Tag, int Count)> AvailableCategories
+    {
+        get
+        {
+            var counts = QueryMatches(includeCategoryFilter: false, includeStyleFilter: true)
+                .SelectMany(m => m.Artist.CategoryTags)
+                .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
+
+            if (!string.IsNullOrWhiteSpace(_selectedCategory))
+                counts.TryAdd(_selectedCategory, 0);
+
+            return counts
+                .OrderByDescending(kv => kv.Value)
+                .ThenBy(kv => kv.Key)
+                .Select(kv => (kv.Key, kv.Value))
+                .ToList();
+        }
+    }
 
     private int TotalTagCount => AvailableStyles.Count + AvailableCategories.Count;
 
@@ -486,34 +504,34 @@
         !string.IsNullOrWhiteSpace(_selectedPlatform) ||
         _includeNsfw;
 
-    private IReadOnlyList<ArtistMatch> Matches
+    private IReadOnlyList<ArtistMatch> Matches =>
+        QueryMatches(includeCategoryFilter: true, includeStyleFilter: true);
+
+    private IReadOnlyList<ArtistMatch> QueryMatches(bool includeCategoryFilter, bool includeStyleFilter)
     {
-        get
+        if (_snapshot is null) return [];
+
+        var brief = new CommissionBrief
         {
-            if (_snapshot is null) return [];
+            Query = _query,
+            StyleTags = includeStyleFilter ? _selectedStyles.ToList() : [],
+            CategoryTags = includeCategoryFilter && !string.IsNullOrWhiteSpace(_selectedCategory) ? [_selectedCategory] : [],
+            MaxBudgetUsd = int.TryParse(_maxBudgetValue, out var budget) ? budget : null,
+            PreferredPageType = Enum.TryParse<ArtistPageType>(_selectedPlatform, out var pt) ? pt : null,
+            IncludeNsfw = _includeNsfw,
+            OpenOnly = true
+        };
 
-            var brief = new CommissionBrief
-            {
-                Query = _query,
-                StyleTags = _selectedStyles.ToList(),
-                CategoryTags = string.IsNullOrWhiteSpace(_selectedCategory) ? [] : [_selectedCategory],
-                MaxBudgetUsd = int.TryParse(_maxBudgetValue, out var budget) ? budget : null,
-                PreferredPageType = Enum.TryParse<ArtistPageType>(_selectedPlatform, out var pt) ? pt : null,
-                IncludeNsfw = _includeNsfw,
-                OpenOnly = true
-            };
-
-            const string sourcePrefix = "source:";
-            var artists = _snapshot.Artists.AsEnumerable();
-            if (_selectedPlatform.StartsWith(sourcePrefix, StringComparison.Ordinal))
-            {
-                var platform = _selectedPlatform[sourcePrefix.Length..];
-                artists = artists.Where(a => a.SourceProfiles.Any(s =>
-                    string.Equals(s.Platform, platform, StringComparison.OrdinalIgnoreCase)));
-            }
-
-            return Matcher.Match(artists, brief);
+        const string sourcePrefix = "source:";
+        var artists = _snapshot.Artists.AsEnumerable();
+        if (_selectedPlatform.StartsWith(sourcePrefix, StringComparison.Ordinal))
+        {
+            var platform = _selectedPlatform[sourcePrefix.Length..];
+            artists = artists.Where(a => a.SourceProfiles.Any(s =>
+                string.Equals(s.Platform, platform, StringComparison.OrdinalIgnoreCase)));
         }
+
+        return Matcher.Match(artists, brief);
     }
 
     private void ToggleStyle(string style)
