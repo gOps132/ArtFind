@@ -5,6 +5,10 @@ compatibility_date = "2025-11-01"
 [vars]
 SEARCH_CACHE_TTL_HOURS = "12"
 ALLOWED_ORIGIN = "*"
+CLASSIFIER_MODEL = "@cf/llava-hf/llava-1.5-7b-hf"
+
+[ai]
+binding = "AI"
 
 # Optional R2 bucket for persistent thumbnail caching (uncomment after enabling R2 in Cloudflare Dashboard
 # and running `npx wrangler r2 bucket create artfind-thumbnails`). Without R2, /api/thumb uses Cloudflare edge cache.

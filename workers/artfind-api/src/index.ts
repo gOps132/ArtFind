@@ -1,9 +1,29 @@
 export interface Env {
+  AI?: Ai;
   THUMBS_BUCKET?: R2Bucket;
   SEARCH_CACHE_TTL_HOURS?: string;
   ALLOWED_ORIGIN?: string;
+  CLASSIFIER_MODEL?: string;
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
+}
+
+interface ClassifyRequest {
+  imageUrl?: string;
+  bioText?: string;
+  allowedStyleTags?: string[];
+  allowedCategoryTags?: string[];
+}
+
+interface ClassifyResponse {
+  cached: boolean;
+  contentHash: string;
+  modelVersion: string;
+  rating: "sfw" | "nsfw" | "uncertain";
+  confidence: number;
+  styleTags: string[];
+  categoryTags: string[];
+  reason?: string;
 }
 
 interface DiscoveredArtist {
@@ -65,6 +85,7 @@ export default {
           ok: true,
           supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY),
           r2Configured: Boolean(env.THUMBS_BUCKET),
+          aiConfigured: Boolean(env.AI),
         },
         200,
         corsOrigin
@@ -77,6 +98,10 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/api/thumb") {
       return handleThumbProxy(url, env, corsOrigin);
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/classify") {
+      return handleClassify(request, env, corsOrigin);
     }
 
     return json({ error: "Not found" }, 404, corsOrigin);
@@ -482,9 +507,246 @@ function supabaseHeaders(env: Env): Record<string, string> {
 function corsHeaders(origin: string): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
   };
+}
+
+const DEFAULT_STYLE_TAGS = [
+  "anime", "pixel-art", "chibi", "watercolor", "semi-realistic",
+  "realistic", "furry", "fantasy", "sci-fi", "cartoon", "sketch", "painterly",
+];
+
+const DEFAULT_CATEGORY_TAGS = [
+  "character-art", "portrait", "illustration", "emote",
+  "vtuber", "reference-sheet", "landscape", "comic", "icon",
+];
+
+async function handleClassify(request: Request, env: Env, corsOrigin: string): Promise<Response> {
+  if (!env.AI) {
+    return json({ error: "Workers AI binding is not configured." }, 503, corsOrigin);
+  }
+
+  let body: ClassifyRequest;
+  try {
+    body = (await request.json()) as ClassifyRequest;
+  } catch {
+    return json({ error: "Invalid JSON body." }, 400, corsOrigin);
+  }
+
+  const imageUrl = (body.imageUrl ?? "").trim();
+  const bioText = (body.bioText ?? "").trim().slice(0, 300);
+  if (!imageUrl) {
+    return json({ error: "Missing 'imageUrl'." }, 400, corsOrigin);
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(imageUrl);
+  } catch {
+    return json({ error: "Invalid 'imageUrl'." }, 400, corsOrigin);
+  }
+
+  if (parsed.protocol !== "https:" || !isAllowedThumbHost(parsed.hostname)) {
+    return json({ error: "Image host is not allowlisted." }, 403, corsOrigin);
+  }
+
+  const model = env.CLASSIFIER_MODEL || "@cf/llava-hf/llava-1.5-7b-hf";
+  const allowedStyles = (body.allowedStyleTags?.length ? body.allowedStyleTags : DEFAULT_STYLE_TAGS)
+    .map((t) => t.toLowerCase().trim());
+  const allowedCategories = (body.allowedCategoryTags?.length ? body.allowedCategoryTags : DEFAULT_CATEGORY_TAGS)
+    .map((t) => t.toLowerCase().trim());
+
+  const contentHash = await sha256Hex(`combined|${model}|${parsed.toString()}|${bioText}`);
+  const hasSupabase = Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
+
+  if (hasSupabase) {
+    const cached = await checkClassificationCache(env, contentHash);
+    if (cached) {
+      return json(cached, 200, corsOrigin);
+    }
+  }
+
+  const imgRes = await fetch(parsed.toString(), {
+    headers: { "User-Agent": USER_AGENT },
+    cf: { cacheEverything: true, cacheTtl: 86400 },
+  });
+  if (!imgRes.ok) {
+    return json({ error: `Upstream image returned ${imgRes.status}` }, 502, corsOrigin);
+  }
+  const contentType = imgRes.headers.get("Content-Type") ?? "";
+  if (!contentType.startsWith("image/")) {
+    return json({ error: "Upstream URL is not an image." }, 415, corsOrigin);
+  }
+  const bytes = await imgRes.arrayBuffer();
+  if (bytes.byteLength === 0 || bytes.byteLength > MAX_THUMB_BYTES) {
+    return json({ error: "Image exceeds allowed size." }, 413, corsOrigin);
+  }
+
+  const prompt = [
+    "You are moderating and tagging a visual artist's commission preview image for an art directory.",
+    `Artist bio snippet: ${bioText || "(none)"}`,
+    "Classify whether this image contains explicit adult/NSFW content (nudity, sexually explicit poses, gore).",
+    "Normal illustrations, portraits, stylized fantasy, and clothed characters are 'sfw'.",
+    `Pick 0 to 3 styleTags strictly from: ${allowedStyles.join(", ")}.`,
+    `Pick 0 to 2 categoryTags strictly from: ${allowedCategories.join(", ")}.`,
+    'Reply ONLY with compact JSON: {"rating":"sfw"|"nsfw"|"uncertain","confidence":0.0,"styleTags":[],"categoryTags":[],"reason":"short phrase"}',
+  ].join("\n");
+
+  const aiResult = (await env.AI.run(model as keyof AiModels, {
+    image: [...new Uint8Array(bytes)],
+    prompt,
+    max_tokens: 180,
+  } as never)) as { description?: string; response?: string };
+
+  const rawText = (aiResult?.description ?? aiResult?.response ?? "").trim();
+  const parsedOut = parseClassifierOutput(rawText, allowedStyles, allowedCategories);
+
+  const response: ClassifyResponse = {
+    cached: false,
+    contentHash,
+    modelVersion: model,
+    rating: parsedOut.rating,
+    confidence: parsedOut.confidence,
+    styleTags: parsedOut.styleTags,
+    categoryTags: parsedOut.categoryTags,
+    reason: parsedOut.reason,
+  };
+
+  if (hasSupabase) {
+    await writeClassificationCache(env, response, rawText);
+  }
+
+  return json(response, 200, corsOrigin);
+}
+
+function parseClassifierOutput(
+  rawText: string,
+  allowedStyles: string[],
+  allowedCategories: string[]
+): {
+  rating: "sfw" | "nsfw" | "uncertain";
+  confidence: number;
+  styleTags: string[];
+  categoryTags: string[];
+  reason: string;
+} {
+  const styleSet = new Set(allowedStyles);
+  const catSet = new Set(allowedCategories);
+  const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+  if (jsonMatch) {
+    try {
+      const obj = JSON.parse(jsonMatch[0]) as {
+        rating?: string;
+        confidence?: number;
+        styleTags?: string[];
+        categoryTags?: string[];
+        reason?: string;
+      };
+      const rawRating = (obj.rating ?? "").toLowerCase().trim();
+      const rating: "sfw" | "nsfw" | "uncertain" =
+        rawRating === "sfw" || rawRating === "nsfw" || rawRating === "uncertain"
+          ? rawRating
+          : "uncertain";
+      const confidence =
+        typeof obj.confidence === "number" && Number.isFinite(obj.confidence)
+          ? Math.max(0, Math.min(1, obj.confidence))
+          : 0.5;
+      const styleTags = (Array.isArray(obj.styleTags) ? obj.styleTags : [])
+        .map((t) => String(t).toLowerCase().trim())
+        .filter((t) => styleSet.has(t))
+        .slice(0, 3);
+      const categoryTags = (Array.isArray(obj.categoryTags) ? obj.categoryTags : [])
+        .map((t) => String(t).toLowerCase().trim())
+        .filter((t) => catSet.has(t))
+        .slice(0, 2);
+      return {
+        rating,
+        confidence,
+        styleTags,
+        categoryTags,
+        reason: typeof obj.reason === "string" ? obj.reason.slice(0, 140) : "",
+      };
+    } catch {
+      // Fall through to safe fallback
+    }
+  }
+
+  const lower = rawText.toLowerCase();
+  const fallbackRating: "sfw" | "nsfw" | "uncertain" =
+    /\bnsfw\b|\bnudity\b|\bexplicit\b/.test(lower)
+      ? "nsfw"
+      : /\bsfw\b|\bsafe\b/.test(lower)
+        ? "sfw"
+        : "uncertain";
+
+  return {
+    rating: fallbackRating,
+    confidence: 0.5,
+    styleTags: allowedStyles.filter((t) => lower.includes(t)).slice(0, 3),
+    categoryTags: allowedCategories.filter((t) => lower.includes(t)).slice(0, 2),
+    reason: rawText.slice(0, 140),
+  };
+}
+
+async function checkClassificationCache(
+  env: Env,
+  contentHash: string
+): Promise<ClassifyResponse | null> {
+  const base = env.SUPABASE_URL!.replace(/\/$/, "");
+  const res = await fetch(
+    `${base}/rest/v1/classification_cache?content_hash=eq.${encodeURIComponent(contentHash)}&select=content_hash,model_version,rating,confidence,suggested_style_tags,suggested_category_tags,raw_response`,
+    { headers: supabaseHeaders(env) }
+  );
+  if (!res.ok) return null;
+  const rows = (await res.json()) as Array<{
+    content_hash: string;
+    model_version: string;
+    rating: "sfw" | "nsfw" | "uncertain";
+    confidence: number;
+    suggested_style_tags: string[];
+    suggested_category_tags: string[];
+    raw_response?: { reason?: string };
+  }>;
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    cached: true,
+    contentHash: row.content_hash,
+    modelVersion: row.model_version,
+    rating: row.rating,
+    confidence: row.confidence,
+    styleTags: row.suggested_style_tags ?? [],
+    categoryTags: row.suggested_category_tags ?? [],
+    reason: row.raw_response?.reason,
+  };
+}
+
+async function writeClassificationCache(
+  env: Env,
+  result: ClassifyResponse,
+  rawText: string
+): Promise<void> {
+  const base = env.SUPABASE_URL!.replace(/\/$/, "");
+  await fetch(`${base}/rest/v1/classification_cache?on_conflict=content_hash`, {
+    method: "POST",
+    headers: {
+      ...supabaseHeaders(env),
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates,return=minimal",
+    },
+    body: JSON.stringify({
+      content_hash: result.contentHash,
+      target_type: "combined",
+      model_version: result.modelVersion,
+      rating: result.rating,
+      confidence: result.confidence,
+      suggested_style_tags: result.styleTags,
+      suggested_category_tags: result.categoryTags,
+      raw_response: { reason: result.reason ?? "", text: rawText.slice(0, 500) },
+      classified_at: new Date().toISOString(),
+    }),
+  });
 }
 
 function json(body: unknown, status: number, corsOrigin: string): Response {
