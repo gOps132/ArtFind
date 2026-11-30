@@ -998,6 +998,9 @@ textarea {
   position: absolute;
   top: 8px;
   right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   pointer-events: none;
 }
 
@@ -1009,6 +1012,18 @@ textarea {
   color: var(--ink);
   font-size: 0.7rem;
   font-weight: 600;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.nsfw-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-sketch-sm);
+  background: #b91c1c;
+  border: 1.5px solid var(--ink);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   box-shadow: 2px 2px 0 var(--ink);
 }
 

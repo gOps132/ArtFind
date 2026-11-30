@@ -385,8 +385,12 @@
         }
     }
 
-    private IReadOnlyList<(string Tag, int Count)> AvailableStyles =>
+    private IEnumerable<Artist> EligibleArtists =>
         (_snapshot?.Artists ?? [])
+            .Where(a => _includeNsfw || a.ContentRating != ContentRating.Nsfw);
+
+    private IReadOnlyList<(string Tag, int Count)> AvailableStyles =>
+        EligibleArtists
             .SelectMany(a => a.StyleTags)
             .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
             .OrderByDescending(g => g.Count())
@@ -395,7 +399,7 @@
             .ToList();
 
     private IReadOnlyList<(string Tag, int Count)> AvailableCategories =>
-        (_snapshot?.Artists ?? [])
+        EligibleArtists
             .SelectMany(a => a.CategoryTags)
             .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
             .OrderByDescending(g => g.Count())

@@ -16,10 +16,17 @@
                  decoding="async" />
         }
 
-        @if (Artist.PriceRange is not null)
+        @if (Artist.ContentRating == ContentRating.Nsfw || Artist.PriceRange is not null)
         {
             <div class="media-badge-row">
-                <span class="price-badge mono">@Artist.PriceRange.RawText</span>
+                @if (Artist.ContentRating == ContentRating.Nsfw)
+                {
+                    <span class="nsfw-badge mono" title="18+ / Adult content">18+</span>
+                }
+                @if (Artist.PriceRange is not null)
+                {
+                    <span class="price-badge mono">@Artist.PriceRange.RawText</span>
+                }
             </div>
         }
 
