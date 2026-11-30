@@ -561,7 +561,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     return json({ error: "Image host is not allowlisted." }, 403, corsOrigin);
   }
 
-  const model = env.CLASSIFIER_MODEL || "@cf/google/gemma-3-12b-it";
+  const model = env.CLASSIFIER_MODEL || "@cf/meta/llama-4-scout-17b-16e-instruct";
   const allowedStyles = (body.allowedStyleTags?.length ? body.allowedStyleTags : DEFAULT_STYLE_TAGS)
     .map((t) => t.toLowerCase().trim());
   const allowedCategories = (body.allowedCategoryTags?.length ? body.allowedCategoryTags : DEFAULT_CATEGORY_TAGS)
@@ -624,11 +624,13 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     return json({ error: `Workers AI call failed: ${msg}`, model, imageBytes: bytes.byteLength }, 502, corsOrigin);
   }
 
-  const rawText = (
+  const rawCandidate =
     aiResult?.response ??
     aiResult?.choices?.[0]?.message?.content ??
     aiResult?.description ??
-    ""
+    "";
+  const rawText = (
+    typeof rawCandidate === "string" ? rawCandidate : JSON.stringify(rawCandidate)
   ).trim();
   const parsedOut = parseClassifierOutput(rawText, allowedStyles, allowedCategories);
 
