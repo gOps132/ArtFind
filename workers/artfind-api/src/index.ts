@@ -1,5 +1,5 @@
 export interface Env {
-  THUMBS_BUCKET: R2Bucket;
+  THUMBS_BUCKET?: R2Bucket;
   SEARCH_CACHE_TTL_HOURS?: string;
   ALLOWED_ORIGIN?: string;
   SUPABASE_URL?: string;
@@ -157,21 +157,24 @@ async function handleThumbProxy(url: URL, env: Env, corsOrigin: string): Promise
   }
 
   const key = `thumbs/${await sha256Hex(parsed.toString())}`;
-  const cached = await env.THUMBS_BUCKET.get(key);
-  if (cached) {
-    return new Response(cached.body, {
-      status: 200,
-      headers: {
-        ...corsHeaders(corsOrigin),
-        "Content-Type": cached.httpMetadata?.contentType ?? "image/jpeg",
-        "Cache-Control": "public, max-age=604800, immutable",
-        "X-Cache": "HIT",
-      },
-    });
+  if (env.THUMBS_BUCKET) {
+    const cached = await env.THUMBS_BUCKET.get(key);
+    if (cached) {
+      return new Response(cached.body, {
+        status: 200,
+        headers: {
+          ...corsHeaders(corsOrigin),
+          "Content-Type": cached.httpMetadata?.contentType ?? "image/jpeg",
+          "Cache-Control": "public, max-age=604800, immutable",
+          "X-Cache": "HIT",
+        },
+      });
+    }
   }
 
   const upstream = await fetch(parsed.toString(), {
     headers: { "User-Agent": USER_AGENT },
+    cf: { cacheEverything: true, cacheTtl: 604800 },
   });
   if (!upstream.ok) {
     return json({ error: `Upstream returned ${upstream.status}` }, 502, corsOrigin);
@@ -187,9 +190,11 @@ async function handleThumbProxy(url: URL, env: Env, corsOrigin: string): Promise
     return json({ error: "Image exceeds allowed size." }, 413, corsOrigin);
   }
 
-  await env.THUMBS_BUCKET.put(key, bytes, {
-    httpMetadata: { contentType },
-  });
+  if (env.THUMBS_BUCKET) {
+    await env.THUMBS_BUCKET.put(key, bytes, {
+      httpMetadata: { contentType },
+    });
+  }
 
   return new Response(bytes, {
     status: 200,
@@ -197,7 +202,7 @@ async function handleThumbProxy(url: URL, env: Env, corsOrigin: string): Promise
       ...corsHeaders(corsOrigin),
       "Content-Type": contentType,
       "Cache-Control": "public, max-age=604800, immutable",
-      "X-Cache": "MISS",
+      "X-Cache": env.THUMBS_BUCKET ? "MISS" : "EDGE",
     },
   });
 }

@@ -6,10 +6,11 @@ compatibility_date = "2025-11-01"
 SEARCH_CACHE_TTL_HOURS = "12"
 ALLOWED_ORIGIN = "*"
 
-# R2 bucket for caching artist artwork thumbnails (works locally in `wrangler dev` with zero login)
-[[r2_buckets]]
-binding = "THUMBS_BUCKET"
-bucket_name = "artfind-thumbnails"
+# Optional R2 bucket for persistent thumbnail caching (uncomment after enabling R2 in Cloudflare Dashboard
+# and running `npx wrangler r2 bucket create artfind-thumbnails`). Without R2, /api/thumb uses Cloudflare edge cache.
+# [[r2_buckets]]
+# binding = "THUMBS_BUCKET"
+# bucket_name = "artfind-thumbnails"
 
 # Secrets (set locally in .dev.vars or in production via `wrangler secret put`):
 # - SUPABASE_URL
