@@ -124,6 +124,97 @@ if (args.FirstOrDefault() == "--classify-report")
     return 0;
 }
 
+// Mode 1c: Reclassify all existing open artists in hosted Supabase via Workers AI
+if (args.FirstOrDefault() == "--reclassify-supabase")
+{
+    var sbUrl = Environment.GetEnvironmentVariable("SUPABASE_URL");
+    var sbKey = Environment.GetEnvironmentVariable("SUPABASE_SERVICE_ROLE_KEY");
+    if (string.IsNullOrWhiteSpace(sbUrl) || string.IsNullOrWhiteSpace(sbKey))
+    {
+        Console.Error.WriteLine("[ArtFind.Sync] Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to run --reclassify-supabase.");
+        return 2;
+    }
+
+    var writer = new SupabaseCatalogWriter(http, sbUrl, sbKey);
+    var endpoint = Environment.GetEnvironmentVariable("CLASSIFIER_API_URL") ?? WorkerCatalogClassifier.DefaultEndpointUrl;
+    var classifier = new WorkerCatalogClassifier(http, endpoint);
+
+    var rows = await writer.FetchOpenArtistsForClassificationAsync(cts.Token);
+    Console.WriteLine($"[ArtFind.Sync] Reclassifying {rows.Count} open artists in Supabase via {endpoint}...");
+
+    var processed = 0;
+    var cacheHits = 0;
+    var upgradedToNsfw = new System.Collections.Concurrent.ConcurrentBag<string>();
+    var uncertainFlags = new System.Collections.Concurrent.ConcurrentBag<string>();
+    using var gate = new SemaphoreSlim(4);
+
+    await Task.WhenAll(rows.Select(async row =>
+    {
+        var cover = row.ArtworkPreviews?.OrderBy(p => p.SortOrder).FirstOrDefault()?.ThumbnailUrl;
+        if (string.IsNullOrWhiteSpace(cover)) return;
+
+        await gate.WaitAsync(cts.Token);
+        try
+        {
+            var stub = new Artist
+            {
+                Id = row.Id,
+                DisplayName = row.DisplayName,
+                BioSnippet = row.BioSnippet ?? string.Empty,
+                ArtistPageUrl = "https://placeholder.invalid",
+                ContentRating = string.Equals(row.ContentRating, "nsfw", StringComparison.OrdinalIgnoreCase)
+                    ? ContentRating.Nsfw : ContentRating.Sfw,
+                StyleTags = row.StyleTags ?? [],
+                CategoryTags = row.CategoryTags ?? [],
+                Previews = [new ArtworkPreview(cover, "", 4, 3)]
+            };
+
+            var result = await classifier.ClassifyCoverAsync(stub, cts.Token);
+            if (result is null) return;
+            if (result.Cached) Interlocked.Increment(ref cacheHits);
+
+            var hasBioAdult = ArtistNormalizer.HasAdultContentSignal(stub.DisplayName, stub.BioSnippet);
+            var updated = WorkerCatalogClassifier.ApplyEnforced(
+                hasBioAdult ? stub with { ContentRating = ContentRating.Nsfw } : stub,
+                result);
+
+            if (stub.ContentRating == ContentRating.Sfw && updated.ContentRating == ContentRating.Nsfw)
+                upgradedToNsfw.Add($"{row.DisplayName} ({result.Reason ?? "adult signal"})");
+            else if (stub.ContentRating == ContentRating.Sfw &&
+                     string.Equals(result.Rating, "uncertain", StringComparison.OrdinalIgnoreCase))
+                uncertainFlags.Add($"{row.DisplayName} ({result.Reason ?? "borderline"})");
+
+            await writer.PatchClassificationAsync(
+                row.Id,
+                updated.ContentRating.ToString().ToLowerInvariant(),
+                updated.StyleTags,
+                updated.CategoryTags,
+                cts.Token);
+
+            var done = Interlocked.Increment(ref processed);
+            if (done % 25 == 0 || done == rows.Count)
+                Console.WriteLine($"[ArtFind.Sync] Progress: {done}/{rows.Count} classified ({cacheHits} cache hits)...");
+        }
+        finally
+        {
+            gate.Release();
+        }
+    }));
+
+    Console.WriteLine($"[ArtFind.Sync] Reclassification complete: {processed}/{rows.Count} updated ({cacheHits} cache hits, {upgradedToNsfw.Count} upgraded sfw->nsfw, {uncertainFlags.Count} uncertain).");
+    if (!upgradedToNsfw.IsEmpty)
+    {
+        Console.WriteLine("  Upgraded to 18+:");
+        foreach (var item in upgradedToNsfw.Order()) Console.WriteLine($"    - {item}");
+    }
+    if (!uncertainFlags.IsEmpty)
+    {
+        Console.WriteLine("  Borderline / uncertain (kept sfw):");
+        foreach (var item in uncertainFlags.Order()) Console.WriteLine($"    - {item}");
+    }
+    return 0;
+}
+
 // Mode 2: Standard sync (one-shot or --loop worker) or --mastodon-pilot
 var mastodonPilot = args.FirstOrDefault() == "--mastodon-pilot";
 var replaceSnapshot = args.Contains("--replace", StringComparer.Ordinal);

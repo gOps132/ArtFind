@@ -140,6 +140,41 @@ public sealed class SupabaseCatalogWriter(HttpClient http, string supabaseUrl, s
         return upserted;
     }
 
+    public async Task<List<StoredArtistRow>> FetchOpenArtistsForClassificationAsync(CancellationToken ct)
+    {
+        using var res = await SendWithRetryAsync(
+            () => CreateRequest(
+                HttpMethod.Get,
+                "/rest/v1/artists?select=id,display_name,bio_snippet,content_rating,style_tags,category_tags,artwork_previews(thumbnail_url,sort_order)&commission_status=eq.open&limit=500"),
+            ct);
+        if (res is null || !res.IsSuccessStatusCode) return [];
+        return await res.Content.ReadFromJsonAsync<List<StoredArtistRow>>(SnakeJson, ct) ?? [];
+    }
+
+    public async Task<bool> PatchClassificationAsync(
+        string artistUuid,
+        string contentRating,
+        IReadOnlyList<string> styleTags,
+        IReadOnlyList<string> categoryTags,
+        CancellationToken ct)
+    {
+        using var res = await SendWithRetryAsync(
+            () =>
+            {
+                var req = CreateRequest(HttpMethod.Patch, $"/rest/v1/artists?id=eq.{Uri.EscapeDataString(artistUuid)}");
+                req.Headers.Add("Prefer", "return=minimal");
+                req.Content = JsonContent.Create(new
+                {
+                    content_rating = contentRating,
+                    style_tags = styleTags,
+                    category_tags = categoryTags,
+                    updated_at = DateTimeOffset.UtcNow
+                });
+                return req;
+            }, ct);
+        return res is not null && res.IsSuccessStatusCode;
+    }
+
     public async Task<int> MarkEvictedClosedAsync(IReadOnlySet<string> evictedIds, CancellationToken ct)
     {
         var closedCount = 0;
@@ -207,4 +242,14 @@ public sealed class SupabaseCatalogWriter(HttpClient http, string supabaseUrl, s
     private sealed record OptOutRow(string? ExternalId, string? Handle);
     private sealed record IdRow(string Id);
     private sealed record ArtistIdRow(string ArtistId);
+
+    public sealed record StoredPreviewRow(string ThumbnailUrl, int SortOrder);
+    public sealed record StoredArtistRow(
+        string Id,
+        string DisplayName,
+        string? BioSnippet,
+        string ContentRating,
+        List<string>? StyleTags,
+        List<string>? CategoryTags,
+        List<StoredPreviewRow>? ArtworkPreviews);
 }
