@@ -82,9 +82,13 @@
                 <p class="sheet-bio">@artist.BioSnippet</p>
             }
 
-            @if (artist.StyleTags.Count > 0 || artist.CategoryTags.Count > 0)
+            @if (artist.ContentRating == ContentRating.Nsfw || artist.StyleTags.Count > 0 || artist.CategoryTags.Count > 0)
             {
                 <div class="tag-row">
+                    @if (artist.ContentRating == ContentRating.Nsfw)
+                    {
+                        <span class="tag-pill tag-pill-nsfw" title="18+ / Adult content">18+</span>
+                    }
                     @foreach (var tag in artist.StyleTags.Concat(artist.CategoryTags).Distinct())
                     {
                         <span class="tag-pill">@tag</span>

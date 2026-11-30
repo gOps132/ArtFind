@@ -72,9 +72,13 @@
             <p class="artist-bio">@Artist.BioSnippet</p>
         }
 
-        @if (Match.MatchReasons.Count > 0 || DisplayTags.Count > 0)
+        @if (Artist.ContentRating == ContentRating.Nsfw || Match.MatchReasons.Count > 0 || DisplayTags.Count > 0)
         {
             <div class="tag-row">
+                @if (Artist.ContentRating == ContentRating.Nsfw)
+                {
+                    <span class="tag-pill tag-pill-nsfw" title="18+ / Adult content">18+</span>
+                }
                 @foreach (var reason in Match.MatchReasons.Take(2))
                 {
                     <span class="reason-pill">@reason</span>

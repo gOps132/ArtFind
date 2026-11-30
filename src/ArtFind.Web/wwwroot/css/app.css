@@ -1137,6 +1137,13 @@ textarea {
   font-size: 0.72rem;
 }
 
+.tag-pill-nsfw {
+  border-color: #b91c1c;
+  background: rgba(185, 28, 28, 0.1);
+  color: #b91c1c;
+  font-weight: 700;
+}
+
 .reason-pill {
   padding: 2px 8px;
   border-radius: var(--radius-sketch-sm);
