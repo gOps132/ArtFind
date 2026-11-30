@@ -492,6 +492,16 @@ function isAllowedThumbHost(hostname: string): boolean {
   );
 }
 
+function toBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
 async function sha256Hex(input: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -551,7 +561,7 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     return json({ error: "Image host is not allowlisted." }, 403, corsOrigin);
   }
 
-  const model = env.CLASSIFIER_MODEL || "@cf/llava-hf/llava-1.5-7b-hf";
+  const model = env.CLASSIFIER_MODEL || "@cf/google/gemma-3-12b-it";
   const allowedStyles = (body.allowedStyleTags?.length ? body.allowedStyleTags : DEFAULT_STYLE_TAGS)
     .map((t) => t.toLowerCase().trim());
   const allowedCategories = (body.allowedCategoryTags?.length ? body.allowedCategoryTags : DEFAULT_CATEGORY_TAGS)
@@ -593,13 +603,33 @@ async function handleClassify(request: Request, env: Env, corsOrigin: string): P
     'Reply ONLY with compact JSON: {"rating":"sfw"|"nsfw"|"uncertain","confidence":0.0,"styleTags":[],"categoryTags":[],"reason":"short phrase"}',
   ].join("\n");
 
-  const aiResult = (await env.AI.run(model as keyof AiModels, {
-    image: [...new Uint8Array(bytes)],
-    prompt,
-    max_tokens: 180,
-  } as never)) as { description?: string; response?: string };
+  const dataUri = `data:${contentType.split(";")[0]};base64,${toBase64(bytes)}`;
 
-  const rawText = (aiResult?.description ?? aiResult?.response ?? "").trim();
+  let aiResult: { description?: string; response?: string; choices?: Array<{ message?: { content?: string } }> };
+  try {
+    aiResult = (await env.AI.run(model as keyof AiModels, {
+      messages: [
+        {
+          role: "user",
+          content: [
+            { type: "text", text: prompt },
+            { type: "image_url", image_url: { url: dataUri } },
+          ],
+        },
+      ],
+      max_tokens: 180,
+    } as never)) as { description?: string; response?: string; choices?: Array<{ message?: { content?: string } }> };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return json({ error: `Workers AI call failed: ${msg}`, model, imageBytes: bytes.byteLength }, 502, corsOrigin);
+  }
+
+  const rawText = (
+    aiResult?.response ??
+    aiResult?.choices?.[0]?.message?.content ??
+    aiResult?.description ??
+    ""
+  ).trim();
   const parsedOut = parseClassifierOutput(rawText, allowedStyles, allowedCategories);
 
   const response: ClassifyResponse = {
