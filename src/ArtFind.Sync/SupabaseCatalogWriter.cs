@@ -72,14 +72,15 @@ public sealed class SupabaseCatalogWriter(HttpClient http, string supabaseUrl, s
                 updated_at = DateTimeOffset.UtcNow
             };
 
-            using var upsertReq = CreateRequest(
-                HttpMethod.Post,
-                "/rest/v1/artists?on_conflict=artist_page_url&select=id");
-            upsertReq.Headers.Add("Prefer", "resolution=merge-duplicates,return=representation");
-            upsertReq.Content = JsonContent.Create(payload);
-
-            using var upsertRes = await http.SendAsync(upsertReq, ct);
-            if (!upsertRes.IsSuccessStatusCode) continue;
+            using var upsertRes = await SendWithRetryAsync(
+                () =>
+                {
+                    var req = CreateRequest(HttpMethod.Post, "/rest/v1/artists?on_conflict=artist_page_url&select=id");
+                    req.Headers.Add("Prefer", "resolution=merge-duplicates,return=representation");
+                    req.Content = JsonContent.Create(payload);
+                    return req;
+                }, ct);
+            if (upsertRes is null || !upsertRes.IsSuccessStatusCode) continue;
 
             var returned = await upsertRes.Content.ReadFromJsonAsync<List<IdRow>>(SnakeJson, ct);
             var artistUuid = returned?.FirstOrDefault()?.Id;
@@ -88,25 +89,27 @@ public sealed class SupabaseCatalogWriter(HttpClient http, string supabaseUrl, s
             // Upsert source profiles
             foreach (var sp in artist.SourceProfiles)
             {
-                using var spReq = CreateRequest(
-                    HttpMethod.Post,
-                    "/rest/v1/source_profiles?on_conflict=platform,external_id");
-                spReq.Headers.Add("Prefer", "resolution=merge-duplicates,return=minimal");
-                spReq.Content = JsonContent.Create(new
-                {
-                    artist_id = artistUuid,
-                    platform = sp.Platform.ToLowerInvariant(),
-                    external_id = sp.ExternalId,
-                    handle = sp.Handle,
-                    profile_url = sp.ProfileUrl,
-                    updated_at = DateTimeOffset.UtcNow
-                });
-                using var _ = await http.SendAsync(spReq, ct);
+                using var _ = await SendWithRetryAsync(
+                    () =>
+                    {
+                        var spReq = CreateRequest(HttpMethod.Post, "/rest/v1/source_profiles?on_conflict=platform,external_id");
+                        spReq.Headers.Add("Prefer", "resolution=merge-duplicates,return=minimal");
+                        spReq.Content = JsonContent.Create(new
+                        {
+                            artist_id = artistUuid,
+                            platform = sp.Platform.ToLowerInvariant(),
+                            external_id = sp.ExternalId,
+                            handle = sp.Handle,
+                            profile_url = sp.ProfileUrl,
+                            updated_at = DateTimeOffset.UtcNow
+                        });
+                        return spReq;
+                    }, ct);
             }
 
             // Replace artwork previews for this artist
-            using (var delReq = CreateRequest(HttpMethod.Delete, $"/rest/v1/artwork_previews?artist_id=eq.{Uri.EscapeDataString(artistUuid)}"))
-            using (var _ = await http.SendAsync(delReq, ct)) { }
+            using (var _ = await SendWithRetryAsync(
+                () => CreateRequest(HttpMethod.Delete, $"/rest/v1/artwork_previews?artist_id=eq.{Uri.EscapeDataString(artistUuid)}"), ct)) { }
 
             if (artist.Previews.Count > 0)
             {
@@ -121,10 +124,14 @@ public sealed class SupabaseCatalogWriter(HttpClient http, string supabaseUrl, s
                     sort_order = idx
                 }).ToArray();
 
-                using var prevReq = CreateRequest(HttpMethod.Post, "/rest/v1/artwork_previews");
-                prevReq.Headers.Add("Prefer", "return=minimal");
-                prevReq.Content = JsonContent.Create(previewRows);
-                using var _ = await http.SendAsync(prevReq, ct);
+                using var _ = await SendWithRetryAsync(
+                    () =>
+                    {
+                        var prevReq = CreateRequest(HttpMethod.Post, "/rest/v1/artwork_previews");
+                        prevReq.Headers.Add("Prefer", "return=minimal");
+                        prevReq.Content = JsonContent.Create(previewRows);
+                        return prevReq;
+                    }, ct);
             }
 
             upserted++;
@@ -166,6 +173,27 @@ public sealed class SupabaseCatalogWriter(HttpClient http, string supabaseUrl, s
         }
 
         return closedCount;
+    }
+
+    private async Task<HttpResponseMessage?> SendWithRetryAsync(Func<HttpRequestMessage> buildRequest, CancellationToken ct)
+    {
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            try
+            {
+                using var req = buildRequest();
+                return await http.SendAsync(req, ct);
+            }
+            catch (HttpRequestException) when (attempt == 0)
+            {
+                await Task.Delay(250, ct);
+            }
+            catch (HttpRequestException)
+            {
+                return null;
+            }
+        }
+        return null;
     }
 
     private HttpRequestMessage CreateRequest(HttpMethod method, string pathAndQuery)
