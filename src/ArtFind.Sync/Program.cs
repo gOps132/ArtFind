@@ -58,6 +58,72 @@ if (args.FirstOrDefault() == "--discover-mastodon")
     return 0;
 }
 
+// Mode 1b: Report-only cover-thumbnail classification pilot via Cloudflare Workers AI
+if (args.FirstOrDefault() == "--classify-report")
+{
+    var reportOut = Path.GetFullPath(args.Length > 1 ? args[1] : "classification-report.json");
+    var pilotLimit = args.Length > 2 && int.TryParse(args[2], out var parsedLimit) && parsedLimit > 0 ? parsedLimit : 15;
+    var catalogPath = Path.GetFullPath(
+        !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("OUTPUT_PATH"))
+            ? Environment.GetEnvironmentVariable("OUTPUT_PATH")!
+            : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "ArtFind.Web", "wwwroot", "data", "artists.json"));
+
+    if (!File.Exists(catalogPath))
+    {
+        Console.Error.WriteLine($"[ArtFind.Sync] Catalog not found at {catalogPath}");
+        return 1;
+    }
+
+    var snapshot = JsonSerializer.Deserialize<ArtistCatalogSnapshot>(await File.ReadAllTextAsync(catalogPath, cts.Token), jsonOptions);
+    if (snapshot is null)
+    {
+        Console.Error.WriteLine("[ArtFind.Sync] Could not parse catalog snapshot.");
+        return 1;
+    }
+
+    var endpoint = Environment.GetEnvironmentVariable("CLASSIFIER_API_URL") ?? WorkerCatalogClassifier.DefaultEndpointUrl;
+    var classifier = new WorkerCatalogClassifier(http, endpoint);
+
+    // Prioritize SFW-rated listings with cover thumbnails to check for unlabeled 18+ art
+    var batch = snapshot.Artists
+        .Where(a => a.Previews.Count > 0)
+        .OrderBy(a => a.ContentRating == ContentRating.Sfw ? 0 : 1)
+        .Take(pilotLimit)
+        .ToList();
+
+    Console.WriteLine($"[ArtFind.Sync] Running report-only Workers AI pilot on {batch.Count} cover thumbnails -> {endpoint}");
+    var entries = new List<ClassificationReportEntry>();
+    foreach (var artist in batch)
+    {
+        cts.Token.ThrowIfCancellationRequested();
+        var result = await classifier.ClassifyCoverAsync(artist, cts.Token);
+        if (result is null) continue;
+
+        var current = artist.ContentRating.ToString().ToLowerInvariant();
+        var disagrees = !string.Equals(current, result.Rating, StringComparison.OrdinalIgnoreCase);
+        entries.Add(new ClassificationReportEntry(
+            ArtistId: artist.Id,
+            DisplayName: artist.DisplayName,
+            CoverThumbnailUrl: artist.Previews[0].ThumbnailUrl,
+            CurrentRating: current,
+            ProposedRating: result.Rating,
+            Confidence: result.Confidence,
+            RatingDisagrees: disagrees,
+            SuggestedStyleTags: result.StyleTags ?? [],
+            SuggestedCategoryTags: result.CategoryTags ?? [],
+            Reason: result.Reason,
+            Cached: result.Cached));
+    }
+
+    Directory.CreateDirectory(Path.GetDirectoryName(reportOut)!);
+    await File.WriteAllTextAsync(reportOut, JsonSerializer.Serialize(entries, jsonOptions), cts.Token);
+
+    var flaggedUpgrades = entries.Count(e => e.CurrentRating == "sfw" && e.ProposedRating is "nsfw" or "uncertain");
+    var cacheHits = entries.Count(e => e.Cached);
+    Console.WriteLine($"[ArtFind.Sync] Classified {entries.Count}/{batch.Count} covers ({cacheHits} cache hits, {flaggedUpgrades} sfw -> nsfw/uncertain flags) -> {reportOut}");
+    return 0;
+}
+
 // Mode 2: Standard sync (one-shot or --loop worker) or --mastodon-pilot
 var mastodonPilot = args.FirstOrDefault() == "--mastodon-pilot";
 var replaceSnapshot = args.Contains("--replace", StringComparer.Ordinal);
