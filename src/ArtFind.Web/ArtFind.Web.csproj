@@ -16,4 +16,16 @@
     <ProjectReference Include="..\ArtFind.Core\ArtFind.Core.csproj" />
   </ItemGroup>
 
+  <!-- Static hosts request the boot module as _framework/dotnet.js, but the
+       SDK publishes it only under its fingerprinted name. -->
+  <Target Name="CopyBlazorBootModule" AfterTargets="Publish">
+    <ItemGroup>
+      <_BlazorBootModule Include="$(PublishDir)wwwroot/_framework/dotnet.*.js"
+                         Exclude="$(PublishDir)wwwroot/_framework/dotnet.native.*.js;$(PublishDir)wwwroot/_framework/dotnet.runtime.*.js" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_BlazorBootModule)"
+          DestinationFiles="$(PublishDir)wwwroot/_framework/dotnet.js"
+          SkipUnchangedFiles="true" />
+  </Target>
+
 </Project>
