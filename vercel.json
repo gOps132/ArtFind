@@ -19,6 +19,12 @@
       ]
     },
     {
+      "source": "/_framework/dotnet.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
       "source": "/index.html",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
