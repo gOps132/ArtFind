@@ -185,15 +185,6 @@
     {
         <div class="results-bar" role="status">
             <span class="mono">@(visibleCount < matches.Count ? $"Showing {visibleCount} of {matches.Count} artists" : $"{matches.Count} {(matches.Count == 1 ? "artist" : "artists")}")</span>
-            @if (CanSearchLive && matches.Count is > 0 and < 6)
-            {
-                <button type="button"
-                        class="btn btn-subtle"
-                        disabled="@_searchingLive"
-                        @onclick="SearchLiveAsync">
-                    @(_searchingLive ? "Searching Bluesky..." : $"Search live for \"{_query.Trim()}\"")
-                </button>
-            }
             @if (!string.IsNullOrWhiteSpace(_liveSearchMessage))
             {
                 <span class="mono">@_liveSearchMessage</span>
@@ -242,7 +233,7 @@
                             class="btn btn-primary"
                             disabled="@_searchingLive"
                             @onclick="SearchLiveAsync">
-                        @(_searchingLive ? "Searching Bluesky..." : $"Search Bluesky live for \"{_query.Trim()}\"")
+                        @(_searchingLive ? "Searching..." : "Search live")
                     </button>
                 }
                 <button type="button" class="btn @(CanSearchLive ? "btn-subtle" : "btn-primary")" @onclick="ResetFilters">Reset Filters</button>
@@ -259,10 +250,22 @@
                             OnInspect="m => _inspectedMatch = m" />
             }
         </section>
-        @if (visibleCount < matches.Count)
+        @if (visibleCount < matches.Count || CanSearchLive)
         {
             <div class="gallery-pagination">
-                <button type="button" class="btn btn-primary" @onclick="() => _visibleLimit = visibleCount + Math.Min(PageSize, matches.Count - visibleCount)">Load more</button>
+                @if (visibleCount < matches.Count)
+                {
+                    <button type="button" class="btn btn-primary" @onclick="() => _visibleLimit = visibleCount + Math.Min(PageSize, matches.Count - visibleCount)">Load more</button>
+                }
+                @if (CanSearchLive)
+                {
+                    <button type="button"
+                            class="btn @(visibleCount < matches.Count ? "btn-subtle" : "btn-primary")"
+                            disabled="@_searchingLive"
+                            @onclick="SearchLiveAsync">
+                        @(_searchingLive ? "Searching..." : "Search live")
+                    </button>
+                }
             </div>
         }
     }
@@ -359,10 +362,11 @@
     private string? _loadError;
     private bool _searchingLive;
     private string? _liveSearchMessage;
+    private int _filterRevision;
 
     private bool CanSearchLive =>
         CatalogService.IsLiveSearchConfigured &&
-        _query.Trim().Length >= 2;
+        _query.Trim().Length is >= 2 and <= 80;
 
     protected override Task OnInitializedAsync() => LoadCatalogAsync();
 
@@ -457,19 +461,24 @@
     {
         _visibleLimit = PageSize;
         _liveSearchMessage = null;
+        _filterRevision++;
     }
 
     private async Task SearchLiveAsync()
     {
         if (!CanSearchLive || _searchingLive) return;
+        var filterRevision = _filterRevision;
+        var query = _query.Trim();
+        var previousMatchIds = Matches.Select(m => m.Artist.Id).ToHashSet();
         _searchingLive = true;
         _liveSearchMessage = null;
         try
         {
-            var result = await CatalogService.SearchLiveAsync(_query.Trim());
+            var result = await CatalogService.SearchLiveAsync(query);
             if (!string.IsNullOrWhiteSpace(result.Error))
             {
-                _liveSearchMessage = $"Live search unavailable: {result.Error}";
+                if (filterRevision == _filterRevision)
+                    _liveSearchMessage = "Live search is unavailable. Try again in a moment.";
                 return;
             }
 
@@ -477,18 +486,21 @@
             {
                 var incoming = new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, ["bluesky"], result.Artists);
                 _snapshot = CatalogMerger.Merge(_snapshot, incoming, DateTimeOffset.UtcNow);
-                _visibleLimit = PageSize;
             }
             else if (!result.Cached && result.ResultCount > 0 && CatalogService.IsUsingSupabase)
             {
                 _snapshot = await CatalogService.LoadCatalogAsync();
             }
 
-            _liveSearchMessage = result.Cached
-                ? $"Checked cache for \"{result.Query}\" ({result.ResultCount} indexed recently)."
-                : result.ResultCount > 0
-                    ? $"Added {result.ResultCount} open artists from Bluesky."
-                    : $"No new open artists found on Bluesky for \"{result.Query}\".";
+            if (result.Cached || filterRevision != _filterRevision) return;
+
+            var newMatches = Matches.Count(m => !previousMatchIds.Contains(m.Artist.Id));
+            _liveSearchMessage = newMatches switch
+            {
+                0 => "Live search found no additional artists matching your brief and filters.",
+                1 => "Live search found 1 more matching artist.",
+                _ => $"Live search found {newMatches} more matching artists."
+            };
         }
         finally
         {

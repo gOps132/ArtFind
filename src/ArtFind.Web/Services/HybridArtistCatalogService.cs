@@ -28,13 +28,15 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
     private readonly SupabaseOptions _supabase;
     private readonly WorkerApiOptions _workerApi;
     private readonly IJSRuntime _js;
+    private readonly ILogger<HybridArtistCatalogService> _logger;
 
-    public HybridArtistCatalogService(HttpClient http, SupabaseOptions supabase, WorkerApiOptions workerApi, IJSRuntime js)
+    public HybridArtistCatalogService(HttpClient http, SupabaseOptions supabase, WorkerApiOptions workerApi, IJSRuntime js, ILogger<HybridArtistCatalogService> logger)
     {
         _http = http;
         _supabase = supabase;
         _workerApi = workerApi;
         _js = js;
+        _logger = logger;
     }
 
     public bool IsUsingSupabase => _supabase.IsConfigured;
@@ -82,6 +84,10 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
                 .Select(MapWorkerArtist)
                 .Where(a => !a.SourceProfiles.Any(sp => localOptOuts.Contains(sp.Handle.TrimStart('@'))))
                 .ToList();
+
+            if (payload.Cached)
+                _logger.LogDebug("Live search cache hit: {IndexedCount} previously indexed, {ReturnedCount} returned.",
+                    payload.ResultCount, mapped.Count);
 
             return new LiveSearchResult(payload.Cached, payload.Query ?? trimmed, payload.ResultCount, mapped);
         }
