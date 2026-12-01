@@ -12,3 +12,6 @@ supabase/.branches/
 workers/*/node_modules/
 workers/*/.wrangler/
 workers/*/.dev.vars
+.vercel
+.env*
+dist/

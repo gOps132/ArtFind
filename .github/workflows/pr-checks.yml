@@ -1,0 +1,26 @@
+name: PR checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Tests and publish
+    runs-on: [self-hosted, armada]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore ArtFind.slnx
+      - name: Unit tests
+        run: dotnet test ArtFind.slnx --no-restore
+      - name: Verify Blazor publish
+        run: dotnet publish src/ArtFind.Web/ArtFind.Web.csproj -c Release --no-restore -o "$RUNNER_TEMP/artfind-publish"
