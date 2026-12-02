@@ -42,8 +42,14 @@ public sealed class WorkerCatalogClassifier(HttpClient http, string classifyEndp
         PropertyNameCaseInsensitive = true
     };
 
+    private int _quotaExhausted;
+    public bool IsQuotaExhausted => Volatile.Read(ref _quotaExhausted) == 1;
+    public string? QuotaMessage { get; private set; }
+
     public async Task<ClassificationResponse?> ClassifyCoverAsync(Artist artist, CancellationToken ct)
     {
+        if (IsQuotaExhausted) return null;
+
         var cover = artist.Previews.FirstOrDefault()?.ThumbnailUrl;
         if (string.IsNullOrWhiteSpace(cover)) return null;
 
@@ -58,7 +64,20 @@ public sealed class WorkerCatalogClassifier(HttpClient http, string classifyEndp
                 },
                 ct);
 
-            if (!res.IsSuccessStatusCode) return null;
+            if (!res.IsSuccessStatusCode)
+            {
+                var body = await res.Content.ReadAsStringAsync(ct);
+                if ((int)res.StatusCode == 429 ||
+                    body.Contains("neuron", StringComparison.OrdinalIgnoreCase) ||
+                    body.Contains("quota", StringComparison.OrdinalIgnoreCase) ||
+                    body.Contains("free allocation", StringComparison.OrdinalIgnoreCase) ||
+                    body.Contains("daily limit", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (Interlocked.Exchange(ref _quotaExhausted, 1) == 0)
+                        QuotaMessage = $"HTTP {(int)res.StatusCode}: {body[..Math.Min(body.Length, 200)]}";
+                }
+                return null;
+            }
             return await res.Content.ReadFromJsonAsync<ClassificationResponse>(JsonOptions, ct);
         }
         catch
