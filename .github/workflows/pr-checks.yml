@@ -21,6 +21,8 @@ jobs:
           bash "$RUNNER_TEMP/dotnet-install.sh" --channel 10.0 --install-dir "$HOME/.dotnet"
           echo "$HOME/.dotnet" >> "$GITHUB_PATH"
           echo "DOTNET_ROOT=$HOME/.dotnet" >> "$GITHUB_ENV"
+      - name: Install wasm-tools workload
+        run: dotnet workload install wasm-tools
       - name: Restore
         run: dotnet restore ArtFind.slnx
       - name: Unit tests
