@@ -266,6 +266,19 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
     var registry = new SourceAdapterRegistry();
     if (!mastodonPilot) registry.Register(new BlueskySourceAdapter(http));
     if (profiles.Length > 0) registry.Register(new MastodonSourceAdapter(http, profiles));
+    if (!mastodonPilot && !string.Equals(Environment.GetEnvironmentVariable("DISABLE_MISSKEY"), "1", StringComparison.Ordinal))
+    {
+        var rawMisskey = Environment.GetEnvironmentVariable("MISSKEY_INSTANCES");
+        var misskeyInstances = string.IsNullOrWhiteSpace(rawMisskey)
+            ? null
+            : rawMisskey.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        registry.Register(new MisskeySourceAdapter(http, misskeyInstances));
+    }
+    var tumblrApiKey = Environment.GetEnvironmentVariable("TUMBLR_API_KEY");
+    if (!mastodonPilot && !string.IsNullOrWhiteSpace(tumblrApiKey))
+    {
+        registry.Register(new TumblrSourceAdapter(http, tumblrApiKey));
+    }
 
     HashSet<string>? optOutExternalIds = null;
     HashSet<string>? optOutHandles = null;
@@ -279,18 +292,29 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
     ArtistCatalogSnapshot freshSnapshot;
     try
     {
+        Action<string, Exception>? onAdapterError = mastodonPilot
+            ? null
+            : (platform, ex) => Console.Error.WriteLine($"[ArtFind.Sync] Warning: '{platform}' adapter failed and was skipped: {ex.Message}");
+
         freshSnapshot = await registry.SyncAllAsync(
             new SourceSyncOptions(
                 MaxArtists: maxArtists,
                 OptOutExternalIds: optOutExternalIds,
                 OptOutHandles: optOutHandles,
                 EvictedIds: evictedIds),
-            ct);
+            ct,
+            onAdapterError);
     }
     catch (Exception error) when (profiles.Length > 0 && error is (ArgumentException or HttpRequestException
         or OperationCanceledException or JsonException or InvalidDataException))
     {
         Console.Error.WriteLine($"[ArtFind.Sync] Sync failed: {error.Message}");
+        return 1;
+    }
+
+    if (freshSnapshot.ActivePlatforms.Count == 0)
+    {
+        Console.Error.WriteLine("[ArtFind.Sync] Sync failed: all registered source adapters failed.");
         return 1;
     }
 

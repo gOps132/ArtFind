@@ -11,6 +11,8 @@ services:
       # Optional: point to hosted Supabase or local `supabase start` (http://host.docker.internal:54321)
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      # Optional: Tumblr API v2 OAuth Consumer Key
+      TUMBLR_API_KEY: ${TUMBLR_API_KEY:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
