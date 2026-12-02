@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artfind-eta.vercel.app/sitemap.xml

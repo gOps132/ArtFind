@@ -6,6 +6,7 @@
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
+[![MIT License][license-shield]][license-url]
 
 </div>
 
@@ -52,12 +53,13 @@
     <li>
       <a href="#usage">Usage</a>
       <ul>
-        <li><a href="#combined-bluesky-and-mastodon-catalog-local-only">Combined Bluesky and Mastodon catalog (local only)</a></li>
+        <li><a href="#multi-source-catalog-sync">Multi-source catalog sync</a></li>
         <li><a href="#migrating-to-supabase">Migrating to Supabase</a></li>
       </ul>
     </li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
@@ -72,11 +74,12 @@
 
 <br />
 
-ArtFind helps commissioners find visual illustrators and digital artists who are **currently open for commissions** across decentralized social feeds—without re-hosting full-resolution artwork.
+ArtFind helps commissioners find visual illustrators and digital artists who are **currently open for commissions** across public social feeds—without re-hosting full-resolution artwork.
 
 - **Brief-to-Artist Matching**: Enter a Commissioner's **Commission Brief** (styles, subjects, budget/slots, and tags) to rank and inspect matching artists.
-- **Direct Artist Redirects**: Links Commissioners straight to each artist's external **Artist Page** (VGen, Carrd, Ko-fi, Artistree, portfolio, or Bluesky profile).
-- **Pluggable Source Adapters**: `ArtFind.Core` defines `ISourceAdapter` / `SourceAdapterBase` with `BlueskySourceAdapter`, `MastodonSourceAdapter`, and `SourceAdapterRegistry`.
+- **Direct Artist Redirects**: Links Commissioners straight to each artist's external **Artist Page** (VGen, Carrd, Ko-fi, Artistree, portfolio, or social profile).
+- **Pluggable Multi-Source Adapters**: `ArtFind.Core` defines `ISourceAdapter` / `SourceAdapterBase` with `BlueskySourceAdapter`, `MastodonSourceAdapter`, `MisskeySourceAdapter`, `TumblrSourceAdapter`, and `SourceAdapterRegistry`.
+- **Live Search & AI Tagging**: Cloudflare Worker API (`workers/artfind-api`) powers on-demand live search with caching and Workers AI tag/content-rating classification.
 - **Artist Opt-Out Respect**: Artists can opt out anytime by adding `#noartfind` to their bio or submitting via the in-app opt-out modal (`opt_out_registry`).
 - **Tactile Sketchbook UI**: Built in Blazor WebAssembly with origami-folded paper navigation, animated sketchbook doodles, and an interactive hand-drawn footer.
 
@@ -95,9 +98,10 @@ ArtFind helps commissioners find visual illustrators and digital artists who are
 
 </div>
 
-- **Frontend**: Blazor WebAssembly (.NET 10) — `src/ArtFind.Web`
-- **Core Domain & Adapters**: C# Class Library — `src/ArtFind.Core`
-- **Ingestion CLI**: .NET Console App — `src/ArtFind.Sync` (uses public Bluesky and Mastodon APIs without credentials)
+- **Frontend**: Blazor WebAssembly (.NET 10) — `src/ArtFind.Web` (hosted statically on Vercel)
+- **Core Domain & Adapters**: C# Class Library — `src/ArtFind.Core` (Bluesky, Mastodon, Misskey, and Tumblr adapters)
+- **Ingestion CLI**: .NET Console App — `src/ArtFind.Sync` (public Bluesky, Mastodon, and Misskey APIs without credentials; optional Tumblr API v2 via `TUMBLR_API_KEY`)
+- **Edge API & AI Classifier**: Cloudflare Worker + Workers AI — `workers/artfind-api`
 - **Backend Scaffolding**: Supabase (PostgreSQL schema, RLS policies, opt-out purge trigger, and Deno Edge Function) — `supabase/`
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -137,18 +141,21 @@ ArtFind runs locally out of the box with no API credentials required.
 <!-- USAGE -->
 ## Usage
 
-### Combined Bluesky and Mastodon catalog (local only)
+### Multi-source catalog sync
 
-Pass a short, manually curated list of Mastodon Artist profiles on their home instances. The CLI discovers Bluesky Artists as usual and combines both sources in one local catalog. Artists with the same normalized Artist Page URL share one listing with both Source Profiles. The default sync without `--mastodon` remains Bluesky-only.
+By default, `dotnet run --project src/ArtFind.Sync` indexes open-for-commission artists from **Bluesky** (AT Protocol), **Mastodon** (using curated profiles in `src/ArtFind.Sync/mastodon-seeds.json`), and **Misskey** (defaulting to `https://misskey.io`), merging artists who share a normalized Artist Page URL into one listing with all of their Source Profiles.
 
-```bash
-dotnet run --project src/ArtFind.Sync -- --mastodon \
-  https://mastodon.art/@vetrinanicoleart https://mastodon.social/@Alphadonzer
-```
+- **Override Mastodon profiles**:
+  ```bash
+  dotnet run --project src/ArtFind.Sync -- --mastodon \
+    https://mastodon.art/@vetrinanicoleart https://mastodon.social/@Alphadonzer
+  ```
+  Use `--mastodon-pilot <output.json> <profile-url> ...` for a Mastodon-only snapshot, or `--discover-mastodon [candidates.json]` to discover new Mastodon candidates for review.
+- **Configure Misskey**: set `MISSKEY_INSTANCES` (comma-separated instance origins, default `https://misskey.io`) or `DISABLE_MISSKEY=1` to skip Misskey.
+- **Enable Tumblr**: set `TUMBLR_API_KEY` (Tumblr OAuth Consumer Key) to include `TumblrSourceAdapter` via Tumblr API v2 (`/v2/tagged?npf=true`). Tune depth with `TUMBLR_MAX_PAGES`.
+- **AI tag & rating enrichment**: pass `--classify` (or set `CLASSIFIER_MODE=enforce`) to enrich synced artists via Cloudflare Workers AI, or run `--reclassify-supabase` to backfill existing Supabase rows.
 
-This refreshes the web app's local `wwwroot/data/artists.json`. To write elsewhere, pass an output path and optional per-source limit before `--mastodon`. Use `--mastodon-pilot <output.json> <profile-url> ...` for a Mastodon-only snapshot. The scheduled Supabase sync remains Bluesky-only.
-
-Choose profiles with portfolio or commission links. The pilot checks the latest five non-reply, non-boost posts per profile, looks for an open-commission signal beyond hashtags alone, and requires a recent public image without a content warning or sensitive flag. It records source links, not proof of authorship. A failed Mastodon API request aborts the run rather than replacing the snapshot with partial data.
+All adapters ignore replies/reposts, require open-commission signals and recent public artwork, and respect `#noartfind` opt-outs.
 
 ### Migrating to Supabase
 
@@ -178,11 +185,11 @@ Choose profiles with portfolio or commission links. The pilot checks the latest 
 ## Roadmap
 
 - [x] `ArtFind.Core` domain models, normalization, and Commission Brief matcher
-- [x] Bluesky AT Protocol public source adapter & `ArtFind.Sync` CLI
-- [x] Local Mastodon pilot adapter (`--mastodon` / `--mastodon-pilot`)
-- [x] Blazor WebAssembly sketchbook UI with origami fold nav & interactive footer
+- [x] Multi-source adapters: Bluesky (AT Protocol), Mastodon (curated seeds + candidate discovery), Misskey, and Tumblr (API v2)
+- [x] Blazor WebAssembly sketchbook UI with origami fold nav, interactive footer, and privacy/opt-out flow
 - [x] Supabase schema, RLS policies, `#noartfind` opt-out registry, and `sync-bluesky` Edge Function
-- [ ] Scheduled multi-source adapters beyond Bluesky
+- [x] Cloudflare Worker live search & Workers AI tag/content-rating classification
+- [x] Static Vercel deployment & CI pipeline
 
 See the [open issues](https://github.com/gOps132/ArtFind/issues) for a full list of proposed features and known issues.
 
@@ -201,6 +208,15 @@ Contributions are welcome and greatly appreciated.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+<!-- LICENSE -->
+## License
+
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
+
+> **Third-party content notice:** The MIT License applies to the ArtFind source code only. All indexed artist names, bios, commission details, and artwork preview links originate from public posts on Bluesky, Mastodon, Misskey, and Tumblr and remain the property of their respective creators. ArtFind does not re-host full-resolution artwork and honors `#noartfind` and in-app opt-out requests.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 <!-- CONTACT -->
 ## Contact
 
@@ -213,6 +229,9 @@ Project Link: [https://github.com/gOps132/ArtFind](https://github.com/gOps132/Ar
 
 - [Best-README-Template](https://github.com/othneildrew/Best-README-Template) / [ReadMeTemplate](https://github.com/gOps132/ReadMeTemplate)
 - [Bluesky AT Protocol](https://atproto.com/)
+- [Mastodon API](https://docs.joinmastodon.org/)
+- [Misskey API](https://misskey-hub.net/)
+- [Tumblr API v2](https://www.tumblr.com/docs/en/api/v2)
 - [Img Shields](https://shields.io)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -226,6 +245,8 @@ Project Link: [https://github.com/gOps132/ArtFind](https://github.com/gOps132/Ar
 [stars-url]: https://github.com/gOps132/ArtFind/stargazers
 [issues-shield]: https://img.shields.io/github/issues/gOps132/ArtFind.svg?style=for-the-badge
 [issues-url]: https://github.com/gOps132/ArtFind/issues
+[license-shield]: https://img.shields.io/github/license/gOps132/ArtFind.svg?style=for-the-badge
+[license-url]: https://github.com/gOps132/ArtFind/blob/main/LICENSE
 [DotNet-badge]: https://img.shields.io/badge/.NET%2010-512BD4?style=for-the-badge&logo=dotnet&logoColor=white
 [DotNet-url]: https://dotnet.microsoft.com/
 [Blazor-badge]: https://img.shields.io/badge/Blazor%20WASM-512BD4?style=for-the-badge&logo=blazor&logoColor=white
