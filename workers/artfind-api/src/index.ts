@@ -57,6 +57,8 @@ const ALLOWED_THUMB_HOST_SUFFIXES = [
   "files.mastodon.social",
   "media.mastodon.art",
   "cdn.masto.host",
+  "media.tumblr.com",
+  "misskeyusercontent.jp",
 ];
 
 const NSFW_LABELS = new Set(["porn", "sexual", "nudity", "graphic-media", "nsfw"]);
