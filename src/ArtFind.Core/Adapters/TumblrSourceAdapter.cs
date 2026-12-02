@@ -13,7 +13,17 @@ namespace ArtFind.Core.Adapters;
 /// </summary>
 public sealed partial class TumblrSourceAdapter : SourceAdapterBase
 {
-    public static readonly string[] DefaultTags = ["commissions open", "art commissions", "commission info"];
+    public static readonly string[] DefaultTags =
+    [
+        "commissions open",
+        "art commissions",
+        "commission info",
+        "comms open",
+        "character commissions",
+        "illustration commissions"
+    ];
+
+    public const int DefaultMaxPagesPerTag = 5;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -23,11 +33,13 @@ public sealed partial class TumblrSourceAdapter : SourceAdapterBase
 
     private readonly string _apiKey;
     private readonly IReadOnlyList<string> _tags;
+    private readonly int _maxPagesPerTag;
 
     public TumblrSourceAdapter(
         HttpClient http,
         string apiKey,
-        IReadOnlyList<string>? tags = null)
+        IReadOnlyList<string>? tags = null,
+        int maxPagesPerTag = DefaultMaxPagesPerTag)
         : base(http)
     {
         if (string.IsNullOrWhiteSpace(apiKey))
@@ -35,6 +47,7 @@ public sealed partial class TumblrSourceAdapter : SourceAdapterBase
 
         _apiKey = apiKey.Trim();
         _tags = tags ?? DefaultTags;
+        _maxPagesPerTag = Math.Max(1, maxPagesPerTag);
     }
 
     public override string PlatformName => "tumblr";
@@ -51,48 +64,64 @@ public sealed partial class TumblrSourceAdapter : SourceAdapterBase
 
         foreach (var tag in _tags)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            TaggedEnvelope? envelope;
-            try
+            long? before = null;
+            for (var page = 0; page < _maxPagesPerTag; page++)
             {
-                var url = $"https://api.tumblr.com/v2/tagged?tag={Uri.EscapeDataString(tag)}&limit=20&npf=true&api_key={Uri.EscapeDataString(_apiKey)}";
-                envelope = await Http.GetFromJsonAsync<TaggedEnvelope>(url, JsonOptions, cancellationToken);
-                anyTagSucceeded = true;
-            }
-            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                lastError = ex;
-                continue;
-            }
-
-            if (envelope?.Response is null) continue;
-
-            foreach (var post in envelope.Response)
-            {
-                // Skip reblogs so we only index the original Artist's post
-                if (post.Trail is { Length: > 0 })
-                    continue;
-                if (post.State is not null && !string.Equals(post.State, "published", StringComparison.OrdinalIgnoreCase))
-                    continue;
-                if (post.Blog is not { Name.Length: > 0 } blog)
-                    continue;
-
-                var postedAt = DateTimeOffset.FromUnixTimeSeconds(post.Timestamp);
-                if (postedAt > now || postedAt < cutoff)
-                    continue;
-
-                var blogKey = !string.IsNullOrWhiteSpace(blog.Uuid) ? blog.Uuid : blog.Name;
-                if (!postsByBlog.TryGetValue(blogKey, out var list))
+                cancellationToken.ThrowIfCancellationRequested();
+                TaggedEnvelope? envelope;
+                try
                 {
-                    list = [];
-                    postsByBlog[blogKey] = list;
+                    var beforeQuery = before is { } ts ? $"&before={ts}" : string.Empty;
+                    var url = $"https://api.tumblr.com/v2/tagged?tag={Uri.EscapeDataString(tag)}&limit=20&npf=true{beforeQuery}&api_key={Uri.EscapeDataString(_apiKey)}";
+                    envelope = await Http.GetFromJsonAsync<TaggedEnvelope>(url, JsonOptions, cancellationToken);
+                    anyTagSucceeded = true;
                 }
-                if (!list.Any(existing => existing.IdString == post.IdString))
-                    list.Add(post);
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    lastError = ex;
+                    break;
+                }
+
+                if (envelope?.Response is not { Length: > 0 } pagePosts)
+                    break;
+
+                long? oldestTimestamp = null;
+                foreach (var post in pagePosts)
+                {
+                    if (post.Timestamp > 0 && (oldestTimestamp is null || post.Timestamp < oldestTimestamp.Value))
+                        oldestTimestamp = post.Timestamp;
+
+                    // Skip reblogs so we only index the original Artist's post
+                    if (post.Trail is { Length: > 0 })
+                        continue;
+                    if (post.State is not null && !string.Equals(post.State, "published", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (post.Blog is not { Name.Length: > 0 } blog)
+                        continue;
+
+                    var postedAt = DateTimeOffset.FromUnixTimeSeconds(post.Timestamp);
+                    if (postedAt > now || postedAt < cutoff)
+                        continue;
+
+                    var blogKey = !string.IsNullOrWhiteSpace(blog.Uuid) ? blog.Uuid : blog.Name;
+                    if (!postsByBlog.TryGetValue(blogKey, out var list))
+                    {
+                        list = [];
+                        postsByBlog[blogKey] = list;
+                    }
+                    if (!list.Any(existing => existing.IdString == post.IdString))
+                        list.Add(post);
+                }
+
+                if (oldestTimestamp is null || oldestTimestamp >= before ||
+                    DateTimeOffset.FromUnixTimeSeconds(oldestTimestamp.Value) < cutoff)
+                    break;
+
+                before = oldestTimestamp - 1;
             }
         }
 
