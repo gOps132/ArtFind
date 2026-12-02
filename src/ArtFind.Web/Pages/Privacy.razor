@@ -1,0 +1,73 @@
+@page "/privacy"
+@layout MainLayout
+
+<PageTitle>Privacy &amp; Data Notice — ArtFind</PageTitle>
+
+<main class="privacy-page">
+    <div class="privacy-card">
+        <div class="privacy-top">
+            <a class="footer-link" href="/">
+                <span class="footer-link-dash" aria-hidden="true"></span>← Back to ArtFind
+            </a>
+        </div>
+
+        <h1 class="privacy-title">Privacy &amp; Data Notice</h1>
+        <p class="privacy-lead">
+            ArtFind helps commissioners discover visual artists who publicly advertise open commissions,
+            and links straight to each artist's own page.
+        </p>
+
+        <section class="privacy-section">
+            <h2>What public data ArtFind indexes</h2>
+            <p>
+                ArtFind collects publicly posted commission announcements (such as <code>#commissionsopen</code>)
+                and public profile metadata — display name, handle, bio, commission links, and remote preview
+                image URLs — from decentralized social feeds (primarily Bluesky via the public AT Protocol API).
+                ArtFind does not re-host full-resolution artwork.
+            </p>
+        </section>
+
+        <section class="privacy-section">
+            <h2>Artist opt-out</h2>
+            <p>
+                If you are an artist and prefer not to appear in ArtFind, you can remove your listing at any time:
+            </p>
+            <ul>
+                <li>Add <code>#noartfind</code> to your Bluesky bio (honored automatically on every sync).</li>
+                <li>
+                    Or open the <strong>opt out</strong> dialog in the footer of the
+                    <a class="footer-link" href="/">home page</a> and submit your handle to remove your listing
+                    immediately and add it to the opt-out registry.
+                </li>
+            </ul>
+        </section>
+
+        <section class="privacy-section">
+            <h2>Visitor privacy &amp; live search</h2>
+            <p>
+                ArtFind requires no user accounts and sets no advertising or third-party tracking cookies.
+                When you run a live search, your query is sent to the ArtFind API worker to fetch matching
+                public Bluesky posts and may be cached for up to 12 hours to reduce upstream API load.
+            </p>
+        </section>
+
+        <section class="privacy-section">
+            <h2>Automated tags &amp; content ratings</h2>
+            <p>
+                Listings may be automatically tagged and rated (SFW / 18+) using keyword heuristics and
+                Cloudflare Workers AI to support filtering. Ratings are best-effort and may occasionally be
+                imprecise.
+            </p>
+        </section>
+
+        <section class="privacy-section">
+            <h2>External links &amp; contact</h2>
+            <p>
+                Artist links open external sites (VGen, Carrd, Ko-fi, Artistree, portfolios, or social profiles)
+                governed by their own privacy policies and terms. For questions, corrections, or removal requests,
+                open an issue on
+                <a class="footer-link" href="https://github.com/gOps132/ArtFind/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+        </section>
+    </div>
+</main>
