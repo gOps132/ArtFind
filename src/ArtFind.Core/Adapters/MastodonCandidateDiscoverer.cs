@@ -25,8 +25,15 @@ public sealed partial class MastodonCandidateDiscoverer(
     IReadOnlyList<string>? instances = null,
     IReadOnlyList<string>? tags = null)
 {
-    public static readonly string[] DefaultInstances = ["https://mastodon.social"];
-    public static readonly string[] DefaultTags = ["commissionsopen", "artcommissions"];
+    public static readonly string[] DefaultInstances =
+    [
+        "https://mastodon.art",
+        "https://mastodon.social",
+        "https://artalley.social",
+        "https://icosahedron.website",
+        "https://peoplemaking.games"
+    ];
+    public static readonly string[] DefaultTags = ["commissionsopen", "artcommissions", "mastoart"];
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {

@@ -23,13 +23,27 @@ public sealed class SourceAdapterRegistry
 
     public async Task<ArtistCatalogSnapshot> SyncAllAsync(
         SourceSyncOptions options,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        Action<string, Exception>? onAdapterError = null)
     {
         var mergedByPageUrl = new Dictionary<string, Artist>(StringComparer.OrdinalIgnoreCase);
+        var succeededPlatforms = new List<string>();
 
         foreach (var adapter in _adapters)
         {
-            var fetched = await adapter.FetchOpenArtistsAsync(options, cancellationToken);
+            IReadOnlyList<Artist> fetched;
+            try
+            {
+                fetched = await adapter.FetchOpenArtistsAsync(options, cancellationToken);
+            }
+            catch (Exception ex) when (onAdapterError is not null &&
+                !(ex is OperationCanceledException && cancellationToken.IsCancellationRequested))
+            {
+                onAdapterError(adapter.PlatformName, ex);
+                continue;
+            }
+
+            succeededPlatforms.Add(adapter.PlatformName);
             foreach (var artist in fetched)
             {
                 var key = ArtistNormalizer.NormalizeUrl(artist.ArtistPageUrl);
@@ -85,7 +99,7 @@ public sealed class SourceAdapterRegistry
 
         return new ArtistCatalogSnapshot(
             GeneratedAt: DateTimeOffset.UtcNow,
-            ActivePlatforms: RegisteredPlatforms,
+            ActivePlatforms: succeededPlatforms,
             Artists: ordered);
     }
 }

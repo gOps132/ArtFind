@@ -33,9 +33,35 @@ public sealed class SourceAdapterRegistryTests
         Previews = [new($"https://{platform}.example/preview", "", 4, 3, $"https://{platform}.example/post")]
     };
 
+    [Fact]
+    public async Task IsolatesFailingAdapterWhenErrorHandlerIsProvided()
+    {
+        var bluesky = ArtistFrom("bluesky", "https://artist.example/", ContentRating.Sfw);
+        var registry = new SourceAdapterRegistry([
+            new FailingSource("misskey"),
+            new Source("bluesky", [bluesky])
+        ]);
+
+        var errors = new List<(string Platform, string Message)>();
+        var snapshot = await registry.SyncAllAsync(
+            new(),
+            onAdapterError: (platform, ex) => errors.Add((platform, ex.Message)));
+
+        Assert.Equal(["bluesky"], snapshot.ActivePlatforms);
+        Assert.Single(snapshot.Artists);
+        var err = Assert.Single(errors);
+        Assert.Equal("misskey", err.Platform);
+    }
+
     private sealed record Source(string PlatformName, IReadOnlyList<Artist> Artists) : ISourceAdapter
     {
         public Task<IReadOnlyList<Artist>> FetchOpenArtistsAsync(SourceSyncOptions options, CancellationToken cancellationToken)
             => Task.FromResult(Artists);
+    }
+
+    private sealed record FailingSource(string PlatformName) : ISourceAdapter
+    {
+        public Task<IReadOnlyList<Artist>> FetchOpenArtistsAsync(SourceSyncOptions options, CancellationToken cancellationToken)
+            => throw new HttpRequestException("Upstream 503");
     }
 }
