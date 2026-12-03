@@ -13,9 +13,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  select-runner:
+    name: Select runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    outputs:
+      github-available: ${{ steps.probe.outputs.available }}
+    steps:
+      - id: probe
+        name: Check GitHub-hosted runner
+        run: echo "available=true" >> "$GITHUB_OUTPUT"
+
   deploy:
     name: Build Blazor WASM and deploy prebuilt site
-    runs-on: [self-hosted, armada]
+    needs: select-runner
+    if: ${{ always() && !cancelled() }}
+    runs-on: ${{ fromJSON(needs.select-runner.outputs.github-available == 'true' && '["ubuntu-latest"]' || '["self-hosted", "armada"]') }}
     timeout-minutes: 20
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
