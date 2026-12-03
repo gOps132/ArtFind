@@ -148,14 +148,9 @@
                     <section class="mobile-filter-section" aria-label="Styles">
                         <div class="mobile-section-head">
                             <span class="mobile-section-lbl">Styles</span>
-                            <button type="button"
-                                    class="chip @(_showTagBrowser ? "on" : "")"
-                                    @onclick="() => _showTagBrowser = !_showTagBrowser">
-                                @(_showTagBrowser ? "Hide Tags" : $"All Tags ({TotalTagCount})")
-                            </button>
                         </div>
                         <div class="mobile-chip-wrap">
-                            @foreach (var item in AvailableStyles.Take(10))
+                            @foreach (var item in AvailableStyles)
                             {
                                 var isActive = _selectedStyles.Contains(item.Tag);
                                 <button type="button"
@@ -165,60 +160,6 @@
                                 </button>
                             }
                         </div>
-
-                        @if (_showTagBrowser)
-                        {
-                            <div class="tag-browser mobile-tag-browser" aria-label="Search all tags">
-                                <div class="tag-browser-header">
-                                    <input class="tag-search-input"
-                                           type="search"
-                                           placeholder="Filter all tags..."
-                                           @bind="_tagSearch"
-                                           @bind:event="oninput" />
-                                    @if (!string.IsNullOrWhiteSpace(_tagSearch))
-                                    {
-                                        <button type="button" class="btn btn-subtle" @onclick="() => _tagSearch = string.Empty">Clear</button>
-                                    }
-                                </div>
-
-                                @if (FilteredStyles.Count > 0)
-                                {
-                                    <div class="tag-group-label">Styles (@FilteredStyles.Count)</div>
-                                    <div class="tag-wrap">
-                                        @foreach (var item in FilteredStyles)
-                                        {
-                                            var isActive = _selectedStyles.Contains(item.Tag);
-                                            <button type="button"
-                                                    class="chip @(isActive ? "on" : "")"
-                                                    @onclick="() => ToggleStyle(item.Tag)">
-                                                @FormatTag(item.Tag)<span class="n">@item.Count</span>
-                                            </button>
-                                        }
-                                    </div>
-                                }
-
-                                @if (FilteredCategories.Count > 0)
-                                {
-                                    <div class="tag-group-label">Categories (@FilteredCategories.Count)</div>
-                                    <div class="tag-wrap">
-                                        @foreach (var item in FilteredCategories)
-                                        {
-                                            var isActive = _selectedCategory.Equals(item.Tag, StringComparison.OrdinalIgnoreCase);
-                                            <button type="button"
-                                                    class="chip @(isActive ? "on" : "")"
-                                                    @onclick="() => ToggleCategory(item.Tag)">
-                                                @FormatTag(item.Tag)<span class="n">@item.Count</span>
-                                            </button>
-                                        }
-                                    </div>
-                                }
-
-                                @if (FilteredStyles.Count == 0 && FilteredCategories.Count == 0)
-                                {
-                                    <p class="tag-empty">No tags match "@_tagSearch".</p>
-                                }
-                            </div>
-                        }
                     </section>
 
                     <section class="mobile-filter-section" aria-label="More filters">

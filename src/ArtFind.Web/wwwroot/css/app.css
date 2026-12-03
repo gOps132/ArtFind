@@ -2135,15 +2135,6 @@ textarea {
     gap: 6px;
   }
 
-  .mobile-tag-browser {
-    margin-top: 4px;
-    padding: 12px;
-  }
-
-  .mobile-tag-browser::after {
-    display: none;
-  }
-
   .mobile-select-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
