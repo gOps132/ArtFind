@@ -16,7 +16,7 @@
                         @onclick="() => SetCategory(string.Empty)">
                     All
                 </button>
-                @foreach (var item in AvailableCategories)
+                @foreach (var item in InlineCategories)
                 {
                     var isActive = _selectedCategory.Equals(item.Tag, StringComparison.OrdinalIgnoreCase);
                     <button type="button"
@@ -63,7 +63,7 @@
             <div class="filters-fold-flap">
                 <div class="filters" aria-label="Style tags and filters">
                     <span class="lbl">Styles</span>
-                    @foreach (var item in AvailableStyles.Take(10))
+                    @foreach (var item in InlineStyles)
                     {
                         var isActive = _selectedStyles.Contains(item.Tag);
                         <button type="button"
@@ -133,7 +133,7 @@
                                     @onclick="() => SetCategory(string.Empty)">
                                 All
                             </button>
-                            @foreach (var item in AvailableCategories)
+                            @foreach (var item in InlineCategories)
                             {
                                 var isActive = _selectedCategory.Equals(item.Tag, StringComparison.OrdinalIgnoreCase);
                                 <button type="button"
@@ -148,18 +148,80 @@
                     <section class="mobile-filter-section" aria-label="Styles">
                         <div class="mobile-section-head">
                             <span class="mobile-section-lbl">Styles</span>
+                            <button type="button"
+                                    class="chip @(_showTagBrowser ? "on" : "")"
+                                    @onclick="() => _showTagBrowser = !_showTagBrowser">
+                                @(_showTagBrowser ? "Hide Tags" : $"All Tags ({TotalTagCount})")
+                            </button>
                         </div>
-                        <div class="mobile-chip-wrap">
-                            @foreach (var item in AvailableStyles)
-                            {
-                                var isActive = _selectedStyles.Contains(item.Tag);
-                                <button type="button"
-                                        class="chip @(isActive ? "on" : "")"
-                                        @onclick="() => ToggleStyle(item.Tag)">
-                                    @FormatTag(item.Tag)<span class="n">@item.Count</span>
-                                </button>
-                            }
-                        </div>
+
+                        @if (_showTagBrowser)
+                        {
+                            <div class="tag-browser mobile-tag-browser" aria-label="Search all tags">
+                                <div class="tag-browser-header">
+                                    <input class="tag-search-input"
+                                           type="search"
+                                           placeholder="Filter all tags..."
+                                           @bind="_tagSearch"
+                                           @bind:event="oninput" />
+                                    @if (!string.IsNullOrWhiteSpace(_tagSearch))
+                                    {
+                                        <button type="button" class="btn btn-subtle" @onclick="() => _tagSearch = string.Empty">Clear</button>
+                                    }
+                                </div>
+
+                                @if (FilteredStyles.Count > 0)
+                                {
+                                    <div class="tag-group-label">Styles (@FilteredStyles.Count)</div>
+                                    <div class="tag-wrap">
+                                        @foreach (var item in FilteredStyles)
+                                        {
+                                            var isActive = _selectedStyles.Contains(item.Tag);
+                                            <button type="button"
+                                                    class="chip @(isActive ? "on" : "")"
+                                                    @onclick="() => ToggleStyle(item.Tag)">
+                                                @FormatTag(item.Tag)<span class="n">@item.Count</span>
+                                            </button>
+                                        }
+                                    </div>
+                                }
+
+                                @if (FilteredCategories.Count > 0)
+                                {
+                                    <div class="tag-group-label">Categories (@FilteredCategories.Count)</div>
+                                    <div class="tag-wrap">
+                                        @foreach (var item in FilteredCategories)
+                                        {
+                                            var isActive = _selectedCategory.Equals(item.Tag, StringComparison.OrdinalIgnoreCase);
+                                            <button type="button"
+                                                    class="chip @(isActive ? "on" : "")"
+                                                    @onclick="() => ToggleCategory(item.Tag)">
+                                                @FormatTag(item.Tag)<span class="n">@item.Count</span>
+                                            </button>
+                                        }
+                                    </div>
+                                }
+
+                                @if (FilteredStyles.Count == 0 && FilteredCategories.Count == 0)
+                                {
+                                    <p class="tag-empty">No tags match "@_tagSearch".</p>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mobile-chip-wrap">
+                                @foreach (var item in InlineStyles)
+                                {
+                                    var isActive = _selectedStyles.Contains(item.Tag);
+                                    <button type="button"
+                                            class="chip @(isActive ? "on" : "")"
+                                            @onclick="() => ToggleStyle(item.Tag)">
+                                        @FormatTag(item.Tag)<span class="n">@item.Count</span>
+                                    </button>
+                                }
+                            </div>
+                        }
                     </section>
 
                     <section class="mobile-filter-section" aria-label="More filters">
@@ -465,6 +527,8 @@
 
 @code {
     private const int PageSize = 12;
+    private const int InlineStyleLimit = 5;
+    private const int InlineCategoryLimit = 5;
     private int _visibleLimit = PageSize;
     private ArtistCatalogSnapshot? _snapshot;
     private bool _loading = true;
@@ -551,6 +615,39 @@
     }
 
     private int TotalTagCount => AvailableStyles.Count + AvailableCategories.Count;
+
+    private IReadOnlyList<(string Tag, int Count)> InlineStyles
+    {
+        get
+        {
+            var all = AvailableStyles;
+            var list = all.Take(InlineStyleLimit).ToList();
+            var shown = list.Select(x => x.Tag).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in all)
+            {
+                if (_selectedStyles.Contains(item.Tag) && shown.Add(item.Tag))
+                    list.Add(item);
+            }
+            return list;
+        }
+    }
+
+    private IReadOnlyList<(string Tag, int Count)> InlineCategories
+    {
+        get
+        {
+            var all = AvailableCategories;
+            var list = all.Take(InlineCategoryLimit).ToList();
+            if (!string.IsNullOrWhiteSpace(_selectedCategory) &&
+                !list.Any(x => x.Tag.Equals(_selectedCategory, StringComparison.OrdinalIgnoreCase)))
+            {
+                var selected = all.FirstOrDefault(x => x.Tag.Equals(_selectedCategory, StringComparison.OrdinalIgnoreCase));
+                if (!string.IsNullOrEmpty(selected.Tag))
+                    list.Add(selected);
+            }
+            return list;
+        }
+    }
 
     private IReadOnlyList<(string Tag, int Count)> FilteredStyles =>
         string.IsNullOrWhiteSpace(_tagSearch)
