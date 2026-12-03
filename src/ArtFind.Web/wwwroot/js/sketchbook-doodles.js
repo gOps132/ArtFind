@@ -507,13 +507,21 @@
 
     if (crossedBreakpoint) {
       if (mobile) {
+        bar.classList.remove("is-hero-folded", "is-compact");
         bar.classList.add("is-mobile-folding");
         if (mobileFoldTimer) clearTimeout(mobileFoldTimer);
         mobileFoldTimer = setTimeout(() => {
           bar.classList.remove("is-mobile-folding");
+          if (isMobileNavViewport()) {
+            bar.classList.add("is-hero-folded", "is-compact");
+          }
           syncHeaderSpacer(true);
-        }, 360);
+        }, 400);
       } else {
+        if (mobileFoldTimer) {
+          clearTimeout(mobileFoldTimer);
+          mobileFoldTimer = null;
+        }
         bar.classList.remove("is-mobile-folding");
         closeOpenMobileMenu();
       }
@@ -526,8 +534,10 @@
       bar.style.setProperty("--fold-hero", "1");
       bar.style.setProperty("--fold-tags", "1");
       bar.style.setProperty("--fold", "1");
-      bar.classList.add("is-hero-folded");
-      bar.classList.add("is-compact");
+      if (!bar.classList.contains("is-mobile-folding")) {
+        bar.classList.add("is-hero-folded");
+        bar.classList.add("is-compact");
+      }
       return;
     }
 

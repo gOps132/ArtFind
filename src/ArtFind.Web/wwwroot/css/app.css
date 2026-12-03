@@ -1825,8 +1825,13 @@ textarea {
   display: none;
 }
 
-@keyframes mobileFoldWrap {
-  from { max-height: 220px; }
+@keyframes mobileFoldLandingWrap {
+  from { max-height: 180px; }
+  to { max-height: 0; }
+}
+
+@keyframes mobileFoldFiltersWrap {
+  from { max-height: 52px; }
   to { max-height: 0; }
 }
 
@@ -1835,10 +1840,15 @@ textarea {
   to { transform: rotateX(-88deg); }
 }
 
+@keyframes mobileFoldShadow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn, .chip, .nav-pill, .artist-card, .card-media img, .copy-icon,
   .hamburger-btn, .hamburger-lines span,
-  .mobile-drawer-wrap, .mobile-drawer-flap, .mobile-drawer-body::after,
+  .mobile-drawer-backdrop, .mobile-drawer-wrap, .mobile-drawer-flap, .mobile-drawer-body::after,
   .filters-fold-wrap, .filters-fold-flap, .bar-landing, .bar-landing-flap {
     transition-duration: 0.01ms !important;
     animation: none !important;
@@ -1925,15 +1935,31 @@ textarea {
     display: none;
   }
 
-  /* Smooth origami fold-up when dynamically transitioning from desktop to mobile */
-  .bar.is-mobile-folding .filters-fold-wrap,
+  /* Staggered bottom-to-up origami fold-up when dynamically transitioning from desktop to mobile */
   .bar.is-mobile-folding .bar-landing {
-    animation: mobileFoldWrap 320ms var(--ease-out) both;
+    overflow: hidden;
+    animation: mobileFoldLandingWrap 260ms var(--ease-drawer) both;
   }
 
-  .bar.is-mobile-folding .filters-fold-flap,
   .bar.is-mobile-folding .bar-landing-flap {
-    animation: mobileFoldFlap 320ms var(--ease-out) both;
+    animation: mobileFoldFlap 260ms var(--ease-drawer) both;
+  }
+
+  .bar.is-mobile-folding .bar-landing-flap::after {
+    animation: mobileFoldShadow 260ms var(--ease-drawer) both;
+  }
+
+  .bar.is-mobile-folding .bar-landing .bar-rip-edge {
+    display: block;
+  }
+
+  .bar.is-mobile-folding .filters-fold-wrap {
+    overflow: hidden;
+    animation: mobileFoldFiltersWrap 260ms var(--ease-drawer) 110ms both;
+  }
+
+  .bar.is-mobile-folding .filters-fold-flap {
+    animation: mobileFoldFlap 260ms var(--ease-drawer) 110ms both;
   }
 
   /* Tap-outside backdrop behind the unfolded filter drawer */
@@ -1943,46 +1969,58 @@ textarea {
     inset: 0;
     z-index: 35;
     background: oklch(0.2 0.018 55 / 0.34);
-    animation: fadeIn 200ms var(--ease-out) both;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-out);
   }
 
-  /* 3D origami filter dropdown */
+  .mobile-drawer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* 3D origami filter dropdown — bidirectional fold down & fold up */
   .mobile-drawer-wrap {
-    display: block;
+    display: grid;
+    grid-template-rows: 0fr;
     position: relative;
     z-index: 1;
     width: 100%;
     perspective: 1200px;
     overflow: hidden;
-    max-height: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: max-height 320ms var(--ease-out), visibility 320ms var(--ease-out);
+    transition:
+      grid-template-rows 340ms var(--ease-drawer),
+      visibility 0s linear 340ms;
   }
 
   .mobile-drawer-wrap.is-open {
-    max-height: calc(100dvh - 56px - env(safe-area-inset-top));
+    grid-template-rows: 1fr;
     visibility: visible;
     pointer-events: auto;
+    transition:
+      grid-template-rows 340ms var(--ease-out),
+      visibility 0s linear 0s;
   }
 
   .mobile-drawer-flap {
     position: relative;
     width: 100%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     transform-origin: top center;
     transform-style: preserve-3d;
-    transform: rotateX(-86deg);
-    opacity: 0;
+    transform: rotateX(-88deg);
     backface-visibility: hidden;
-    will-change: transform, opacity;
-    transition: transform 340ms var(--ease-out), opacity 200ms var(--ease-out);
+    will-change: transform;
+    transition: transform 340ms var(--ease-drawer);
   }
 
   .mobile-drawer-wrap.is-open .mobile-drawer-flap {
     transform: rotateX(0deg);
-    opacity: 1;
+    transition: transform 360ms var(--ease-out);
   }
 
   .mobile-drawer-body {
@@ -1998,16 +2036,17 @@ textarea {
     z-index: 3;
     background: linear-gradient(
       to bottom,
-      oklch(0.2 0.018 55 / 0.28) 0%,
-      oklch(0.2 0.018 55 / 0.08) 55%,
+      oklch(0.2 0.018 55 / 0.32) 0%,
+      oklch(0.2 0.018 55 / 0.1) 55%,
       transparent 100%
     );
     opacity: 1;
-    transition: opacity 320ms var(--ease-out);
+    transition: opacity 340ms var(--ease-drawer);
   }
 
   .mobile-drawer-wrap.is-open .mobile-drawer-body::after {
     opacity: 0;
+    transition: opacity 340ms var(--ease-out);
   }
 
   .mobile-drawer-scroll {

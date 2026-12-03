@@ -2,10 +2,7 @@
 @inject IArtistCatalogService CatalogService
 @inject CommissionMatcher Matcher
 
-@if (_mobileMenuOpen)
-{
-    <div class="mobile-drawer-backdrop" @onclick="CloseMobileMenu" aria-hidden="true"></div>
-}
+<div class="mobile-drawer-backdrop @(_mobileMenuOpen ? "is-open" : "")" @onclick="CloseMobileMenu" aria-hidden="true"></div>
 
 <header class="bar @(_mobileMenuOpen ? "mobile-menu-open" : "")">
     <div class="bar-top-sheet">
