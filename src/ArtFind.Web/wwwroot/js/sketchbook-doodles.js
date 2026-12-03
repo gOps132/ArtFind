@@ -459,14 +459,38 @@
     }
   }
 
-  function syncHeaderSpacer() {
+  const MOBILE_NAV_QUERY = "(max-width: 768px)";
+  let lastIsMobileNav = null;
+  let mobileFoldTimer = null;
+
+  function isMobileNavViewport() {
+    return window.matchMedia(MOBILE_NAV_QUERY).matches;
+  }
+
+  function closeOpenMobileMenu() {
+    const openBtn = document.querySelector('.hamburger-btn[aria-expanded="true"]');
+    if (openBtn) openBtn.click();
+  }
+
+  function syncHeaderSpacer(forceMeasure = false) {
     const bar = document.querySelector(".bar");
     const shell = document.querySelector(".shell");
     if (!bar || !shell) return;
 
+    const mobile = isMobileNavViewport();
+    if (mobile) {
+      // On mobile, measure only the fixed top bar so opening the overlay drawer never shifts content
+      const topSheet = bar.querySelector(".bar-top-sheet");
+      const h = topSheet ? topSheet.getBoundingClientRect().height : 56;
+      if (h > 40) {
+        shell.style.setProperty("--bar-open-h", `${Math.ceil(h + 14)}px`);
+      }
+      return;
+    }
+
     // Measure unfolded header height at rest so fixed .bar never changes scrollHeight
     const y = window.scrollY || 0;
-    if (y < 4) {
+    if (forceMeasure || y < 4) {
       const h = bar.getBoundingClientRect().height;
       if (h > 80) {
         shell.style.setProperty("--bar-open-h", `${Math.ceil(h + 18)}px`);
@@ -478,7 +502,44 @@
     const bar = document.querySelector(".bar");
     if (!bar) return;
 
-    syncHeaderSpacer();
+    const mobile = isMobileNavViewport();
+    const crossedBreakpoint = lastIsMobileNav !== null && lastIsMobileNav !== mobile;
+
+    if (crossedBreakpoint) {
+      if (mobile) {
+        bar.classList.remove("is-hero-folded", "is-compact");
+        bar.classList.add("is-mobile-folding");
+        if (mobileFoldTimer) clearTimeout(mobileFoldTimer);
+        mobileFoldTimer = setTimeout(() => {
+          bar.classList.remove("is-mobile-folding");
+          if (isMobileNavViewport()) {
+            bar.classList.add("is-hero-folded", "is-compact");
+          }
+          syncHeaderSpacer(true);
+        }, 400);
+      } else {
+        if (mobileFoldTimer) {
+          clearTimeout(mobileFoldTimer);
+          mobileFoldTimer = null;
+        }
+        bar.classList.remove("is-mobile-folding");
+        closeOpenMobileMenu();
+      }
+    }
+    lastIsMobileNav = mobile;
+
+    syncHeaderSpacer(crossedBreakpoint);
+
+    if (mobile) {
+      bar.style.setProperty("--fold-hero", "1");
+      bar.style.setProperty("--fold-tags", "1");
+      bar.style.setProperty("--fold", "1");
+      if (!bar.classList.contains("is-mobile-folding")) {
+        bar.classList.add("is-hero-folded");
+        bar.classList.add("is-compact");
+      }
+      return;
+    }
 
     const y = window.scrollY || 0;
     const hasTagBrowser = Boolean(bar.querySelector(".tag-browser-wrap"));
@@ -1126,6 +1187,15 @@
     updateFooterWriting();
     window.addEventListener("scroll", scheduleSync, { passive: true });
     window.addEventListener("resize", scheduleSync, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const openBtn = document.querySelector('.hamburger-btn[aria-expanded="true"]');
+        if (openBtn) {
+          openBtn.click();
+          openBtn.focus();
+        }
+      }
+    });
     window.addEventListener("pointerdown", unlockAudio, { passive: true });
     window.addEventListener("wheel", unlockAudio, { passive: true });
     window.addEventListener("touchstart", unlockAudio, { passive: true });
