@@ -251,6 +251,8 @@ textarea {
 
 .bar-mobile-paper::before {
   top: -56px;
+  height: calc(100% + 56px);
+  background-size: 100% 100%, 320px 320px;
 }
 
 .bar-rip-edge::before {
