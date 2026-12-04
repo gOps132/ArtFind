@@ -262,9 +262,14 @@ var catalogClassifier = enforceClassifier ? new WorkerCatalogClassifier(http, cl
 
 async Task<int> RunSyncOnceAsync(CancellationToken ct)
 {
+    var bskyMaxPages = int.TryParse(Environment.GetEnvironmentVariable("BSKY_MAX_FEED_PAGES"), out var parsedBskyPages) && parsedBskyPages > 0
+        ? parsedBskyPages : 4;
+    var tumblrMaxPages = int.TryParse(Environment.GetEnvironmentVariable("TUMBLR_MAX_PAGES"), out var parsedTumblrPages) && parsedTumblrPages > 0
+        ? parsedTumblrPages : TumblrSourceAdapter.DefaultMaxPagesPerTag;
+
     var profiles = cliProfiles.Length > 0 ? cliProfiles : (mastodonPilot ? [] : LoadSeedUrls(defaultSeedsPath));
     var registry = new SourceAdapterRegistry();
-    if (!mastodonPilot) registry.Register(new BlueskySourceAdapter(http));
+    if (!mastodonPilot) registry.Register(new BlueskySourceAdapter(http, maxFeedPages: bskyMaxPages));
     if (profiles.Length > 0) registry.Register(new MastodonSourceAdapter(http, profiles));
     if (!mastodonPilot && !string.Equals(Environment.GetEnvironmentVariable("DISABLE_MISSKEY"), "1", StringComparison.Ordinal))
     {
@@ -277,7 +282,7 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
     var tumblrApiKey = Environment.GetEnvironmentVariable("TUMBLR_API_KEY");
     if (!mastodonPilot && !string.IsNullOrWhiteSpace(tumblrApiKey))
     {
-        registry.Register(new TumblrSourceAdapter(http, tumblrApiKey));
+        registry.Register(new TumblrSourceAdapter(http, tumblrApiKey, maxPagesPerTag: tumblrMaxPages));
     }
 
     HashSet<string>? optOutExternalIds = null;
@@ -322,6 +327,7 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
     {
         Console.WriteLine($"[ArtFind.Sync] Enriching {freshSnapshot.Artists.Count} artists with Workers AI ({classifierEndpoint})...");
         var enriched = new Artist[freshSnapshot.Artists.Count];
+        var classifiedCount = 0;
         var upgradedCount = 0;
         var cacheHits = 0;
         using var gate = new SemaphoreSlim(4);
@@ -336,6 +342,7 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
                     enriched[idx] = artist;
                     return;
                 }
+                Interlocked.Increment(ref classifiedCount);
                 if (result.Cached) Interlocked.Increment(ref cacheHits);
                 var updated = WorkerCatalogClassifier.ApplyEnforced(artist, result);
                 if (artist.ContentRating == ContentRating.Sfw && updated.ContentRating == ContentRating.Nsfw)
@@ -348,7 +355,9 @@ async Task<int> RunSyncOnceAsync(CancellationToken ct)
             }
         }));
         freshSnapshot = freshSnapshot with { Artists = enriched };
-        Console.WriteLine($"[ArtFind.Sync] Workers AI enrichment complete ({cacheHits} cache hits, {upgradedCount} upgraded to 18+).");
+        Console.WriteLine($"[ArtFind.Sync] Workers AI enrichment complete ({classifiedCount}/{freshSnapshot.Artists.Count} classified, {cacheHits} cache hits, {upgradedCount} upgraded to 18+).");
+        if (catalogClassifier.IsQuotaExhausted)
+            Console.WriteLine($"[ArtFind.Sync] Workers AI daily neuron quota exhausted: {catalogClassifier.QuotaMessage}");
     }
 
     if (supabaseWriter is not null)

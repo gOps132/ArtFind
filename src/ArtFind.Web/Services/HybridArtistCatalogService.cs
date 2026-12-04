@@ -29,6 +29,7 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
     private readonly WorkerApiOptions _workerApi;
     private readonly IJSRuntime _js;
     private readonly ILogger<HybridArtistCatalogService> _logger;
+    private ArtistCatalogSnapshot? _localFallbackCache;
 
     public HybridArtistCatalogService(HttpClient http, SupabaseOptions supabase, WorkerApiOptions workerApi, IJSRuntime js, ILogger<HybridArtistCatalogService> logger)
     {
@@ -60,6 +61,213 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
 
         snapshot ??= new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, ["bluesky"], []);
         return ApplyCatalogRules(snapshot, localOptOuts);
+    }
+
+    public async Task<CatalogPageResult> LoadPageAsync(CatalogPageRequest request, CancellationToken cancellationToken = default)
+    {
+        var localOptOuts = await GetLocalOptOutsAsync();
+
+        if (_supabase.IsConfigured)
+        {
+            var fromSupabase = await TryLoadPageFromSupabaseAsync(request, localOptOuts, cancellationToken);
+            if (fromSupabase is not null)
+                return fromSupabase;
+        }
+
+        // Local snapshot fallback when Supabase is not configured or unreachable
+        var localSnapshot = await GetLocalFallbackSnapshotAsync(localOptOuts, cancellationToken);
+        return PageLocalSnapshot(localSnapshot, request);
+    }
+
+    public async Task<CatalogFacets> LoadFacetsAsync(bool includeNsfw, CancellationToken cancellationToken = default)
+    {
+        if (_supabase.IsConfigured)
+        {
+            var fromSupabase = await TryLoadFacetsFromSupabaseAsync(includeNsfw, cancellationToken);
+            if (fromSupabase is not null)
+                return fromSupabase;
+        }
+
+        var localOptOuts = await GetLocalOptOutsAsync();
+        var localSnapshot = await GetLocalFallbackSnapshotAsync(localOptOuts, cancellationToken);
+        var visible = localSnapshot.Artists
+            .Where(a => includeNsfw || a.ContentRating == ContentRating.Sfw)
+            .ToList();
+
+        var styles = visible
+            .SelectMany(a => a.StyleTags)
+            .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new TagFacet(g.Key.ToLowerInvariant(), g.Count()))
+            .OrderByDescending(f => f.Count)
+            .ThenBy(f => f.Tag)
+            .ToList();
+
+        var categories = visible
+            .SelectMany(a => a.CategoryTags)
+            .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new TagFacet(g.Key.ToLowerInvariant(), g.Count()))
+            .OrderByDescending(f => f.Count)
+            .ThenBy(f => f.Tag)
+            .ToList();
+
+        var platforms = visible
+            .SelectMany(a => a.SourceProfiles.Select(p => p.Platform).Distinct(StringComparer.OrdinalIgnoreCase))
+            .GroupBy(p => p, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new PlatformFacet(g.Key.ToLowerInvariant(), g.Count()))
+            .OrderByDescending(f => f.Count)
+            .ThenBy(f => f.Platform)
+            .ToList();
+
+        return new CatalogFacets(visible.Count, styles, categories, platforms);
+    }
+
+    private async Task<ArtistCatalogSnapshot> GetLocalFallbackSnapshotAsync(HashSet<string> localOptOuts, CancellationToken ct)
+    {
+        if (_localFallbackCache is null)
+        {
+            _localFallbackCache = await _http.GetFromJsonAsync<ArtistCatalogSnapshot>(
+                "data/artists.json",
+                JsonOptions,
+                ct) ?? new ArtistCatalogSnapshot(DateTimeOffset.UtcNow, ["bluesky"], []);
+        }
+        return ApplyCatalogRules(_localFallbackCache, localOptOuts);
+    }
+
+    private static CatalogPageResult PageLocalSnapshot(ArtistCatalogSnapshot snapshot, CatalogPageRequest request)
+    {
+        var matcher = new CommissionMatcher();
+        var brief = new CommissionBrief
+        {
+            Query = request.Query ?? string.Empty,
+            StyleTags = request.StyleTags?.ToList() ?? [],
+            CategoryTags = !string.IsNullOrWhiteSpace(request.Category) ? [request.Category] : [],
+            MaxBudgetUsd = request.MaxBudgetUsd,
+            PreferredPageType = request.PreferredPageType,
+            IncludeNsfw = request.IncludeNsfw,
+            OpenOnly = true
+        };
+
+        var candidates = snapshot.Artists.AsEnumerable();
+        if (!string.IsNullOrWhiteSpace(request.SourcePlatform))
+        {
+            candidates = candidates.Where(a => a.SourceProfiles.Any(s =>
+                string.Equals(s.Platform, request.SourcePlatform, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        var matched = matcher.Match(candidates, brief)
+            .Select(m => m.Artist)
+            .OrderByDescending(a => a.LastVerifiedAt)
+            .ThenByDescending(a => a.Id, StringComparer.Ordinal)
+            .ToList();
+
+        var total = matched.Count;
+        var afterCursor = request.CursorVerifiedAt is { } cursorAt
+            ? matched.Where(a =>
+                a.LastVerifiedAt < cursorAt ||
+                (a.LastVerifiedAt == cursorAt && string.Compare(a.Id, request.CursorId ?? string.Empty, StringComparison.Ordinal) < 0))
+            : matched;
+
+        var limit = Math.Clamp(request.Limit, 1, 60);
+        var slice = afterCursor.Take(limit + 1).ToList();
+        var hasMore = slice.Count > limit;
+        if (hasMore) slice.RemoveAt(slice.Count - 1);
+        var last = slice.LastOrDefault();
+
+        return new CatalogPageResult(
+            TotalCount: total,
+            HasMore: hasMore,
+            NextCursorVerifiedAt: hasMore ? last?.LastVerifiedAt : null,
+            NextCursorId: hasMore ? last?.Id : null,
+            Items: slice);
+    }
+
+    private async Task<CatalogPageResult?> TryLoadPageFromSupabaseAsync(
+        CatalogPageRequest request,
+        HashSet<string> localOptOuts,
+        CancellationToken ct)
+    {
+        try
+        {
+            var url = $"{_supabase.Url.TrimEnd('/')}/rest/v1/rpc/search_artists_page";
+            var payload = new
+            {
+                p_query = string.IsNullOrWhiteSpace(request.Query) ? null : request.Query.Trim(),
+                p_style_tags = request.StyleTags is { Count: > 0 } ? request.StyleTags.Select(t => t.ToLowerInvariant()).ToArray() : null,
+                p_category = string.IsNullOrWhiteSpace(request.Category) ? null : request.Category.Trim().ToLowerInvariant(),
+                p_max_budget = request.MaxBudgetUsd,
+                p_source_platform = string.IsNullOrWhiteSpace(request.SourcePlatform) ? null : request.SourcePlatform.Trim().ToLowerInvariant(),
+                p_page_type = request.PreferredPageType?.ToString().ToLowerInvariant(),
+                p_include_nsfw = request.IncludeNsfw,
+                p_cursor_verified_at = request.CursorVerifiedAt,
+                p_cursor_id = Guid.TryParse(request.CursorId, out var cursorGuid) ? (Guid?)cursorGuid : null,
+                p_limit = Math.Clamp(request.Limit, 1, 60)
+            };
+
+            using var req = new HttpRequestMessage(HttpMethod.Post, url)
+            {
+                Content = JsonContent.Create(payload)
+            };
+            req.Headers.Add("apikey", _supabase.AnonKey);
+            req.Headers.Add("Authorization", $"Bearer {_supabase.AnonKey}");
+
+            using var res = await _http.SendAsync(req, ct);
+            if (!res.IsSuccessStatusCode) return null;
+
+            var dto = await res.Content.ReadFromJsonAsync<SupabasePageResponse>(SupabaseJsonOptions, ct);
+            if (dto is null) return null;
+
+            var items = (dto.Items ?? [])
+                .Select(MapSupabaseRow)
+                .Where(a => !a.SourceProfiles.Any(sp => localOptOuts.Contains(sp.Handle.TrimStart('@'))))
+                .Select(a => a.ContentRating == ContentRating.Sfw &&
+                    ArtistNormalizer.HasAdultContentSignal(a.DisplayName, a.BioSnippet)
+                    ? a with { ContentRating = ContentRating.Nsfw } : a)
+                .Where(a => request.IncludeNsfw || a.ContentRating == ContentRating.Sfw)
+                .ToList();
+
+            return new CatalogPageResult(
+                TotalCount: dto.TotalCount,
+                HasMore: dto.HasMore,
+                NextCursorVerifiedAt: dto.NextCursorVerifiedAt,
+                NextCursorId: dto.NextCursorId,
+                Items: items);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Supabase paged RPC failed; falling back to local snapshot.");
+            return null;
+        }
+    }
+
+    private async Task<CatalogFacets?> TryLoadFacetsFromSupabaseAsync(bool includeNsfw, CancellationToken ct)
+    {
+        try
+        {
+            var url = $"{_supabase.Url.TrimEnd('/')}/rest/v1/rpc/get_catalog_facets";
+            using var req = new HttpRequestMessage(HttpMethod.Post, url)
+            {
+                Content = JsonContent.Create(new { p_include_nsfw = includeNsfw })
+            };
+            req.Headers.Add("apikey", _supabase.AnonKey);
+            req.Headers.Add("Authorization", $"Bearer {_supabase.AnonKey}");
+
+            using var res = await _http.SendAsync(req, ct);
+            if (!res.IsSuccessStatusCode) return null;
+
+            var dto = await res.Content.ReadFromJsonAsync<SupabaseFacetsResponse>(SupabaseJsonOptions, ct);
+            if (dto is null) return null;
+
+            return new CatalogFacets(
+                TotalOpen: dto.TotalOpen,
+                Styles: (dto.Styles ?? []).Select(s => new TagFacet(s.Tag, s.Count)).ToList(),
+                Categories: (dto.Categories ?? []).Select(c => new TagFacet(c.Tag, c.Count)).ToList(),
+                Platforms: (dto.Platforms ?? []).Select(p => new PlatformFacet(p.Platform, p.Count)).ToList());
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Supabase facets RPC failed; falling back to local snapshot.");
+            return null;
+        }
     }
 
     public async Task<LiveSearchResult> SearchLiveAsync(string query, CancellationToken cancellationToken = default)
@@ -320,5 +528,34 @@ public sealed class HybridArtistCatalogService : IArtistCatalogService
         public int AspectHeight { get; set; } = 3;
         public string? SourcePostUrl { get; set; }
         public int SortOrder { get; set; }
+    }
+
+    private sealed class SupabasePageResponse
+    {
+        public int TotalCount { get; set; }
+        public bool HasMore { get; set; }
+        public DateTimeOffset? NextCursorVerifiedAt { get; set; }
+        public string? NextCursorId { get; set; }
+        public List<SupabaseArtistRow>? Items { get; set; }
+    }
+
+    private sealed class SupabaseFacetsResponse
+    {
+        public int TotalOpen { get; set; }
+        public List<SupabaseTagFacetRow>? Styles { get; set; }
+        public List<SupabaseTagFacetRow>? Categories { get; set; }
+        public List<SupabasePlatformFacetRow>? Platforms { get; set; }
+    }
+
+    private sealed class SupabaseTagFacetRow
+    {
+        public string Tag { get; set; } = string.Empty;
+        public int Count { get; set; }
+    }
+
+    private sealed class SupabasePlatformFacetRow
+    {
+        public string Platform { get; set; } = string.Empty;
+        public int Count { get; set; }
     }
 }
